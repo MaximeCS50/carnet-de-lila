@@ -1,0 +1,34 @@
+// La fin : retour dans le salon, au calme, avec les chats et les souvenirs ramassés.
+import Phaser from 'phaser';
+import { cadre, vue } from '../moteur/ecran.js';
+import { SALLE } from '../moteur/reglages.js';
+import { texte } from '../moteur/images.js';
+import { Pantin } from '../personnages/lila.js';
+import { boutonPapier } from '../interface/menus.js';
+import { TEXTES } from '../textes/textes.js';
+import { partie, nouvelle, sauve } from '../moteur/sauvegarde.js';
+import { musique } from '../audio/musique.js';
+import { cmd } from '../interface/commandes.js';
+import { son } from '../audio/sons.js';
+const T = TEXTES.fin;
+
+export class Fin extends Phaser.Scene {
+  constructor() { super('Fin'); }
+  create() {
+    cadre(this); musique('tendre'); cmd.surTape = null; this.motif = this.add.rectangle(-300, -100, 1400, 700, 0x0c0a1e).setOrigin(0); const a = this.add; a.image(0, 0, 'fond-salon-noel').setOrigin(0); this.surEcran(); this.t = 0;
+    a.image(444, 246, 'sapin').setOrigin(0.5, 1).setDepth(246); a.image(254, 238, 'table').setOrigin(0.5, 1).setDepth(238); this.lila = new Pantin(this, 'lila-adulte', 290, 139).regarde('droite', 'bas'); this.max = new Pantin(this, 'max-adulte', 330, 139).regarde('gauche', 'bas'); for (const p of [this.lila, this.max]) { p.boite.setDepth(150); p.ombre.setVisible(false); p.expression('joie'); } this.min = a.image(382, 140, 'minette').setOrigin(0.5, 1).setDepth(149); this.cur = a.image(194, 222, 'curry').setOrigin(0.5, 1).setDepth(222);
+    partie.souvenirs.forEach((s, i) => { const x = 128 + (i % 4) * 26, y = 200 + Math.floor(i / 4) * 24; const im = a.image(x, y, s).setDepth(y); this.tweens.add({ targets: im, y: y - 2, yoyo: true, repeat: -1, duration: 900 + i * 90, ease: 'Sine.inOut' }); }); this.lueur = a.image(444, 212, 'particules', 6).setScale(16).setTint(0xffc868).setAlpha(0.1).setDepth(240).setBlendMode('ADD'); const g = this.make.graphics(); g.fillRect(52, 12, 88, 58).fillRect(222, 12, 176, 58); this.neige = Array.from({ length: 46 }, (_, i) => ({ x: i % 3 ? 222 + Math.random() * 176 : 52 + Math.random() * 88, y: 12 + Math.random() * 58, v: 7 + Math.random() * 9, g: i % 3 ? [222, 176] : [52, 88], im: a.image(0, 0, 'particules', 0).setScale(Math.random() < 0.5 ? 0.34 : 0.5).setDepth(1).setAlpha(0.9) })); g.destroy();
+    this.cameras.main.fadeIn(1200, 12, 10, 30); this.time.delayedCall(1800, () => this.raconte(0));
+  }
+  surEcran() { this.cameras.main.setScroll(SALLE.L / 2 - vue.l / 2, SALLE.H / 2 - vue.h / 2); }
+  raconte(i) { if (i >= T.avant.length) return this.message(); const t = texte(this, 257, 296, T.avant[i], { k: 5 / 3, teinte: 0xffe9d0 }).setDepth(900).setAlpha(0); this.tweens.add({ targets: t, alpha: 1, duration: 500 }); let fait = false; const suite = () => { if (fait || t.alpha < 0.6) return; fait = true; cmd.surTape = null; this.tweens.add({ targets: t, alpha: 0, duration: 350, onComplete: () => { t.destroy(); this.raconte(i + 1); } }); }; cmd.surTape = suite; this.time.delayedCall(4200, suite); }
+  message() {
+    son('coupDeFoudre'); this.tweens.add({ targets: [this.lila.boite], x: 300, duration: 900 }); this.tweens.add({ targets: [this.max.boite], x: 322, duration: 900 }); const l = T.message.split('\n'), y = 248, g = this.add.graphics().setDepth(899).setAlpha(0); g.fillStyle(0x140c2c, 0.82).fillRoundedRect(257 - 226, y - 29, 452, 58, 8).lineStyle(1.34, 0xffd98a, 0.8).strokeRoundedRect(257 - 222, y - 25.5, 444, 51, 6); this.tweens.add({ targets: g, alpha: 1, duration: 900 });
+    l.forEach((s, i) => { const t = texte(this, 257, y - 11 + i * 23, '', { k: i ? 5 / 3 : 7 / 3, teinte: i ? 0xfff0e0 : 0xffd98a }).setDepth(900); let n = 0; this.time.delayedCall(900 + i * 1700, () => this.time.addEvent({ delay: 50, repeat: s.length - 1, callback: () => { t.setText(s.slice(0, ++n)); if (n % 3 === 0) son('texteLila'); } })); });
+    this.time.delayedCall(6200, () => { const b = [boutonPapier(this, 257 - 84, 297, T.rejouer, () => { nouvelle(); partie.etage = 1; sauve(); this.scene.start('Jeu'); }, { l: 140 }), boutonPapier(this, 257 + 84, 297, T.titre, () => this.scene.start('Titre'), { l: 160, fond: 0x6a5a94 })]; b.forEach((z) => { const place = () => { z.b.x = z.t.x - this.cameras.main.scrollX - (z.b.l / 2); z.b.y = z.t.y - this.cameras.main.scrollY - z.b.h / 2; }; place(); this.place = [...(this.place || []), place]; z.o.forEach((o) => o.setDepth(950 + (o === z.t ? 1 : 0))); }); });
+  }
+  update(_, ms) {
+    const dt = Math.min(0.05, ms / 1000); this.t += dt; this.lila.anime(dt, 0); this.max.anime(dt, 0); this.place?.forEach((f) => f()); this.lueur.setAlpha(0.1 + Math.sin(this.t * 2) * 0.03); this.min.setScale(1, 1 + Math.sin(this.t * 1.8) * 0.02); this.cur.setScale(1, 1 + Math.sin(this.t * 1.5 + 1) * 0.02); for (const n of this.neige) { n.y += n.v * dt; if (n.y > 69) { n.y = 12; n.x = n.g[0] + Math.random() * n.g[1]; } n.im.setPosition(n.x + Math.sin(this.t + n.v) * 1.5, n.y); }
+    if (Math.random() < dt * 1.2) { const c = this.add.image(311 + (Math.random() - 0.5) * 20, 83, 'particules', 1).setTint(0xff8aa8).setDepth(890); this.tweens.add({ targets: c, y: 50, alpha: 0, duration: 1900, onComplete: () => c.destroy() }); }
+  }
+}

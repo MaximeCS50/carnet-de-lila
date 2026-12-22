@@ -1,0 +1,19 @@
+{
+  "name": "carnet-de-lila",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dessin": "node outils/dessiner.mjs",
+    "dev": "vite --host",
+    "build": "vite build",
+    "verifier": "node outils/verifier-photos.mjs"
+  },
+  "dependencies": {
+    "phaser": "^4.3.0"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4",
+    "vite": "^8.4.5"
+  }
+}
