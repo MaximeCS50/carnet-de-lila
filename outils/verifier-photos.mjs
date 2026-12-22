@@ -45,21 +45,34 @@ for (const p of parcours(join(RACINE, 'outils/dessin'))) if (/readFile|createRea
 
 // 2. Git : fichiers suivis (tels qu'enregistrés et tels que sur le disque), puis tout l'historique.
 const git = (...a) => execFileSync('git', ['-C', RACINE, ...a], { maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'pipe'] });
+// Le contenu de tous les objets demandés, en un seul appel à Git (un appel par objet prenait trente secondes).
+// Un objet manquant, dans le désordre ou coupé arrête tout : le contrôle refuse alors la publication.
+function contenus(ids) {
+  if (!ids.length) return [];
+  const b = execFileSync('git', ['-C', RACINE, 'cat-file', '--batch'], { input: `${ids.join('\n')}\n`, maxBuffer: 1 << 30, stdio: ['pipe', 'pipe', 'pipe'] }), r = []; let i = 0;
+  for (const id of ids) {
+    const fin = b.indexOf(10, i), [h, type, taille] = b.subarray(i, fin).toString().split(' ');
+    if (fin < 0 || h !== id || !/^\d+$/.test(taille ?? '')) throw new Error(`objet ${id.slice(0, 7)} illisible`);
+    r.push({ type, b: b.subarray(fin + 1, fin + 1 + Number(taille)) }); i = fin + 2 + Number(taille);
+  }
+  if (i !== b.length) throw new Error('lecture de Git incomplète'); return r;
+}
 let suivis = 0, objets = 0, compiles = 0;
 try {
   if (!existsSync(join(RACINE, '.git'))) throw new Error('pas de dépôt');
+  const enregistres = [];
   for (const l of git('ls-files', '-s', '-z').toString().split('\0').filter(Boolean)) {
     const [infos, nom] = l.split('\t'), [mode, id] = infos.split(' '); suivis++;
     if (mode === '120000' || mode === '160000') { refuse(nom, 'lien ou sous-dépôt interdit'); continue; }
-    examine(nom, nom, git('cat-file', 'blob', id), dessinees);
+    enregistres.push([id, nom]);
+  }
+  contenus(enregistres.map(([id]) => id)).forEach(({ type, b }, i) => {
+    const nom = enregistres[i][1]; if (type !== 'blob') { refuse(nom, 'objet Git inattendu'); return; }
+    examine(nom, nom, b, dessinees);
     if (existsSync(join(RACINE, nom))) examine(`${nom} (disque)`, nom, readFileSync(join(RACINE, nom)), dessinees);
-  }
-  for (const l of git('rev-list', '--objects', '--all').toString().split('\n')) {
-    const i = l.indexOf(' '); if (i < 0 || i === l.length - 1) continue;
-    const id = l.slice(0, i), nom = l.slice(i + 1);
-    if (git('cat-file', '-t', id).toString().trim() !== 'blob') continue;
-    objets++; examine(`historique, ${nom} (${id.slice(0, 7)})`, nom, git('cat-file', 'blob', id), autorisees);
-  }
+  });
+  const passe = git('rev-list', '--objects', '--all').toString().split('\n').map((l) => { const i = l.indexOf(' '); return i < 0 || i === l.length - 1 ? null : [l.slice(0, i), l.slice(i + 1)]; }).filter(Boolean);
+  contenus(passe.map(([id]) => id)).forEach(({ type, b }, i) => { if (type !== 'blob') return; const [id, nom] = passe[i]; objets++; examine(`historique, ${nom} (${id.slice(0, 7)})`, nom, b, autorisees); });
   for (const e of new Set(git('log', '--all', '--format=%ae%n%ce').toString().split('\n').filter(Boolean))) if (!/noreply@|@users\.noreply\.github\.com$/.test(e)) refuse('historique', 'une adresse e-mail personnelle signe un commit');
 } catch (e) { refuse('Git', `contrôle impossible (${String(e.message).split('\n')[0]})`); }
 
