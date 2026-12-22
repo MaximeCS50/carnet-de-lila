@@ -15,7 +15,7 @@ export class Pantin {
     this.boite = scene.add.container(x, y, [this.ombre, this.corps, this.tete]).setScale(echelle); this.pas = 0; this.regarde('bas'); this.expression('normal'); this.clin = 2;
   }
   regarde(dt, dc = dt) { this.dirTete = dt; this.dirCorps = dc; this.dessine(); return this; }
-  expression(e) { this.expr = e; this.dessine(); return this; }
+  expression(e) { this.expr = e; this.ferme = e === 'cligne'; this.dessine(); return this; }
   pose(p) { this.poseFixe = p; this.dessine(); return this; }
   dessine(marche = 0) {
     const f = (d) => (d === 'gauche' || d === 'droite' ? 1 : DIR[d]), e = EX[this.expr] ?? 0, p = this.poseFixe ?? marche;
@@ -24,7 +24,7 @@ export class Pantin {
   }
   anime(dt, v) {
     if (v > 14) { this.pas += dt * (4 + v / 22); const p = Math.floor(this.pas) % 4; this.tete.y = -59 + (p % 2 ? 1 : 0); this.dessine(p); } else { this.tete.y = -59 + (Math.sin((this.pas += dt * 2.6)) > 0.4 ? 1 : 0); this.dessine(0); }
-    this.clin -= dt; if (this.clin < 0 && this.expr === 'normal') { this.expr = 'cligne'; this.clin = 0.11; } else if (this.clin < 0 && this.expr === 'cligne') { this.expr = 'normal'; this.clin = 1.5 + Math.random() * 3; }
+    this.clin -= dt; if (this.clin < 0 && this.expr === 'normal') { this.expr = 'cligne'; this.clin = 0.11; } else if (this.clin < 0 && this.expr === 'cligne' && !this.ferme) { this.expr = 'normal'; this.clin = 1.5 + Math.random() * 3; }
   }
   accessoires(liste) { this.acc.forEach((a) => a.destroy()); this.acc = liste.map((n) => { const surTete = ['ecouteurs', 'gloss'].includes(n), a = this.scene.add.image(0, 0, `acc-${n}`).setOrigin(0.5, 0); a.surTete = surTete; if (surTete) this.boite.add(a); else this.boite.addAt(a, 2); return a; }); this.dessine(); }
   detruit() { this.boite.destroy(); }
@@ -57,7 +57,7 @@ export class Lila {
     this.inv = Math.max(0, this.inv - dt); this.mal = Math.max(0, (this.mal || 0) - dt); this.recharge -= dt; this.bisou -= dt;
     if ((c.tx || c.ty) && this.recharge <= 0) this.tire(c);
     const v = Math.hypot(this.vx, this.vy), dc = v < 14 ? 'bas' : Math.abs(this.vx) > Math.abs(this.vy) ? (this.vx > 0 ? 'droite' : 'gauche') : this.vy > 0 ? 'bas' : 'haut', dt2 = c.tx ? (c.tx > 0 ? 'droite' : 'gauche') : c.ty ? (c.ty > 0 ? 'bas' : 'haut') : dc, p = this.pantin;
-    p.dirTete = dt2; p.dirCorps = v < 14 ? dt2 : dc; if (this.mal > 0) p.expr = 'mal'; else if (this.bisou > 0) p.expr = 'bisou'; else if (p.expr !== 'cligne') p.expr = 'normal'; p.anime(dt, v);
+    p.ferme = false; p.dirTete = dt2; p.dirCorps = v < 14 ? dt2 : dc; if (this.mal > 0) p.expr = 'mal'; else if (this.bisou > 0) p.expr = 'bisou'; else if (p.expr !== 'cligne') p.expr = 'normal'; p.anime(dt, v);
     if (s.paillettes && v > 60 && Math.random() < dt * 16) this.jeu.effets.eclat(this.x, this.y, { n: 1, z: 2, v: 14, haut: 26, image: P.etoile, teinte: [0xffd24a, 0xfff3a8], taille: 0.67 }); else if (v > 110 && Math.random() < dt * 7) this.jeu.effets.eclat(this.x, this.y, { n: 1, z: 1, v: 10, haut: 14, grav: 10, image: P.fumee, teinte: 0xd8ccd8, taille: 0.34, vie: 0.35 });
     this.place();
   }

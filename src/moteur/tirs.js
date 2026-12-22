@@ -3,7 +3,7 @@ import { TIR } from './reglages.js';
 import { dansSolide, dist } from './physique.js';
 import { P } from './effets.js';
 import { son } from '../audio/sons.js';
-const TEINTES = [0xff6a8a, 0xf01c4c, 0x6ac0ff, 0x6ae08a, 0xffd24a, 0xc08aff], TE = [0x3e6ac8, 0xff8ac0, 0xfff8dc, 0xf07a3a];
+const TEINTES = [0xff6a8a, 0xf01c4c, 0x6ac0ff, 0x6ae08a, 0xffd24a, 0xc08aff], TE = [0x3e6ac8, 0xff8ac0, 0xfff8dc, 0xf07a3a, 0xffc84a, 0x8a5234, 0xf4f6ff, 0xffb0b8];
 
 export class Tirs {
   constructor(jeu) { this.jeu = jeu; this.amis = []; this.ennemis = []; this.reserve = []; }
@@ -13,12 +13,12 @@ export class Tirs {
     Object.assign(t, { x, y, z: o.z ?? 22, vx: dx * v + (o.hx || 0), vy: dy * v + (o.hy || 0), reste: o.portee ?? s.portee, degats: o.degats ?? s.degats, taille: o.taille ?? s.taille, courbe: s.courbe, rebonds: s.rebonds, perce: s.perce, touches: new Set(), t: 0, coul: o.couleur ?? s.couleur });
     this.amis.push(t); return t;
   }
-  mechant(x, y, dx, dy, o = {}) { const t = this.prend('tirs-ennemis', o.image ?? 0); Object.assign(t, { x, y, z: o.z ?? 14, vx: dx * (o.v ?? 85), vy: dy * (o.v ?? 85), reste: o.portee ?? 210, taille: o.taille ?? 1, t: 0, coul: o.image ?? 0 }); this.ennemis.push(t); return t; }
+  mechant(x, y, dx, dy, o = {}) { const t = this.prend(o.planche ?? 'tirs-ennemis', o.image ?? 0); Object.assign(t, { x, y, z: o.z ?? 14, vx: dx * (o.v ?? 85), vy: dy * (o.v ?? 85), reste: o.portee ?? 210, taille: o.taille ?? 1, t: 0, coul: o.coul ?? o.image ?? 0, tourne: o.tourne || 0 }); this.ennemis.push(t); return t; }
   range(l, i) { const t = l[i]; t.im.setVisible(false); t.om.setVisible(false); this.reserve.push({ im: t.im, om: t.om }); l.splice(i, 1); }
   creve(l, i, teinte) { const t = l[i], f = this.jeu.effets; f.eclat(t.x, t.y, { n: 6, z: t.z, teinte, v: 70, image: l === this.amis ? [P.coeur, P.carre] : P.rond, vie: 0.35, haut: 40 }); if (Math.random() < 0.5) f.tache(t.x, t.y, teinte, 0.35, 0.35); this.range(l, i); }
   // Si un tir vient de battre un boss, on attend la fin du tour avant de tout ranger.
   vide() { if (this.occupe) { this.aVider = true; return; } this.aVider = false; while (this.amis.length) this.range(this.amis, 0); while (this.ennemis.length) this.range(this.ennemis, 0); }
-  place(t) { const y0 = this.jeu.salle.oy; t.im.setPosition(t.x, t.y - t.z).setDepth(101 + t.y - y0).setScale(t.taille * (1 + Math.sin(t.t * 18) * 0.05)); t.om.setPosition(t.x, t.y).setScale(0.3 * t.taille); }
+  place(t) { const y0 = this.jeu.salle.oy; t.im.setPosition(t.x, t.y - t.z).setDepth(101 + t.y - y0).setScale(t.taille * (1 + Math.sin(t.t * 18) * 0.05)); if (t.tourne) t.im.setRotation(t.t * t.tourne); t.om.setPosition(t.x, t.y).setScale(0.3 * t.taille); }
   maj(dt) { this.occupe = true; try { this.avance(dt); } finally { this.occupe = false; } if (this.aVider) this.vide(); }
   avance(dt) {
     const { jeu } = this, s = jeu.salle, b = s.bornes;

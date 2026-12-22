@@ -26,6 +26,7 @@ const SONS = {
   crache: () => note({ f: 330, f2: 130, d: 0.1, v: 0.13, onde: 'square', filtre: 1200 }),
   texte: () => note({ f: 640 * h(), d: 0.025, v: 0.035, onde: 'triangle' }), texteLila: () => note({ f: 860 * h(), d: 0.025, v: 0.035, onde: 'triangle' }), texteJC: () => note({ f: 170 * h(), d: 0.04, v: 0.07, onde: 'square', filtre: 900 }),
   bouton: () => suite([523, 784], 0.04, { v: 0.1, onde: 'triangle' }), page: () => souffle({ f: 1200, f2: 3400, d: 0.26, v: 0.14, q: 0.7 }),
+  chat: () => { const k = h(); note({ f: 620 * k, f2: 880 * k, d: 0.12, v: 0.09, onde: 'triangle' }); note({ f: 880 * k, f2: 520 * k, t: 0.11, d: 0.24, v: 0.09, onde: 'triangle' }); },
   coeur: () => { for (let i = 0; i < 2; i++) { note({ f: 74, f2: 44, t: i * 0.17, d: 0.15, v: 0.5, onde: 'sine' }); } }, coupDeFoudre: () => { suite([523, 659, 784, 988, 1175, 1568], 0.07, { v: 0.09, onde: 'sine', d: 0.6 }); },
   bossMort: () => { for (let i = 0; i < 6; i++) { souffle({ f: 900, f2: 120, t: i * 0.13, d: 0.24, v: 0.3, type: 'lowpass' }); note({ f: 220 - i * 22, f2: 40, t: i * 0.13, d: 0.2, v: 0.25, onde: 'quart' }); } }, victoire: () => { suite([523, 523, 523, 659, 784, 659, 784, 1047], 0.12, { v: 0.14, onde: 'quart' }); suite([262, 330, 392, 523], 0.24, { v: 0.14, onde: 'triangle' }); },
   perdu: () => suite([494, 440, 392, 330], 0.2, { v: 0.13, onde: 'triangle' }),

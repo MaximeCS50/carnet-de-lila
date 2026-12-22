@@ -5,7 +5,8 @@ import { P } from '../moteur/effets.js';
 import { son } from '../audio/sons.js';
 import { ENNEMIS as REG } from '../moteur/reglages.js';
 import { LIVRY } from './livry.js';
-const TOUS = { ...LIVRY };
+import { PARIS } from './paris.js';
+const TOUS = { ...LIVRY, ...PARIS };
 export const creeEnnemi = (jeu, type, x, y, attente) => new Ennemi(jeu, type, x, y, attente);
 
 export class Ennemi {
@@ -22,6 +23,6 @@ export class Ennemi {
   touche(degats, dx, dy, recul) {
     this.pv -= degats; this.flash = 0.08; this.im.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL); if (!this.lourd) { this.kx += dx * recul * (this.d.masse || 1); this.ky += dy * recul * (this.d.masse || 1); } const f = this.jeu.effets; f.eclat(this.x, this.y, { n: 4, z: 14 + this.z, teinte: this.d.sang, v: 80, vie: 0.35 }); son('touche'); this.d.touche?.(this); if (this.pv <= 0) this.meurt();
   }
-  meurt() { if (this.mort) return; this.mort = true; const f = this.jeu.effets; f.arret(0.05); f.secousse(1.4, 110); f.tache(this.x, this.y, this.d.sang[0], 0.9, 0.55); f.eclat(this.x, this.y, { n: 14, z: 12 + this.z, image: this.d.debris || [P.carre, P.fumee], teinte: this.d.sang, v: 130, vie: 0.6, haut: 110 }); f.anneau(this.x, this.y - 8, 26, this.d.sang[1] ?? 0xffffff, 0.22); son('mort'); if (Math.random() < 0.07) this.jeu.salle.lache('demi', this.x, this.y); this.detruit(); }
+  meurt() { if (this.mort) return; this.mort = true; this.d.meurt?.(this); const f = this.jeu.effets; f.arret(0.05); f.secousse(1.4, 110); f.tache(this.x, this.y, this.d.sang[0], 0.9, 0.55); f.eclat(this.x, this.y, { n: 14, z: 12 + this.z, image: this.d.debris || [P.carre, P.fumee], teinte: this.d.sang, v: 130, vie: 0.6, haut: 110 }); f.anneau(this.x, this.y - 8, 26, this.d.sang[1] ?? 0xffffff, 0.22); son('mort'); if (Math.random() < 0.07) this.jeu.salle.lache('demi', this.x, this.y); this.detruit(); }
   detruit() { this.im.destroy(); this.om.destroy(); }
 }

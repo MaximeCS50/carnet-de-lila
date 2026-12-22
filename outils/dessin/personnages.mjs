@@ -184,6 +184,11 @@ export const accCorps = {
     const m = (a, b, c2, d2) => { t.ombre(t.forme().trait(a, b, c2, d2, 5), g, { bas: 1, droite: 1 }); t.peint(t.forme().trait(a, b, c2, d2), '#ffffff'); }; if (p === 4) { if (cote) m(24, 40, 28, 36); else { m(14.5, 40, 12, 36); m(33.5, 40, 36, 36); } } else if (cote) m(24, 39, 24 - av, 46); else { m(14.5, 39, 13.5, 46 + l[0]); m(33.5, 39, 34.5, 46 + l[1]); } },
   bracelet(t, d, p) { const cols = ['#ff5d7a', '#ffd24a', '#57c6b0']; if (p === 4) return; const av = p === 1 ? 3 : p === 3 ? -3 : 0; if (d === 'cote') { cols.forEach((c, i) => t.px(23 - av + i, 46, c)); } else cols.forEach((c, i) => { t.px(12 + i, 45, c); t.px(33 + i, 45, c); }); },
 };
+Object.assign(accCorps, {
+  // L'écharpe moutarde de Max
+  echarpe(t, d) { const g = ['#a8701c', '#e0a02c', '#ffd070'], c = d === 'cote'; if (d !== 'haut') t.ombre(t.forme().rect(c ? 24 : 27, 37, 4, 10), g, { bas: 0, droite: 1 }); if (d !== 'haut') t.rect(c ? 24 : 27, 43, 4, 1, '#fff3d6'); t.ombre(t.forme().ovale(24, 37, c ? 7 : 8.5, 3.2, 3), g, { bas: 1, droite: 1 }); },
+  totebag(t, d, p) { if (p === 4) return; const b = d === 'cote' ? [22, 47] : d === 'haut' ? [15, 48] : [33, 48]; t.peint(t.forme().trait(d === 'haut' ? 30 : d === 'cote' ? 25 : 18, 37, b[0], 45), C.creme[0]); t.ombre(t.forme().rect(b[0] - 4, b[1] - 3, 9, 9), C.creme, { bas: 1, droite: 1 }); t.texte(b[0] - 1, b[1], ['R.R', 'RRR', '.R.'], { R: '#f0506a' }); },
+});
 export const caseAcc = (type, nom, d, p) => {
   if (type === 'tete') { const t = new Toile(L, 46); accTete[nom](t, d); return t; }
   const t = new Toile(L, H); accCorps[nom](t, d, p); const r = new Toile(L, H - COU); r.colle(t, 0, -COU); return r;

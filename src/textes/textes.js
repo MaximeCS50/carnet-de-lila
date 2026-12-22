@@ -25,6 +25,11 @@ export const TEXTES = {
     victoire: [`Je n'ai jamais douté. Presque.`],
   },
 
+  // Phrases propres à un étage ; elles remplacent celles du dessus.
+  maxEtage: {
+    2: { entree: [`Cinq ans, et tu vises toujours aussi bien.`, `Cette fois, je t'aide.`, `Paris, c'est mieux à deux.`, `Après ça, on prend un café ?`, `Je couvre ta gauche !`], vide: [`T'es trop forte.`, `Bientôt diplômée !`, `On n'a pas perdu la main.`], boss: [`Tu connais ton sujet par cœur !`], vulnerable: [`Il cherche ses mots, vas-y !`, `Maintenant, réponds avec le cœur !`], victoire: [`Ma psychologue préférée !`] },
+  },
+
   // Pour chaque objet : le nom, le souvenir, puis ce qu'il change dans le jeu.
   objets: {
     baladeur: [`L'écouteur partagé`, `Un pour toi, un pour moi, la même chanson en boucle.`, `Tes cœurs partent plus vite.`],
@@ -36,14 +41,28 @@ export const TEXTES = {
     gomme: [`La gomme gravée`, `« M + L », au compas. Pas très discret.`, `Tes cœurs rebondissent sur les murs.`],
     bracelet: [`Le bracelet de Lk`, `Ta meilleure amie veille sur toi, même ici.`, `Un cœur de vie en plus.`],
     stylo: [`Le stylo quatre couleurs`, `Celui des petits cœurs dans tes marges.`, `Tes cœurs traversent les ennemis.`],
+    cafe: [`Le café de la machine`, `Pas bon. Indispensable.`, `Tes cœurs partent plus vite.`],
+    surligneur: [`Le surligneur jaune`, `Tout est important. Donc tout est jaune.`, `Tes cœurs sont plus forts et traversent.`],
+    ticket: [`Le ticket de métro`, `Changement à Châtelet. Courage.`, `Tu cours plus vite.`],
+    echarpe: [`L'écharpe moutarde`, `Elle sent encore un peu son parfum à lui.`, `Un cœur de vie en plus.`],
+    freud: [`Le gros livre de psycho`, `Neuf cents pages. Tu l'as vraiment lu.`, `Tes cœurs sont plus gros et plus forts.`],
+    papillons: [`Les petits papiers collants`, `Un sur l'écran, un sur le frigo, un sur le chat.`, `Tu lances un cœur de plus.`],
+    cle: [`La clé avec le mémoire`, `« memoire_final_v7_VRAIMENT_final »`, `Tes cœurs tournent vers leur cible.`],
+    totebag: [`Le grand sac en toile`, `Il contient deux livres, un gilet et toute ta vie.`, `Tes cœurs vont plus loin.`],
+    minette: [`Minette`, `Petite, grise, tout en poils. Elle décide de tout.`, `Elle attrape les tirs qui t'approchent.`],
+    curry: [`Curry`, `Gros, roux, et persuadé d'être léger.`, `Il bondit sur les ennemis.`],
+    diplome: [`Ton master de psychologie`, `Mention très bien. Bravo, Lila.`, `Des cœurs de toutes les couleurs, bien plus forts.`],
+    max2: [`Max, version 2`, `Plus grand, plus barbu, toujours aussi bavard.`, `Il lance des cœurs avec toi.`],
     max: [`Max !`, `Il te suit partout. Il parle un peu trop.`],
   },
   souvenirs: {
     'souvenir-carnet': [`Le carnet de liaison`, `« Bavarde en classe. » Signé : tous les profs.`], 'souvenir-casquette': [`La casquette violette`, `La mode de l'époque. On ne juge pas.`], 'souvenir-plume': [`La plume du lac`, `Un cygne l'a laissée le jour du bisou.`],
+    'souvenir-photomaton': [`Le photomaton`, `Trois photos, trois grimaces, aucune sérieuse.`], 'souvenir-marque': [`Le marque-page`, `Il est resté page 12 pendant tout un hiver.`], 'souvenir-plan': [`Le plan du métro`, `Tous les chemins mènent à Saint-Michel.`],
   },
 
   etages: {
     1: { chapitre: `Chapitre 1`, nom: `L'adolescence`, lieu: `Livry-Gargan`, fin: `Fin du chapitre 1` },
+    2: { chapitre: `Chapitre 2`, nom: `Les retrouvailles`, lieu: `Paris, cinq ans plus tard`, fin: `Fin du chapitre 2` },
   },
   // La rencontre : personne ne parle. Seulement le carnet, au début et à la fin.
   college: {
@@ -59,6 +78,23 @@ export const TEXTES = {
     bisou: `Notre premier bisou.`,
     fin: `Depuis ce soir-là, je te suis partout.`,
   },
+  retrouvailles: {
+    debut: `Cinq ans ont passé. Paris est grand, et tu le traverses toute seule.`,
+    indice: `Cette silhouette, devant la fontaine…`,
+    place: `Place Saint-Michel. Tout le monde se donne rendez-vous ici.`,
+    max1: `Lila ? C'est bien toi ?`,
+    lila1: `Tu portes des lunettes, maintenant.`,
+    max2: `C'est pour être sûr de ne plus te perdre de vue.`,
+    lila2: `Cinq ans… et tu as déjà trouvé une phrase nulle.`,
+    fin: `Cette fois, on ne s'est plus quittés.`,
+    studio: `Ton petit studio. Quelqu'un t'attendait… même deux.`,
+  },
+  jury: { nom: `Le jury`, titre: `de mémoire`, complet: `Le jury de mémoire`,
+    intro: [`Bonjour, mademoiselle. Vous avez vingt minutes.`, `J'ai annoté votre mémoire. Un peu. Partout.`, `Et moi, j'ai apporté mon tampon.`],
+    copies: [`Page 12, une virgule !`, `Et vos sources ?`, `J'ai tout souligné.`], tampons: [`À REVOIR !`, `Et ça ? À REVOIR !`, `Tampon !`], questions: [`Une petite question…`, `Et Freud, dans tout ça ?`, `Vous êtes bien sûre ?`],
+    fatigue: [`Hum… un verre d'eau.`, `Où est ma page…`, `Une seconde…`], protege: [`D'abord mes collègues.`, `Chacun son tour.`], reponses: [`Bien vu !`, `Répondu !`, `Et toc !`],
+    convaincu: [`Bon. C'est excellent, je l'avoue.`, `D'accord, d'accord. Validé !`], notes: [`18/20 !`, `17/20 !`], seul: `Alors, voyons ça entre nous.`,
+    fin: [`Le jury s'est mis d'accord.`, `Et ce n'est pas tous les jours.`, `Mention très bien. Félicitations, Lila !`] },
   jc: { nom: `JC`, titre: `le boss d'Antonin et Pierre Magne`, complet: `JC le boss d'Antonin et Pierre Magne`, cadeau: `Tiens, un cœur avant de commencer.`,
     intro: [`Alors, on vient jouer dans MON salon ?`, `Essuie tes pieds, je viens de laver le carrelage.`], cris: [`Han !`, `Prends ça !`, `Et une droite !`], sol: [`TREMBLEMENT !`, `Et HOP !`], fatigue: [`Pfff… pfff…`, `Deux… secondes…`, `Point de côté…`], colere: `Bon, là, j'enlève les gants !`,
     fin: [`Pfiou… Respect, petite.`, `Bon. Prends soin d'elle, le frisé.`] },

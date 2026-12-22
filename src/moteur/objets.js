@@ -11,8 +11,21 @@ export const OBJETS = {
   gomme: { effet: (s) => { s.rebonds += 1; s.portee *= 1.3; s.couleur = 3; } },
   bracelet: { porte: 'bracelet', effet: (s) => { s.vieMax += 2; }, soin: 4 },
   stylo: { effet: (s) => { s.arcenciel = true; s.degats *= 1.1; s.perce += 1; } },
+  // Étage 2
+  cafe: { etage: 2, effet: (s) => { s.cadence *= 0.78; } },
+  surligneur: { etage: 2, effet: (s) => { s.degats *= 1.3; s.perce += 1; s.couleur = 4; } },
+  ticket: { etage: 2, effet: (s) => { s.vitesseLila *= 1.14; } },
+  echarpe: { etage: 2, porte: 'echarpe', effet: (s) => { s.vieMax += 2; }, soin: 4 },
+  freud: { etage: 2, effet: (s) => { s.taille += 0.4; s.degats *= 1.25; s.couleur = 5; } },
+  papillons: { etage: 2, effet: (s) => { s.double += 1; s.degats *= 0.85; } },
+  cle: { etage: 2, effet: (s) => { s.courbe += 6; s.portee *= 1.15; } },
+  totebag: { etage: 2, porte: 'totebag', effet: (s) => { s.portee *= 1.35; s.vitesse *= 1.12; } },
+  // Hors tirage : donnés par l'histoire. « compagnon » : ne quitte pas l'étage.
+  minette: { special: true, compagnon: true },
+  curry: { special: true, compagnon: true },
+  diplome: { special: true, effet: (s) => { s.arcenciel = true; s.degats *= 1.35; s.taille += 0.2; } },
 };
 export function statistiques(objets) {
   const s = { cadence: TIR.cadence, vitesse: TIR.vitesse, portee: TIR.portee, degats: TIR.degats, taille: 1, couleur: 0, courbe: 0, rebonds: 0, perce: 0, double: 1, arcenciel: false, paillettes: false, vitesseLila: LILA.vitesse, vieMax: LILA.vie };
-  objets.forEach((o) => OBJETS[o]?.effet(s)); s.taille = Math.min(2.2, s.taille); s.cadence = Math.max(0.13, s.cadence); return s;
+  objets.forEach((o) => OBJETS[o]?.effet?.(s)); s.taille = Math.min(2.2, s.taille); s.cadence = Math.max(0.13, s.cadence); return s;
 }

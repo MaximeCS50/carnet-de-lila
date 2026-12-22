@@ -3,6 +3,8 @@ const R = (s, n) => Array(n).fill(s);
 const basse = (a, b = a) => `${a} . ${a} . . ${a} . ${a} ${b} . ${a} . . ${a} ${b} .`;
 const arp = (...n) => Array.from({ length: 16 }, (_, i) => (i % 2 ? '.' : n[(i / 2) % n.length])).join(' ');
 const galop = (a, b) => `${a} . ${a} ${a} ${a} . ${a} ${a} ${b} . ${b} ${b} ${a} . ${a} ${a}`;
+const pompe = (a, b) => `${a} . . . . . . . ${b} . . . . . . .`;
+const contre = (x, y, z) => `. . . . ${x} . ${z} . . . . . ${y} . ${z} .`;
 const tenu = (n) => `${n} ${R('-', 15).join(' ')}`;
 
 export const PARTITIONS = {
@@ -19,6 +21,19 @@ export const PARTITIONS = {
     { son: 'arpege', mesures: [arp('E3', 'G3', 'B3', 'G3'), arp('E3', 'G3', 'A#3', 'G3'), arp('E3', 'G3', 'C4', 'G3'), arp('D#3', 'F#3', 'B3', 'A3'), arp('E3', 'G3', 'B3', 'E4'), arp('G3', 'B3', 'D4', 'B3'), arp('A3', 'C4', 'E4', 'C4'), arp('B3', 'D#4', 'F#4', 'A4')] },
     { son: 'chant', mesures: ['E4 - . E4 - . G4 - . . B4 - A#4 - B4 -', '. . E4 - . . G4 - A#4 - - - A4 - G4 -', 'C5 - - B4 - - G4 - E4 - - - . . E4 -', 'F#4 - - A4 - - B4 - D#5 - - - B4 - - -', 'E5 - . E5 - . D5 - B4 - - - G4 - B4 -', 'D5 - - B4 - - G4 - B4 - - - D5 - - -', 'C5 - - E5 - - C5 - A4 - - - C5 - B4 -', 'A4 - F#4 - D#4 - F#4 - B4 - - - . . . .'] },
     { son: 'tambour', mesures: [...R('g . h g c . h g g g h . c . h h', 7), 'g . h g c . h g c . c . c c c c'] } ] },
+  // Étage 2 : Paris, un air de guinguette un peu mélancolique (ré mineur)
+  paris: { tempo: 112, balance: 0.16, pistes: [
+    { son: 'basse', mesures: [pompe('D2', 'A2'), pompe('D2', 'F2'), pompe('G2', 'D3'), pompe('A2', 'E2'), pompe('D2', 'A2'), pompe('A#2', 'F2'), pompe('E2', 'A2'), pompe('D2', 'A2'), pompe('G2', 'D3'), pompe('C3', 'G2'), pompe('F2', 'C3'), pompe('A#2', 'F2'), pompe('E2', 'A#2'), pompe('A2', 'E2'), pompe('D2', 'F2'), pompe('A2', 'C#3')] },
+    { son: 'arpege', mesures: [contre('F3', 'A3', 'D4'), contre('F3', 'A3', 'D4'), contre('G3', 'A#3', 'D4'), contre('G3', 'A3', 'C#4'), contre('F3', 'A3', 'D4'), contre('F3', 'A#3', 'D4'), contre('G3', 'A#3', 'C#4'), contre('F3', 'A3', 'D4'), contre('G3', 'A#3', 'D4'), contre('G3', 'C4', 'E4'), contre('A3', 'C4', 'F4'), contre('A#3', 'D4', 'F4'), contre('G3', 'A#3', 'E4'), contre('G3', 'C#4', 'E4'), contre('F3', 'A3', 'D4'), contre('G3', 'A3', 'C#4')] },
+    { son: 'chant', mesures: ['A4 - - F4 - - E4 - D4 - - - . . E4 -', 'F4 - - A4 - - D5 - C5 - A4 - - - . .', 'A#4 - - G4 - - A#4 - D5 - - - C5 - A#4 -', 'A4 - - C#5 - - E5 - A4 - - - - - . .', 'A4 - - F4 - - E4 - D4 - - - F4 - A4 -', 'D5 - - F5 - - E5 - D5 - A#4 - - - . .', 'C#5 - D5 - E5 - - - G4 - - - A4 - A#4 -', 'A4 - - - F4 - E4 - D4 - - - - - . .', ...R(R('.', 16).join(' '), 8)] },
+    { son: 'clochette', mesures: [...R(R('.', 16).join(' '), 8), 'D5 . . . A#4 . . . G5 . . . F5 . . .', 'E5 . . . C5 . . . G5 . . . . . . .', 'F5 . . . C5 . . . A5 . . . G5 . . .', 'F5 . . . D5 . . . A#4 . . . . . . .', 'E5 . . . G5 . . . A#5 . . . G5 . . .', 'E5 . . . C#5 . . . A4 . . . . . . .', 'D5 . . . F5 . . . A5 . . . F5 . . .', 'E5 . . . C#5 . . . G4 . . . . . . .'] },
+    { son: 'tambour', mesures: [...R('g . . . c . h . g . . . c . . h', 7), 'g . . . c . h . g . c . c . c .', ...R('. . . . h . . . . . . . h . . h', 8)] } ] },
+  // Le jury : l'horloge tourne (la mineur)
+  jury: { tempo: 132, balance: 0, pistes: [
+    { son: 'basse', mesures: [galop('A1', 'E2'), galop('A1', 'C2'), galop('F2', 'C2'), galop('E2', 'G#2'), galop('D2', 'F2'), galop('A1', 'E2'), galop('B1', 'F2'), galop('E2', 'G#2')] },
+    { son: 'arpege', mesures: [arp('A3', 'E4', 'C4', 'E4'), arp('A3', 'E4', 'C4', 'A4'), arp('A3', 'F4', 'C4', 'F4'), arp('G#3', 'E4', 'B3', 'E4'), arp('A3', 'F4', 'D4', 'F4'), arp('A3', 'E4', 'C4', 'E4'), arp('B3', 'F4', 'D4', 'G#4'), arp('G#3', 'E4', 'B3', 'D4')] },
+    { son: 'chant', mesures: ['A4 . A4 . C5 . A4 . E5 - - - D5 - C5 -', 'A4 . A4 . C5 . E5 . A5 - - - G5 - E5 -', 'F5 - - E5 - - C5 - A4 - - - C5 - F5 -', 'E5 - - - B4 - - - G#4 - B4 - E5 - - -', 'D5 . D5 . F5 . D5 . A5 - - - F5 - D5 -', 'C5 . C5 . E5 . C5 . A5 - - - E5 - C5 -', 'B4 - - D5 - - F5 - G#5 - - - F5 - D5 -', 'E5 - - - G#4 - B4 - E5 - - - . . . .'] },
+    { son: 'tambour', mesures: [...R('g . h . c . h . g . h g c . h .', 7), 'g . h . c . h . c . c . c c c c'] } ] },
   // Moments tendres (do majeur, boîte à musique)
   tendre: { tempo: 74, balance: 0, pistes: [
     { son: 'nappe', mesures: [tenu('C4'), tenu('B3'), tenu('A3'), tenu('A3'), tenu('G3'), tenu('A3'), tenu('A3'), tenu('B3')] }, { son: 'nappe', mesures: [tenu('E4'), tenu('D4'), tenu('C4'), tenu('C4'), tenu('E4'), tenu('C4'), tenu('D4'), tenu('F4')] },

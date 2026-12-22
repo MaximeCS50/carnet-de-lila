@@ -7,6 +7,10 @@ import { FONDS } from './decors-livry.mjs';
 import { OBSTACLES, socle } from './accessoires-livry.mjs';
 import { ENNEMIS, imagesEnnemi } from './ennemis-livry.mjs';
 import * as JC from './jc.mjs';
+import { FONDS2 } from './decors-paris.mjs';
+import { OBSTACLES2 } from './accessoires-paris.mjs';
+import { ENNEMIS2 } from './ennemis-paris.mjs';
+import * as Ju from './jury.mjs';
 import * as O from './objets.mjs';
 import * as Sc from './scenes.mjs';
 
@@ -28,12 +32,13 @@ export function planches() {
   for (const [nom, q] of Object.entries(QUI)) { met(`tete-${nom}`, DIRS.flatMap((d) => EXPR.map((e) => tete(q, d, e)))); met(`corps-${nom}`, DIRS.flatMap((d) => [0, 1, 2, 3, 4].map((i) => corps(q, d, i)))); }
   for (const n of Object.keys(accTete)) met(`acc-${n}`, DIRS.flatMap((d) => EXPR.map(() => caseAcc('tete', n, d, 0))));
   for (const n of Object.keys(accCorps)) met(`acc-${n}`, DIRS.flatMap((d) => [0, 1, 2, 3, 4].map((i) => caseAcc('corps', n, d, i))));
-  met('minette', chat('minette')); met('curry', chat('curry'));
-  for (const [n, f] of Object.entries(FONDS)) met(`fond-${n}`, f());
-  for (const [n, f] of Object.entries(OBSTACLES)) met(`obs-${n}`, f());
+  for (const n of ['minette', 'curry']) { met(n, chat(n)); met(`objet-${n}`, chat(n)); }
+  for (const [n, f] of Object.entries({ ...FONDS, ...FONDS2 })) met(`fond-${n}`, f());
+  for (const [n, f] of Object.entries({ ...OBSTACLES, ...OBSTACLES2 })) met(`obs-${n}`, f());
   met('socle', socle());
-  for (const [n, e] of Object.entries(ENNEMIS)) met(`en-${n}`, imagesEnnemi(e));
+  for (const [n, e] of Object.entries({ ...ENNEMIS, ...ENNEMIS2 })) met(`en-${n}`, imagesEnnemi(e));
   met('jc-corps', JC.corpsJC()); met('jc-tete', [0, 1, 2, 3, 4].map(JC.teteJC)); met('jc-poing', [JC.poingJC(0), JC.poingJC(1)]); met('jc-manche', JC.mancheJC());
+  met('jury', [0, 1, 2].flatMap((n) => [0, 1, 2, 3, 4].map((e) => Ju.examinateur(n, e)))); met('jury-bureau', Ju.bureauJury()); met('jury-tampon', Ju.tampon()); met('jury-marque', Ju.marque()); met('jury-question', [Ju.bulleQuestion(0), Ju.bulleQuestion(1)]); met('copie', O.copie()); met('tirs-paris', O.tirsParis());
   for (const [n, f] of Object.entries(O.OBJETS)) met(`objet-${n}`, icone(f));
   for (const [n, f] of Object.entries(O.SOUVENIRS)) met(n, icone(f));
   for (const [n, f] of Object.entries(O.PICKUPS)) met(`ramasse-${n}`, f());
