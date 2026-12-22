@@ -68,7 +68,7 @@ export function planches(part = [0, 1]) {
   for (const [n, f] of tous(O.SOUVENIRS, J.SOUVENIRS3, V.SOUVENIRS4)) met(n, () => icone(f));
   for (const [n, f] of Object.entries(O.PICKUPS)) met(`ramasse-${n}`, () => f()); met('ramasse-lait', () => V.lait());
   for (const [n, f] of tous(MEUBLES, MEUBLES_AVION, PAYSAGE4, COUCHES_RADEAU)) met(`meuble-${n}`, () => f());
-  met('lueur', () => V.lueur());
+  met('lueur', () => V.lueur()); met('halo', () => V.lueur(300, 210));
   met('conducteur', () => [0, 1, 2, 3, 4, 5, 6, 7].map(G.conducteur)); met('tete-conducteur', () => G.teteConducteur()); met('rer-motrice', () => [G.motrice(), miroir(G.motrice()), G.motrice(true), miroir(G.motrice(true))]); met('rer-wagon', () => G.wagon()); met('feu', () => [G.feu(false), G.feu(true)]); met('patient', () => [0, 1, 2, 3].map(J.patient)); met('tete-patient', () => J.tetePatient()); met('tete-patient-gueri', () => J.tetePatient(true)); met('tirs-jour', () => J.tirsJour());
   // Étage 4 : ce qui bouge en Chine, puis le Poulet et tout son piment
   const n4 = [0, 1, 2, 3]; met('hotesse', () => [hotesse(0), hotesse(1)]); met('libellule', () => [libellule(0), libellule(1)]); met('bouillon', () => n4.map(bouillon)); met('lanterne-eau', () => [lanterneEau(0), lanterneEau(1)]); met('sceau', () => Object.keys(V.SCEAUX).map(V.sceau)); met('tirs-chine', () => V.tirsChine()); met('eclabousse', () => V.eclabousse());

@@ -39,7 +39,7 @@ export const marmite = {
 };
 
 // Le feu d'artifice : une fusée monte, puis s'ouvre en fleur, en couronne ou en cœur au-dessus des toits.
-const COULEURS = [[0xff6a8a, 0xffd0d8], [0xffc83a, 0xfff6c0], [0x5ae8ff, 0xdcffff], [0xb48aff, 0xf0e0ff], [0x7dffa0, 0xe8ffe8], [0xff8a4a, 0xffe0b0]];
+const COULEURS = [[0xff2a5c, 0xff9ab0], [0xffa61c, 0xffe28a], [0x1ab8ff, 0x9ae8ff], [0x9a48ff, 0xd8b0ff], [0x2af070, 0xa8ffc0], [0xff5a1c, 0xffb888]];
 function etincelles() { // la direction de chaque étincelle, selon la forme tirée au sort
   const d = Math.random(), p = []; if (d < 0.34) for (let i = 0; i < 34; i++) { const a = (i / 34) * Math.PI * 2; p.push([(16 * Math.sin(a) ** 3) / 15, -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 15]); } else for (const [n, q] of d < 0.6 ? [[26, 1]] : [[26, 1], [18, 0.68], [9, 0.34]]) for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + q; p.push([Math.cos(a) * q, Math.sin(a) * q]); } return p;
 }
@@ -49,6 +49,6 @@ export function feuArtifice(s, jeu, dt) {
   for (const q of [...s.fusees]) {
     if (!q.p) { q.y -= 105 * dt; for (let i = 0; i < 6; i++) point(q.x + Math.sin(q.y * 0.5 + i), q.y + i * 3, 2, 0xffe9b0, 0.9 - i * 0.14); if (q.y > q.haut) continue; q.p = etincelles(); son('petard'); const l = s.garde(jeu.add.image(s.ox + q.x, s.oy + q.y, 'lueur').setTint(q.c[0]).setBlendMode('ADD').setDepth(0.5).setScale(1).setAlpha(0.75)), sol = s.garde(jeu.add.image(s.ox + q.x, s.oy + 206, 'lueur').setTint(q.c[0]).setBlendMode('ADD').setDepth(2.6).setScale(4.6, 2.2).setAlpha(0.2)); jeu.tweens.add({ targets: l, scale: 2.6, alpha: 0, duration: 800, ease: 'Cubic.out', onComplete: () => l.destroy() }); jeu.tweens.add({ targets: sol, alpha: 0, duration: 900, onComplete: () => sol.destroy() }); }
     q.t += dt; const k = q.t / 1.9; if (k >= 1) { s.fusees.splice(s.fusees.indexOf(q), 1); continue; }
-    for (let e = 6; e >= 0; e--) { const u = Math.max(0, k - e * 0.026), R = q.R * (1 - (1 - u) ** 3.4), a = (1 - k ** 3) * (1 - e * 0.13) * (k > 0.6 && Math.random() < 0.35 ? 0.2 : 1); for (const [dx, dy] of q.p) point(q.x + dx * R, q.y + dy * R + u * u * 16, e ? 2 : 3, k < 0.1 ? 0xffffff : !e && k < 0.35 ? q.c[1] : q.c[0], a); }
+    for (let e = 6; e >= 0; e--) { const u = Math.max(0, k - e * 0.026), R = q.R * (1 - (1 - u) ** 3.4), a = (1 - k ** 3) * (1 - e * 0.13) * (k > 0.6 && Math.random() < 0.35 ? 0.2 : 1); for (const [dx, dy] of q.p) point(q.x + dx * R, q.y + dy * R + u * u * 16, e ? 2 : 3, k < 0.06 ? 0xffffff : !e && k < 0.4 ? q.c[1] : q.c[0], a); }
   }
 }
