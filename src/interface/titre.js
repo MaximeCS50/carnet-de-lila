@@ -1,4 +1,4 @@
-// L'écran-titre : le lac la nuit, Lila et Max, et le carnet à ouvrir.
+// L'écran-titre : Paris au crépuscule, Lila et Max, et le carnet à ouvrir.
 import Phaser from 'phaser';
 import { cadre, vue } from '../moteur/ecran.js';
 import { texte } from '../moteur/images.js';

@@ -2,9 +2,10 @@
 import planches from './images.json';
 export { planches };
 export function charge(scene) {
+  const v = `?v=${__IMAGES__}`; // empreinte calculée dans vite.config.js
   scene.load.setPath('images/');
-  for (const [nom, [l, h, n]] of Object.entries(planches)) if (n > 1) scene.load.spritesheet(nom, `${nom}.png`, { frameWidth: l, frameHeight: h }); else scene.load.image(nom, `${nom}.png`);
-  scene.load.bitmapFont('police', 'police.png', 'police.xml'); scene.load.bitmapFont('police-bord', 'police-bord.png', 'police-bord.xml');
+  for (const [nom, [l, h, n]] of Object.entries(planches)) if (n > 1) scene.load.spritesheet(nom, `${nom}.png${v}`, { frameWidth: l, frameHeight: h }); else scene.load.image(nom, `${nom}.png${v}`);
+  scene.load.bitmapFont('police', `police.png${v}`, `police.xml${v}`); scene.load.bitmapFont('police-bord', `police-bord.png${v}`, `police-bord.xml${v}`);
 }
 // Texte en pixels. k = taille (les tiers restent nets : 1, 4/3, 5/3, 2…), largeur = retour à la ligne.
 export function texte(scene, x, y, s, { k = 1, teinte = 0xffffff, bord = true, centre = true, largeur = 0 } = {}) {
