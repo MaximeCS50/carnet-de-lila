@@ -175,7 +175,6 @@ export const accTete = {
     if (d === 'cote') { t.ombre(t.forme().ovale(16, 26, 4, 5), r); t.peint(t.forme().trait(17, 20, 20, 8, 2), '#3a3444'); }
     else { t.ombre(t.forme().ovale(9, 26, 3, 5).ovale(39, 26, 3, 5), r); t.peint(t.forme().si((x, y) => { const k = Math.hypot((x + 0.5 - 24) / 16.5, (y + 0.5 - 22) / 16.5); return k <= 1 && k > 0.9 && y < 21; }), '#3a3444'); }
   },
-  gloss(t, d) { if (d !== 'haut') { const x = d === 'cote' ? 30 : 24; t.rect(x - 2, 34, 4, 1, '#ff3d68'); t.px(x + 1, 33, '#ffd0dc'); } },
 };
 export const accCorps = {
   baskets(t, d, p) { const a = p === 1 ? 2 : 0, b = p === 3 ? 2 : 0, av = p === 1 ? 3 : p === 3 ? -3 : 0, f = C.rougeC; const f1 = t.forme(); if (d === 'cote') f1.ovale(24.6 - av, 57 - (av > 0 ? 1 : 0), 3.4, 2.2, 3).ovale(24.6 + av, 57 - (av < 0 ? 1 : 0), 3.4, 2.2, 3); else f1.ovale(19.5, 57 - a, 3.4, 2.2, 3).ovale(28.5, 57 - b, 3.4, 2.2, 3); t.ombre(f1, f, { bas: 0, droite: 1 }); t.peint(f1.copie().si((x, y) => f1.a(x, y + 1), 0), '#ffffff'); },
@@ -193,4 +192,4 @@ export const caseAcc = (type, nom, d, p) => {
   if (type === 'tete') { const t = new Toile(L, 46); accTete[nom](t, d); return t; }
   const t = new Toile(L, H); accCorps[nom](t, d, p); const r = new Toile(L, H - COU); r.colle(t, 0, -COU); return r;
 };
-export const QUI = { 'lila-ado': { qui: 'lila', ado: true }, 'lila-adulte': { qui: 'lila' }, 'max-ado': { qui: 'max', ado: true, modele: 1 }, 'max-adulte': { qui: 'max', modele: 'adulte' } };
+export const QUI = { 'lila-ado': { qui: 'lila', ado: true }, 'lila-adulte': { qui: 'lila' }, 'max-ado': { qui: 'max', ado: true, modele: 5 }, 'max-adulte': { qui: 'max', modele: 'adulte' } };

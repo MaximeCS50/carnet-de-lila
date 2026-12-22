@@ -23,4 +23,6 @@ export const PORTES = { glissement: 0.42, delaiFermeture: 0.18 };
 export const RECOMPENSE = { chance: 0.42 };     // chance d'un petit cadeau quand une salle est vidée
 export const ENNEMIS = { delaiReveil: 0.75, vitesse: 1, degats: 1 };
 export const EFFETS = { tremblement: 1, arretImage: 0.045, particules: 160 };
-export const MAX = { distance: 34, pauseBulles: 9, dureeBulle: 2.8, tirV2: 1.6, degatsV2: 2 };
+// Le cortège derrière Lila : places = distance de chacun sur son chemin (Max, Minette, Curry).
+export const CORTEGE = { places: [44, 80, 111], placesSansMax: [40, 71], depart: 9, vitesse: 270, souplesse: 11, gabaritLila: [21, 11] };
+export const MAX = { pauseBulles: 9, dureeBulle: 2.8, tirV2: 1.6, degatsV2: 2 };

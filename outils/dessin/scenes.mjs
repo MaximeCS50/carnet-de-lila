@@ -4,6 +4,7 @@ import { C } from './couleurs.mjs';
 import { coeur } from './objets.mjs';
 import { tete, corps, QUI } from './personnages.mjs';
 import * as A from './accessoires-livry.mjs';
+import { monstera } from './plantes.mjs';
 const { L, H, x0, y0, x1, y1 } = S, l = x1 - x0, h = y1 - y0, K = C.trait;
 const CANAPE = ['#23232f', '#3c3d4e', '#5a5b70'], CHENE = ['#a8743c', '#d8a462', '#f4cc90'], GRIS = ['#5a5c66', '#82848e', '#aaacb4'], BLEU = ['#123a5a', '#1c5078', '#2f6c98'];
 
@@ -32,11 +33,6 @@ export function couple() { const t = new Toile(124, 66), xl = 46, xm = 78, haut 
   for (let x = 16; x < 108; x += 4) { let y = 57; while (y > 40 && !f.a(x, y)) y--; t.rect(x, y, 2, 4, cr); }
   for (const x of [xl - 6, xl + 7, xm + 6]) t.ombre(t.forme().ovale(x, 18, 3, 2.6), C.peau, { bas: 1, droite: 1 }); // leurs mains
   return t.contour(K); }
-export function monstera() { const t = new Toile(92, 118), v = ['#1e4a34', '#2f7048', '#5aa466'];
-  t.ombre(t.forme().trait(32, 92, 27, 114, 3).trait(58, 92, 63, 114, 3), CHENE, { bas: 0, droite: 1 }); t.ombre(t.forme().poly([[27, 82], [63, 82], [59, 106], [31, 106]]), ['#c0b8b0', '#f0eae2', '#ffffff'], { bas: 3, droite: 4 }); t.ombre(t.forme().ovale(45, 83, 18, 4), ['#c0b8b0', '#f0eae2', '#ffffff']); t.peint(t.forme().ovale(45, 83, 15, 2.6), '#4a2c28');
-  const feuille = (cx, cy, a, r) => { t.peint(t.forme().trait(45, 82, (45 + cx) / 2 + (cx - 45) * 0.1, (82 + cy) / 2 + 4, 2).trait((45 + cx) / 2 + (cx - 45) * 0.1, (82 + cy) / 2 + 4, cx, cy, 2), '#3f7a4a'); const c = Math.cos(a), s = Math.sin(a), uv = (x, y) => { const X = x + 0.5 - cx, Y = y + 0.5 - cy; return [(X * c + Y * s) / r, (-X * s + Y * c) / r]; };
-    const f = t.forme().si((x, y) => { const [u, w] = uv(x, y), b = Math.abs(w); if (u < -0.62 + b * -0.5 + (b < 0.12 ? 0.25 : 0)) return false; if (u * u * (u > 0 ? 0.85 : 1.6) + b * b * 1.25 > 0.98 - Math.max(0, u) * b * 0.7) return false; return !(b > 0.36 && Math.sin((u + b * 0.55) * 9.5) > 0.62); }), o = new Toile(92, 118); o.ombre(f, v, { bas: 2, droite: 2 }); o.peint(o.forme().si((x, y) => f.a(x, y) && Math.abs(uv(x, y)[1]) < 0.055), '#a8d890'); o.contour('#17302a'); t.colle(o, 0, 0); };
-  for (const p of [[45, 30, -1.6, 24], [22, 44, -2.5, 20], [69, 42, -0.7, 21], [15, 68, 2.8, 16], [76, 68, 0.3, 16], [34, 58, -2.0, 17], [58, 60, -0.9, 17]]) feuille(...p); return t.contour(K); }
 export function lampeBoule() { const t = new Toile(26, 26); t.ombre(t.forme().ovale(13, 13, 11, 11), ['#d8641c', '#ff9a3c', '#ffc070'], { bas: 3, droite: 3, haut: 2, gauche: 2 }); t.peint(t.forme().ovale(12, 11, 6.5, 6), '#ffc878'); t.peint(t.forme().ovale(10, 9, 3, 2.6), '#fff4d0'); return t.contour('#7a3010'); }
 export function platine() { const t = new Toile(62, 72); // un meuble bas, la platine dessus, les vinyles dedans
   t.ombre(t.forme().rect(3, 36, 56, 30), CHENE, { bas: 2, droite: 2 }); t.rect(6, 42, 50, 21, '#5a3420'); t.rect(30, 42, 2, 21, CHENE[1]); let x = 7; for (const c of ['#c43c50', '#3a6a8a', '#e0a02c', '#f4ede4', '#4a9a7c', '#7a3ac0', '#e86a9a', '#262c52', '#ee9a45']) { if (x > 28 && x < 33) x = 33; t.rect(x, 45, 2, 18, c); t.px(x, 48, '#ffffffaa'); x += 2 + (x % 3 === 0); } t.ombre(t.forme().rect(40, 47, 14, 16), ['#c86a30', '#f0a060', '#ffd0a0']); t.peint(t.forme().ovale(47, 55, 4, 4), '#c43c50'); t.rect(6, 66, 4, 5, CHENE[0]); t.rect(52, 66, 4, 5, CHENE[0]);
@@ -61,21 +57,10 @@ export function salon(noel) { const t = new Toile(L, H), { x0, x1 } = PIECE, l =
   if (noel) for (let i = 0; i < 29; i++) { const x = 88 + i * 12, y = 3 + Math.abs(Math.sin(i * 0.52)) * 8 | 0; t.rect(x - 6, y - 1, 12, 1, '#2c4a3a'); t.rect(x, y, 3, 4, ['#ffd24a', '#ff6a8a', '#7ad0ff', '#a8e07a'][i % 4]); lumiere(t, x + 1, y + 2, 11, 11, '#fff0c0', 0.55, 3); }
   const ombre = (x, y, a, b) => t.peint(t.forme().ovale(x, y, a, b, 3).dans(sol), '#1a102855'); ombre(256, 164, 106, 9); ombre(116, 138, 32, 5); ombre(394, 160, 26, 6);
   if (noel) lumiere(t, 254, 262, 100, 44, '#8ac0ff', 0.3);
-  t.colle(platine(), 86, 70); colleBas(t, lampadaireNoir(), 160, 128); colleBas(t, canape(), 254, 170, false); colleBas(t, monstera(), 392, 162, false); colleBas(t, pouf(), 114, 226); colleBas(t, teleDos(), 230, 282, false);
+  t.colle(platine(), 86, 70); colleBas(t, lampadaireNoir(), 160, 128); colleBas(t, canape(), 254, 170, false); colleBas(t, monstera(), 392, 160, false); colleBas(t, pouf(), 114, 226); colleBas(t, teleDos(), 230, 282, false);
   lumiere(t, 374, 172, 66, 44, '#ff9a4a', noel ? 0.55 : 0.25); colleBas(t, lampeBoule(), 374, 184);
   if (noel) { lumiere(t, 176, 78, 90, 84, '#ffe0a0', 0.45); lumiere(t, 250, 206, 190, 100, '#ffc888', 0.35); for (let y = 0; y < H; y++) for (let x = 0; x < L; x++) if (y > 88 || x < x0 || x > x1) { const c = t.lit(x, y), d = Math.hypot((x - 256) / 230, (y - 170) / 165); if (d > 0.55) t.px(x, y, melange(c, '#1a1038', Math.min(0.5, (Math.floor((d - 0.55) * 8 + trame(x, y)) / 8)))); } }
   else lumiere(t, 260, 190, 200, 120, '#fff0c8', 0.4); vignette(t, '#0c0a20', 0.6); return t; }
 
-export function titre() { const W = 900, HH = 320, t = new Toile(W, HH), al = hasard(2026); // nuit au bord du lac
-  for (let y = 0; y < HH; y++) for (let x = 0; x < W; x++) { const k = Math.floor((y / 190) * 7 + trame(x, y)) / 7; t.px(x, y, melange('#161236', '#7a3e72', Math.min(1, k))); }
-  for (let i = 0; i < 190; i++) { const x = al() * W | 0, y = al() * 130 | 0; t.px(x, y, '#ffe9d0'); if (al() < 0.16) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) t.px(x + a, y + b, '#ffe9d0aa'); }
-  t.peint(t.forme().ovale(450, 62, 30, 30), '#fff0cc'); t.peint(t.forme().ovale(442, 56, 6, 5).ovale(460, 70, 8, 6).ovale(458, 48, 4, 3), '#ecd4a8'); lumiere(t, 450, 62, 190, 120, '#ffd8a8', 0.4);
-  for (let x = 0; x < W; x++) { const n = 40 + Math.sin(x / 60) * 14 + Math.sin(x / 23) * 6; t.rect(x, 186 - n | 0, 1, n + 2 | 0, '#2c1e48'); const m = 20 + Math.sin(x / 33 + 2) * 7 + Math.sin(x / 9) * 3; t.rect(x, 186 - m | 0, 1, m + 2 | 0, '#1c1434'); }
-  for (let i = 0; i < 46; i++) { const x = al() * W | 0; t.rect(x, 170 + al() * 13 | 0, 2, 2, '#ffc868'); }
-  for (let y = 186; y < 262; y++) for (let x = 0; x < W; x++) { const k = Math.floor(((y - 186) / 76) * 6 + trame(x, y)) / 6; t.px(x, y, melange('#6a3a6c', '#1c1a44', k)); }
-  for (let i = 0; i < 36; i++) { const w = 8 + i * 2.3 + al() * 16, y = 187 + i * 2.1 | 0; t.rect(450 - w / 2 + (al() - 0.5) * 12 | 0, y, w | 0, 1, '#ffe0b0'); } for (let i = 0; i < 260; i++) { const y = 190 + al() * 70 | 0, n = 4 + al() * 18 | 0; t.rect(al() * W | 0, y, n, 1, al() < 0.5 ? '#8a5488' : '#332a5c'); }
-  t.rect(0, 262, W, 58, '#141028'); grain(t, 0, 266, W, 54, ['#1c1636', '#241c44'], 2600); const b = ['#24162c', '#4a2e40', '#74506a']; for (const y of [240, 252]) { t.rect(0, y, W, 5, b[1]); t.rect(0, y, W, 1, b[2]); t.rect(0, y + 4, W, 1, b[0]); } for (let x = 10; x < W; x += 52) { t.rect(x, 232, 8, 38, b[1]); t.rect(x, 232, 2, 38, b[2]); t.rect(x + 7, 232, 1, 38, b[0]); t.rect(x - 1, 230, 10, 3, b[2]); }
-  for (const x of [214, 686]) { t.colle(A.lampadaire(), x - 11, 184); lumiere(t, x, 200, 100, 90, '#ffc868', 0.5); } vignette(t, '#0a0618', 0.7); return t; }
-export function logo() { const t = new Toile(300, 74); return t; }
 export function motif() { const t = new Toile(128, 128); t.rect(0, 0, 128, 128, '#150e1e'); const al = hasard(8); grain(t, 0, 0, 128, 128, ['#1a1226', '#110a18'], 1500); const c = '#241a32'; const co = ['.C.C.', 'C.C.C', 'C...C', '.C.C.', '..C..'], et = ['..C..', '..C..', 'CCCCC', '.C.C.', 'C...C'], av = ['C......', 'CCCC...', '.CCCCCC', '..CC...'], fl = ['.C.', 'C.C', '.C.', '.C.', '.CC']; [[12, 14, co], [58, 26, et], [100, 12, fl], [30, 58, av], [84, 62, co], [8, 96, et], [52, 104, fl], [104, 98, av]].forEach(([x, y, d]) => t.texte(x, y, d, { C: c })); return t; }
 export function icone() { const t = new Toile(60, 60); for (let y = 0; y < 60; y++) for (let x = 0; x < 60; x++) t.px(x, y, melange('#ff9aa8', '#7a3e92', Math.floor((y / 60) * 6 + trame(x, y)) / 6)); t.colle(coeur(56, 52, ['#d83a60', '#f0506a', '#ff8a9c', '#8a1c3c']), 2, 5); t.colle(tete(QUI['lila-adulte'], 'bas', 'joie'), 6, 8); const g = new Toile(180, 180); g.colle(t, 0, 0, 3); return g; }

@@ -8,11 +8,13 @@ import { OBSTACLES, socle } from './accessoires-livry.mjs';
 import { ENNEMIS, imagesEnnemi } from './ennemis-livry.mjs';
 import * as JC from './jc.mjs';
 import { FONDS2 } from './decors-paris.mjs';
+import { FONDS3 } from './lieux-paris.mjs';
 import { OBSTACLES2 } from './accessoires-paris.mjs';
 import { ENNEMIS2 } from './ennemis-paris.mjs';
 import * as Ju from './jury.mjs';
 import * as O from './objets.mjs';
 import * as Sc from './scenes.mjs';
+import { titre } from './titre.mjs';
 
 const bande = (images) => { const l = Math.max(...images.map((i) => i.l)), h = Math.max(...images.map((i) => i.h)), t = new Toile(l * images.length, h); images.forEach((im, i) => t.colle(im, i * l + ((l - im.l) >> 1), h - im.h)); return { toile: t, l, h, n: images.length }; };
 const icone = (f) => { const t = new Toile(30, 30); f(t); return t.contour('#2a1a24'); };
@@ -33,7 +35,7 @@ export function planches() {
   for (const n of Object.keys(accTete)) met(`acc-${n}`, DIRS.flatMap((d) => EXPR.map(() => caseAcc('tete', n, d, 0))));
   for (const n of Object.keys(accCorps)) met(`acc-${n}`, DIRS.flatMap((d) => [0, 1, 2, 3, 4].map((i) => caseAcc('corps', n, d, i))));
   for (const n of ['minette', 'curry']) { met(n, chat(n)); met(`objet-${n}`, chat(n)); }
-  for (const [n, f] of Object.entries({ ...FONDS, ...FONDS2 })) met(`fond-${n}`, f());
+  for (const [n, f] of Object.entries({ ...FONDS, ...FONDS2, ...FONDS3 })) met(`fond-${n}`, f());
   for (const [n, f] of Object.entries({ ...OBSTACLES, ...OBSTACLES2 })) met(`obs-${n}`, f());
   met('socle', socle());
   for (const [n, e] of Object.entries({ ...ENNEMIS, ...ENNEMIS2 })) met(`en-${n}`, imagesEnnemi(e));
@@ -45,6 +47,6 @@ export function planches() {
   met('tirs', O.tirs()); met('tirs-ennemis', O.tirsEnnemis()); met('hud-coeurs', O.hud()); met('particules', O.particules()); met('taches', O.taches()); met('ombre', O.ombreSol()); met('fente', O.fente()); met('page', O.page());
   for (const s of ['haut', 'bas', 'cote']) met(`porte-${s}`, ['normale', 'boss', 'bonus', 'secrete'].flatMap((g) => [O.porte(g, s, false), O.porte(g, s, true)]));
   met('manche', O.manche()); met('pommeau', [O.pommeau(false), O.pommeau(true)]); met('pause', O.boutonPause()); met('carte', O.carte());
-  met('fond-salon', Sc.salon(false)); met('fond-salon-noel', Sc.salon(true)); met('titre', Sc.titre()); met('motif', Sc.motif()); met('icone', Sc.icone()); met('sapin', Sc.sapin()); met('couple', Sc.couple()); met('cadeaux', Sc.cadeaux()); met('carton', Sc.carton()); met('table', Sc.tableBasse());
+  met('fond-salon', Sc.salon(false)); met('fond-salon-noel', Sc.salon(true)); met('titre', titre()); met('motif', Sc.motif()); met('icone', Sc.icone()); met('sapin', Sc.sapin()); met('couple', Sc.couple()); met('cadeaux', Sc.cadeaux()); met('carton', Sc.carton()); met('table', Sc.tableBasse());
   return { planches: p, polices: [police(false), police(true)] };
 }

@@ -1,10 +1,10 @@
-// Le petit studio de Lila : Minette et Curry attendent sur leurs coussins. On les ramasse comme des objets.
+// La chambre de Lila, le soir : Minette et Curry attendent sur leurs coussins. On les ramasse comme des objets.
 import { P } from '../../moteur/effets.js';
 import { son } from '../../audio/sons.js';
 import { TEXTES } from '../../textes/textes.js';
-const PLACES = { minette: 217, curry: 297 };
+const PLACES = { minette: 242, curry: 322 };
 export const studio = {
-  fond: 'studio', sansNord: true, bornes: { y0: 90 }, solides: [[48, 84, 104, 58], [352, 84, 92, 22], [424, 246, 40, 14], [46, 248, 24, 14]],
+  fond: 'studio', sansNord: true, porteY: 240, bornes: { y0: 104 }, solides: [[42, 114, 110, 82], [153, 112, 22, 18], [394, 104, 36, 22], [446, 108, 32, 96], [416, 200, 24, 14], [134, 268, 62, 14], [334, 268, 78, 14]],
   monte(s, jeu) { s.data.chats ??= ['minette', 'curry']; s.chats = s.data.chats.map((nom) => ({ nom, x: s.ox + PLACES[nom], y: s.oy + 186, im: s.garde(jeu.add.image(s.ox + PLACES[nom], s.oy + 184, nom).setOrigin(0.5, 1).setDepth(100 + 186)) })); },
   entre(s, jeu, premiere) { if (premiere) { son('chat'); jeu.ui.dire(TEXTES.retrouvailles.studio, null, null, 3); } },
   maj(s, jeu, dt) {

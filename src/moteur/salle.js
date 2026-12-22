@@ -12,7 +12,7 @@ export class Salle {
     Object.assign(this, { jeu, data, ox: data.gx * SALLE.PASX, oy: data.gy * SALLE.PASY, lieu: jeu.etage.lieux[data.type] || {}, solides: [], obstacles: [], ennemis: [], ramassables: [], portes: {}, choses: [], ferme: false, apparus: false, t: 0 });
     const b = { x0: SALLE.x0, y0: SALLE.y0, x1: SALLE.x1, y1: SALLE.y1, ...this.lieu.bornes }; this.bornes = { x0: this.ox + b.x0, x1: this.ox + b.x1, y0: this.oy + b.y0, y1: this.oy + b.y1 }; this.porteY = this.oy + (this.lieu.porteY ?? SALLE.cy);
     this.garde(jeu.add.image(this.ox, this.oy, `fond-${data.fond}`).setOrigin(0).setDepth(0));
-    (this.lieu.solides || []).forEach(([x, y, l, h]) => this.solides.push({ x: this.ox + x, y: this.oy + y, l, h }));
+    [...(this.lieu.solides || []), ...(jeu.etage.reliefs?.[data.fond] || [])].forEach(([x, y, l, h]) => this.solides.push({ x: this.ox + x, y: this.oy + y, l, h }));
     for (const [s, p] of Object.entries(data.portes)) this.poseporte(s, p); this.posePlan(); data.ramasse.forEach((r) => this.lache(r.type, r.x, r.y, false)); data.ramasse = [];
     if (data.objet) this.poseObjet(data.objet); this.lieu.monte?.(this, jeu);
   }

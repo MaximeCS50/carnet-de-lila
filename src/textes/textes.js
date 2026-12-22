@@ -1,7 +1,7 @@
 // TOUS les textes du jeu. Tu peux tout changer ici : garde les guillemets ` ` et les virgules.
 // Une bulle de Max doit rester courte (moins de 45 lettres environ).
 export const TEXTES = {
-  titre: { nom: `Le Carnet de Lila`, sous: `Une aventure rien que pour toi`, jouer: `Ouvrir le carnet`, continuer: `Reprendre`, nouveau: `Nouvelle partie`,
+  titre: { nom: `The Binding of Lilo`, sous: `Une aventure rien que pour toi`, jouer: `Ouvrir le carnet`, continuer: `Reprendre`, nouveau: `Nouvelle partie`,
     installer: `Plein écran : bouton Partager, puis « Sur l'écran d'accueil »`, clavier: `ZQSD pour bouger, flèches pour les cœurs` },
   aide: { tactile: [`Pouce gauche : marcher`, `Pouce droit : lancer des cœurs`], clavier: [`ZQSD : marcher`, `Flèches : lancer des cœurs`] },
   pause: { titre: `Pause`, reprendre: `Reprendre`, sonOui: `Son : oui`, sonNon: `Son : non`, quitter: `Fermer le carnet`, objets: `Dans tes poches`, rien: `Rien pour l'instant` },
@@ -27,7 +27,7 @@ export const TEXTES = {
 
   // Phrases propres à un étage ; elles remplacent celles du dessus.
   maxEtage: {
-    2: { entree: [`Cinq ans, et tu vises toujours aussi bien.`, `Cette fois, je t'aide.`, `Paris, c'est mieux à deux.`, `Après ça, on prend un café ?`, `Je couvre ta gauche !`], vide: [`T'es trop forte.`, `Bientôt diplômée !`, `On n'a pas perdu la main.`], boss: [`Tu connais ton sujet par cœur !`], vulnerable: [`Il cherche ses mots, vas-y !`, `Maintenant, réponds avec le cœur !`], victoire: [`Ma psychologue préférée !`] },
+    2: { entree: [`Toutes ces années, et tu vises toujours aussi bien.`, `Cette fois, je t'aide.`, `Paris, c'est mieux à deux.`, `Après ça, on prend un café ?`, `Je couvre ta gauche !`], vide: [`T'es trop forte.`, `Bientôt diplômée !`, `On n'a pas perdu la main.`], boss: [`Tu connais ton sujet par cœur !`], vulnerable: [`Il cherche ses mots, vas-y !`, `Maintenant, réponds avec le cœur !`], victoire: [`Ma psychologue préférée !`] },
   },
 
   // Pour chaque objet : le nom, le souvenir, puis ce qu'il change dans le jeu.
@@ -35,13 +35,12 @@ export const TEXTES = {
     baladeur: [`L'écouteur partagé`, `Un pour toi, un pour moi, la même chanson en boucle.`, `Tes cœurs partent plus vite.`],
     sweat: [`Le sweat de Max`, `Emprunté un soir de froid. Jamais rendu.`, `Tes cœurs sont plus gros et plus forts.`],
     scoubidou: [`Le scoubidou`, `Commencé en perm, jamais terminé.`, `Tes cœurs tournent vers leur cible.`],
-    gloss: [`Ton gloss cerise`, `Max en a eu plein la joue. Il n'a rien dit.`, `Tes cœurs font plus d'effet.`],
     mot: [`Le petit mot de Max`, `« Tu veux être ma copine ? » Deux cases : Oui, et Oui.`, `Tu lances deux cœurs à la fois.`],
     baskets: [`Les baskets rouges de Max`, `Trois tailles trop grandes. Tu les gardes quand même.`, `Tu cours plus vite.`],
     gomme: [`La gomme gravée`, `« M + L », au compas. Pas très discret.`, `Tes cœurs rebondissent sur les murs.`],
     bracelet: [`Le bracelet de Lk`, `Ta meilleure amie veille sur toi, même ici.`, `Un cœur de vie en plus.`],
     stylo: [`Le stylo quatre couleurs`, `Celui des petits cœurs dans tes marges.`, `Tes cœurs traversent les ennemis.`],
-    cafe: [`Le café de la machine`, `Pas bon. Indispensable.`, `Tes cœurs partent plus vite.`],
+    cafe: [`Le café crème du matin`, `Brûlant. Indispensable.`, `Tes cœurs partent plus vite.`],
     surligneur: [`Le surligneur jaune`, `Tout est important. Donc tout est jaune.`, `Tes cœurs sont plus forts et traversent.`],
     ticket: [`Le ticket de métro`, `Changement à Châtelet. Courage.`, `Tu cours plus vite.`],
     echarpe: [`L'écharpe moutarde`, `Elle sent encore un peu son parfum à lui.`, `Un cœur de vie en plus.`],
@@ -62,7 +61,7 @@ export const TEXTES = {
 
   etages: {
     1: { chapitre: `Chapitre 1`, nom: `L'adolescence`, lieu: `Livry-Gargan`, fin: `Fin du chapitre 1` },
-    2: { chapitre: `Chapitre 2`, nom: `Les retrouvailles`, lieu: `Paris, cinq ans plus tard`, fin: `Fin du chapitre 2` },
+    2: { chapitre: `Chapitre 2`, nom: `Les retrouvailles`, lieu: `Paris, des années plus tard`, fin: `Fin du chapitre 2` },
   },
   // La rencontre : personne ne parle. Seulement le carnet, au début et à la fin.
   college: {
@@ -79,15 +78,15 @@ export const TEXTES = {
     fin: `Depuis ce soir-là, je te suis partout.`,
   },
   retrouvailles: {
-    debut: `Cinq ans ont passé. Paris est grand, et tu le traverses toute seule.`,
+    debut: `Des années ont passé. Paris est grand, et tu le traverses toute seule.`,
     indice: `Cette silhouette, devant la fontaine…`,
     place: `Place Saint-Michel. Tout le monde se donne rendez-vous ici.`,
     max1: `Lila ? C'est bien toi ?`,
     lila1: `Tu portes des lunettes, maintenant.`,
     max2: `C'est pour être sûr de ne plus te perdre de vue.`,
-    lila2: `Cinq ans… et tu as déjà trouvé une phrase nulle.`,
+    lila2: `Tout ce temps… et tu as déjà trouvé une phrase nulle.`,
     fin: `Cette fois, on ne s'est plus quittés.`,
-    studio: `Ton petit studio. Quelqu'un t'attendait… même deux.`,
+    studio: `Ta chambre. Quelqu'un t'attendait… même deux.`,
   },
   jury: { nom: `Le jury`, titre: `de mémoire`, complet: `Le jury de mémoire`,
     intro: [`Bonjour, mademoiselle. Vous avez vingt minutes.`, `J'ai annoté votre mémoire. Un peu. Partout.`, `Et moi, j'ai apporté mon tampon.`],

@@ -5,7 +5,6 @@ export const OBJETS = {
   baladeur: { porte: 'ecouteurs', effet: (s) => { s.cadence *= 0.72; } },
   sweat: { porte: 'sweat', effet: (s) => { s.taille += 0.4; s.degats *= 1.2; } },
   scoubidou: { effet: (s) => { s.courbe += 7; s.couleur = 2; } },
-  gloss: { porte: 'gloss', effet: (s) => { s.degats *= 1.45; s.couleur = 1; } },
   mot: { effet: (s) => { s.double += 1; s.degats *= 0.8; } },
   baskets: { porte: 'baskets', effet: (s) => { s.vitesseLila *= 1.16; s.paillettes = true; } },
   gomme: { effet: (s) => { s.rebonds += 1; s.portee *= 1.3; s.couleur = 3; } },

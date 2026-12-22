@@ -27,7 +27,7 @@ function essai(etage) {
   const plans = melange(etage.plans); let ip = 0, avant = '';
   for (const s of salles) {
     const lieu = etage.lieux[s.type]; if (lieu) { s.fond = lieu.fond; continue; }
-    const f = etage.fonds(s.etape).filter((n) => n !== avant); s.fond = avant = f[(Math.random() * f.length) | 0]; s.plan = plans[ip++ % plans.length]; s.groupe = etage.groupe(s.etape);
+    const f = etage.fonds(s.etape, s.annexe).filter((n, _, t) => n !== avant || t.length === 1); s.fond = avant = f[(Math.random() * f.length) | 0]; s.plan = plans[ip++ % plans.length]; s.groupe = etage.groupe(s.etape, s.fond);
   }
   return salles;
 }
