@@ -20,7 +20,7 @@ export const RETROUVAILLES = {
     boulangerie: { '#': 'pain-panier', o: 'pain-panier', x: ['farine'] }, montmartre: { '#': 'chevalet', o: 'velo', x: ['gobelets', 'valise'] }, jardin: { '#': 'buis', o: 'chaises', x: ['livres', 'gobelets'] }, universite: { '#': 'platane', o: 'velo', x: ['livres', 'copies'] },
   },
   // Ce qui est dessiné dans le décor et qu'on ne traverse pas : [x, y, largeur, hauteur]
-  reliefs: { montmartre: [[64, 118, 14, 10], [438, 118, 14, 10]], universite: [[56, 122, 14, 10], [446, 122, 14, 10], [137, 80, 18, 12], [359, 80, 18, 12]], fleuriste: [[46, 74, 54, 18], [414, 74, 54, 18], [44, 250, 102, 30], [368, 250, 102, 30]], cave: [[46, 88, 90, 24], [378, 88, 90, 24], [48, 250, 90, 20], [376, 250, 90, 20]] },
+  reliefs: { montmartre: [[64, 118, 14, 10], [438, 118, 14, 10]], universite: [[56, 122, 14, 10], [446, 122, 14, 10]], fleuriste: [[46, 74, 54, 18], [414, 74, 54, 18], [44, 250, 102, 30], [368, 250, 102, 30]], cave: [[46, 88, 90, 24], [378, 88, 90, 24], [48, 250, 90, 20], [376, 250, 90, 20]] },
   souvenirs: ['souvenir-photomaton', 'souvenir-marque', 'souvenir-plan'],
   groupe(etape, fond) {
     let budget = 3 + etape * 4; const choix = [...HABITANTS[fond]].sort(() => Math.random() - 0.5).slice(0, etape < 0.3 ? 2 : 3), g = []; let i = 0;
