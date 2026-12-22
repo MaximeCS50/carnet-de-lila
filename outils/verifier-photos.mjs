@@ -11,7 +11,7 @@ const TEXTE = /\.(js|mjs|cjs|css|html|json|md|txt|yml|yaml|svg|webmanifest|xml)$
 const problemes = [];
 const refuse = (ou, pourquoi) => problemes.push(`${ou} : ${pourquoi}`);
 
-const dessinees = new Set([...toutesLesImages().values()].map(empreinte));
+const dessinees = new Set([...(await toutesLesImages()).values()].map(empreinte));
 const registre = join(RACINE, 'outils/images-autorisees.json');
 const autorisees = new Set([...dessinees, ...(existsSync(registre) ? Object.keys(JSON.parse(readFileSync(registre, 'utf8'))) : [])]);
 

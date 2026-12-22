@@ -28,12 +28,22 @@ export const OBJETS = {
   tasse: { etage: 3, effet: (s) => { s.degats *= 1.3; s.taille += 0.25; } },
   plante: { etage: 3, effet: (s) => { s.courbe += 6; s.degats *= 1.1; s.couleur = 3; } },
   lunettes: { etage: 3, porte: 'lunettes', effet: (s) => { s.perce += 1; s.degats *= 1.12; } },
+  // Étage 4 : les souvenirs du voyage en Chine
+  perles: { etage: 4, effet: (s) => { s.vieMax += 2; }, soin: 4 },
+  eventail: { etage: 4, effet: (s) => { s.double += 1; s.degats *= 0.9; } },
+  baguettes: { etage: 4, effet: (s) => { s.perce += 1; s.degats *= 1.15; } },
+  cerfvolant: { etage: 4, effet: (s) => { s.portee *= 1.3; s.vitesse *= 1.2; s.cadence *= 0.92; } },
+  panda: { etage: 4, effet: (s) => { s.courbe += 6; s.degats *= 1.1; s.couleur = 3; } },
+  piment: { etage: 4, effet: (s) => { s.degats *= 1.35; s.taille += 0.2; s.couleur = 1; } },
+  chapeau: { etage: 4, porte: 'chapeau', effet: (s) => { s.rebonds += 1; s.degats *= 1.15; } },
+  noeud: { etage: 4, effet: (s) => { s.cadence *= 0.8; } },
   // Hors tirage : donnés par l'histoire. « compagnon » : ne quitte pas l'étage.
   minette: { special: true, compagnon: true },
   curry: { special: true, compagnon: true },
   diplome: { special: true, effet: (s) => { s.arcenciel = true; s.degats *= 1.35; s.taille += 0.2; } },
   plaque: { special: true, effet: (s) => { s.vieMax += 2; s.degats *= 1.2; }, soin: 8 },
   billets: { special: true, effet: (s) => { s.vitesseLila *= 1.1; }, soin: 20 },
+  photo: { special: true, effet: (s) => { s.vieMax += 2; s.degats *= 1.15; }, soin: 20 },
 };
 // Force de tir de Lila, par seconde : la vie des deux derniers boss s'adapte aux objets ramassés, le combat garde la même durée.
 export const puissance = (s) => (s.degats * (1 + (s.double - 1) * 0.8)) / s.cadence;

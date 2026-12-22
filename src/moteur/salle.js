@@ -3,7 +3,8 @@ import { SALLE, PORTES, RECOMPENSE, ENNEMIS as REG } from './reglages.js';
 import { P } from './effets.js';
 import { creeEnnemi } from '../ennemis/base.js';
 import { son } from '../audio/sons.js';
-import { apaise } from '../audio/musique.js';
+import { apaise, musique } from '../audio/musique.js';
+import { partie } from './sauvegarde.js';
 const GENRES = { normale: 0, boss: 1, bonus: 2, secrete: 3 };
 const au = (a) => a[(Math.random() * a.length) | 0];
 
@@ -15,9 +16,13 @@ export class Salle {
     const b = { x0: SALLE.x0, y0: this.haut, x1: SALLE.x1, y1: SALLE.y1, ...this.lieu.bornes }; this.bornes = { x0: this.ox + b.x0, x1: this.ox + b.x1, y0: this.oy + b.y0, y1: this.oy + b.y1 }; this.porteY = this.lieu.porteY ? this.oy + this.lieu.porteY : this.cy;
     this.garde(jeu.add.image(this.ox, this.oy, `fond-${data.fond}`).setOrigin(0).setDepth(0));
     [...(this.lieu.solides || []), ...(jeu.etage.reliefs?.[data.fond] || [])].forEach(([x, y, l, h]) => this.solides.push({ x: this.ox + x, y: this.oy + y, l, h }));
-    for (const [s, p] of Object.entries(data.portes)) this.poseporte(s, p); this.posePlan(); data.ramasse.forEach((r) => this.lache(r.type, r.x, r.y, false)); data.ramasse = [];
-    if (data.objet) this.poseObjet(data.objet); this.lieu.monte?.(this, jeu);
+    for (const [s, p] of Object.entries(data.portes)) this.poseporte(s, p); this.posePlan(); this.meuble(); data.ramasse.forEach((r) => this.lache(r.type, r.x, r.y, false)); data.ramasse = [];
+    if (data.objet) this.poseObjet(data.objet); this.lieu.monte?.(this, jeu); this.ambiance = jeu.etage.ambiances?.[data.fond]; this.ambiance?.monte?.(this, jeu);
   }
+  // Meubles et décors posés à la main dans un lieu : [image, x, y du bas]
+  meuble() { for (const [n, x, y] of this.jeu.etage.meubles?.[this.data.fond] || []) this.garde(this.jeu.add.image(this.ox + x, this.oy + y, n).setOrigin(0.5, 1).setDepth(100 + y)); }
+  // Ce qui bouge dans le paysage, même pendant les scènes (voir ambiances.js de l'étage).
+  anime(dt) { this.ta = (this.ta || 0) + dt; this.ambiance?.maj?.(this, this.jeu, dt); }
   garde(o) { this.choses.push(o); return o; }
   // ---- portes ----
   lieuPorte(s) { return { haut: [this.ox + SALLE.cx, this.oy + this.haut + 2], bas: [this.ox + SALLE.cx, this.oy + 280], gauche: [this.ox + 18, this.porteY], droite: [this.ox + 496, this.porteY] }[s]; }
@@ -32,9 +37,9 @@ export class Salle {
   ouvreSecret(o) { const v = this.jeu.salles[o.p.vers]; o.p.ouverte = true; for (const p of Object.values(v.portes)) if (p.vers === this.data.id) p.ouverte = true; v.vue = true; o.im.destroy(); this.poseporte(o.s, o.p); this.jeu.effets.secousse(3, 260); this.jeu.effets.eclat(o.im.x, o.im.y, { n: 22, image: [P.fumee, P.carre], teinte: [0x8a7a90, 0xb8a8b8], v: 110 }); son('casse'); son('secret'); this.jeu.ui.carte(); }
   // ---- plan ----
   posePlan() {
-    const p = this.data.plan; this.points = []; if (!p) return; const m = this.jeu.etage.mobilier[this.data.fond], proches = Object.keys(this.data.portes);
+    const p = this.data.plan; this.points = []; if (!p) return; const m = this.jeu.etage.mobilier[this.data.fond], proches = Object.keys(this.data.portes), voie = this.jeu.etage.degage?.[this.data.fond]; // « degage » : bande du sol sans aucun meuble (les rails du tramway)
     p.forEach((l, r) => [...l].forEach((c, i) => {
-      const x = this.ox + SALLE.x0 + (i + 0.5) * SALLE.T, bas = this.oy + this.haut + (r + 1) * this.pas; if (c === 'e') this.points.push([x, bas - 10]); if (!'#ox'.includes(c)) return;
+      const x = this.ox + SALLE.x0 + (i + 0.5) * SALLE.T, bas = this.oy + this.haut + (r + 1) * this.pas; if (c === 'e') this.points.push([x, bas - 10]); if (!'#ox'.includes(c) || (voie && bas - this.oy > voie[0] && bas - this.oy < voie[1])) return;
       if ((proches.includes('haut') && r < 2 && Math.abs(i - 6) < 2) || (proches.includes('bas') && r > 4 && Math.abs(i - 6) < 2) || (proches.includes('gauche') && i < 2 && Math.abs(r - 3) < 2) || (proches.includes('droite') && i > 10 && Math.abs(r - 3) < 2)) return;
       const id = `${i},${r}`; if (this.data.casses.includes(id)) return; const nom = c === 'x' ? m.x[(i * 3 + r) % m.x.length] : m[c], om = this.garde(this.jeu.add.image(x, bas - 5, 'ombre').setAlpha(0.3).setDepth(3)), im = this.garde(this.jeu.add.image(x, bas, `obs-${nom}`).setOrigin(0.5, 1).setDepth(100 + bas - 4 - this.oy)), o = { id, im, om, x, y: bas, pv: c === 'x' ? 3 : 0, nom };
       const l2 = c === 'x' ? 22 : 30, rect = { x: x - l2 / 2, y: bas - 23, l: l2, h: 20, obstacle: o }; o.rect = rect; this.solides.push(rect); this.obstacles.push(o);
@@ -47,7 +52,8 @@ export class Salle {
   // ---- vie de la salle ----
   cibles() { return this.ennemis.filter((e) => e.actif && !e.mort); }
   entre() {
-    const d = this.data, premiere = !d.visitee, jm = this.jeu.max, max = jm && { dit: (f) => jm.dit(f !== '-' && jm.connait(d.fond) ? d.fond : f) }; // Max a parfois une phrase pour ce lieu précis
+    const d = this.data, premiere = !d.visitee, jm = this.jeu.max, max = jm && { dit: (f) => { const g = f !== '-' && jm.connait(d.fond) ? d.fond : f; if (ville) this.jeu.time.delayedCall(3300, () => { if (this.jeu.salle === this) jm.dit(g, true); }); else jm.dit(g); } }; // Max a parfois une phrase pour ce lieu précis (après le nom de la ville)
+    const air = this.jeu.etage.musiques?.[d.fond]; if (air && !this.lieu.boss) musique(air); const ville = premiere && this.jeu.etage.arrivees?.[d.fond]; if (ville) this.jeu.ui.ville(ville);
     d.visitee = true; for (const p of Object.values(d.portes)) if (p.ouverte) this.jeu.salles[p.vers].vue = true; this.jeu.ui.carte();
     if (d.type === 'bonus' && premiere && !d.objet && !d.pris) this.poseObjet(this.jeu.tireObjet());
     if (d.groupe?.length && !d.nettoyee) { this.jeu.time.delayedCall(PORTES.delaiFermeture * 1000, () => { this.fermePortes(true); this.apparait(); }); apaise(false); if (premiere) max?.dit('entree'); }
@@ -61,14 +67,15 @@ export class Salle {
   }
   vide() {
     const d = this.data; d.nettoyee = true; this.fermePortes(false); apaise(true); const e = this.dernier || { x: this.ox + SALLE.cx, y: this.cy };
-    if (d.annexe && !d.boni) { d.boni = true; const s = this.jeu.tireSouvenir(); this.lache(s || 'coeur', this.ox + SALLE.cx, this.cy + 10); } else if (Math.random() < RECOMPENSE.chance || this.jeu.lila.vie <= 3) this.lache(this.jeu.lila.vie <= 3 ? 'coeur' : Math.random() < 0.15 ? 'doudou' : 'demi', e.x, e.y);
+    const tresor = this.jeu.etage.trouvailles?.[d.fond]; // un souvenir caché dans un lieu précis
+    if (tresor && !partie.souvenirs.includes(tresor)) this.lache(tresor, this.ox + SALLE.cx, this.cy + 10); else if (d.annexe && !d.boni) { d.boni = true; const s = this.jeu.tireSouvenir(); this.lache(s || 'coeur', this.ox + SALLE.cx, this.cy + 10); } else if (Math.random() < RECOMPENSE.chance || this.jeu.lila.vie <= 3) this.lache(this.jeu.lila.vie <= 3 ? 'coeur' : Math.random() < 0.15 ? 'doudou' : 'demi', e.x, e.y);
     this.jeu.max?.dit(this.jeu.lila.vie <= 3 ? 'danger' : 'vide'); this.jeu.ui.carte();
   }
   lache(type, x, y, saute = true) {
     const souvenir = type.startsWith('souvenir'), im = this.garde(this.jeu.add.image(x, y, souvenir ? type : `ramasse-${type}`).setOrigin(0.5, 1)), om = this.garde(this.jeu.add.image(x, y, 'ombre').setAlpha(0.3).setScale(0.45).setDepth(3)); y = Math.min(this.bornes.y1 - 8, Math.max(this.bornes.y0 + 14, y));
     this.ramassables.push({ type, x, y, im, om, z: saute ? 6 : 0, vz: saute ? 130 : 0, t: 0, souvenir, vx: 0, vy: 0 }); if (saute) son('cadeau');
   }
-  poseObjet(nom, x = this.ox + SALLE.cx, y = this.cy) { if (!nom) return; this.data.objet = nom; const so = this.garde(this.jeu.add.image(x, y + 6, 'socle').setOrigin(0.5, 1).setDepth(100 + y - this.oy)), im = this.garde(this.jeu.add.image(x, y - 8, `objet-${nom}`).setOrigin(0.5, 1).setDepth(101 + y - this.oy)); this.objet = { nom, x, y, im, so }; }
+  poseObjet(nom, x, y) { if (!nom) return; const place = this.jeu.etage.places?.[this.data.fond]; x ??= this.ox + (place?.[0] ?? SALLE.cx); y ??= place ? this.oy + place[1] : this.cy; this.data.objet = nom; const so = this.garde(this.jeu.add.image(x, y + 6, 'socle').setOrigin(0.5, 1).setDepth(100 + y - this.oy)), im = this.garde(this.jeu.add.image(x, y - 8, `objet-${nom}`).setOrigin(0.5, 1).setDepth(101 + y - this.oy)); this.objet = { nom, x, y, im, so }; }
   maj(dt) {
     this.t += dt; const { lila: l, effets } = this.jeu; for (const e of this.ennemis) e.maj(dt, l);
     for (let i = 0; i < this.ennemis.length; i++) for (let j = i + 1; j < this.ennemis.length; j++) { const a = this.ennemis[i], b = this.ennemis[j]; if (a.lourd || b.lourd) continue; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, m = a.r + b.r; if (d < m) { const k = ((m - d) / d) * 0.12; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; } }
@@ -81,6 +88,6 @@ export class Salle {
     const o = this.objet; if (o) { o.im.y = o.y - 9 + Math.sin(this.t * 3) * 2; if (Math.random() < dt * 5) effets.eclat(o.x, o.y, { n: 1, image: P.etoile, teinte: 0xfff3a8, z: 26, v: 26, haut: 20, grav: 10, taille: 0.67 }); if (Math.hypot(l.x - o.x, l.y - o.y) < 23 && this.jeu.mode === 'jeu') { this.objet = null; this.data.objet = null; this.data.pris = true; o.im.destroy(); this.jeu.prendObjet(o.nom); } }
     this.lieu.maj?.(this, this.jeu, dt);
   }
-  detruit() { this.data.ramasse = this.ramassables.map(({ type, x, y }) => ({ type, x, y })); this.ennemis.forEach((e) => e.detruit()); this.choses.forEach((c) => c.destroy()); this.lieu.demonte?.(this); }
+  detruit() { this.data.ramasse = this.ramassables.map(({ type, x, y }) => ({ type, x, y })); this.ennemis.forEach((e) => e.detruit()); this.choses.forEach((c) => { this.jeu.tweens.killTweensOf(c); c.destroy(); }); this.lieu.demonte?.(this); }
 }
 export { au as auHasard };

@@ -32,7 +32,15 @@ export const TEXTES = {
     3: { entree: [`On devait juste acheter une lampe.`, `Attention derrière toi, mon cœur.`], vide: [`Place nette !`, `T'es trop forte.`, `Livraison effectuée.`, `Allez, on continue la balade.`, `Prochaine visite ?`],
       champ: [`La tour Eiffel ! Et presque personne devant.`], canal: [`Le canal. Après, on s'assoit au bord ?`], marche: [`Deux euros les trois… trois quoi ?`], passage: [`J'adore ces passages. On ne sait jamais où ça sort.`], toits: [`Ne regarde pas en bas. Regarde-moi.`], musee: [`Chut. Ici, même les tableaux te regardent.`], magasin: [`On vient pour une lampe. UNE lampe.`], puces: [`Rien d'utile ici. J'adore. Prends-le !`], fromagerie: [`Respire par la bouche. Oh, un cadeau !`], grenier: [`Une cachette sous les toits !`],
       boss: [`Regarde les feux avant de traverser !`], vulnerable: [`Il prend sa pause, vas-y !`, `Maintenant, mon cœur !`], victoire: [`Un RER à l'heure. C'est historique.`] },
+    // Étage 4 : une phrase par lieu, puis les phrases générales
+    4: { entree: [`C'était sur la carte, ça ?`, `Je te suis. Mon téléphone est à plat.`, `Souris, je filme !`, `Derrière toi, mon cœur !`], vide: [`T'es trop forte.`, `On mange quoi, maintenant ?`, `J'ai tout filmé. À l'envers.`, `Allez, encore un petit quartier.`, `Je note : ne plus énerver le quartier.`],
+      ruelle: [`Ça sent la brioche. Et les ennuis.`], baie: [`Quand le tramway sonne, on s'écarte !`], tours: [`Lève la tête : les drones écrivent ton nom !`], ecrans: [`Tiens, on passe à la télé.`], riviere: [`On dirait une peinture. Avec des moustiques.`], rizieres: [`Le buffle nous regarde. Non : il TE regarde.`], escaliers: [`Quatre cents marches. Et un seul Max.`], fondue: [`Un métro qui traverse un immeuble. Normal.`],
+      'maison-the': [`On s'assoit cinq minutes ?`], 'marche-nuit': [`Choisis ! Enfin… choisis vite, j'ai faim.`], grotte: [`Une grotte arc-en-ciel ! Fais un vœu.`],
+      boss: [`Vise quand il souffle !`], vulnerable: [`Il manque d'air, vas-y !`, `Maintenant, mon cœur !`], lait: [`Un verre de lait, là-bas !`, `Du lait ! Vite !`, `Du lait ! Ça éteint tout !`], victoire: [`Tu as calmé un poulet en feu. Avec du lait.`] },
   },
+
+  // Les quatre villes de Chine : le numéro du sceau, le nom, puis la petite phrase
+  villes: { hk: [0, `Hong Kong`, `Le port aux parfums`], sz: [1, `Shenzhen`, `La ville du futur`], gl: [2, `Guilin`, `La rivière et la brume`], cq: [3, `Chongqing`, `La ville qui monte, qui monte`] },
 
   // Pour chaque objet : le nom, le souvenir, puis ce qu'il change dans le jeu.
   objets: {
@@ -62,6 +70,15 @@ export const TEXTES = {
     lunettes: [`Les lunettes de psy`, `Surtout utiles pour regarder par-dessus.`, `Tes cœurs traversent les ennemis.`],
     plaque: [`Ta plaque dorée`, `« Lila, psychologue. » Ça en jette.`, `Un cœur de vie en plus, et des cœurs plus forts.`],
     billets: [`Deux billets pour la Chine`, `Le hublot pour toi, les biscuits pour lui.`, `Tu cours plus vite, et te voilà en pleine forme.`],
+    perles: [`Le thé aux perles`, `Moitié thé, moitié billes. On ne sait jamais qui gagne.`, `Un cœur de vie en plus.`],
+    eventail: [`L'éventail du marché`, `Trois secondes d'air frais, une minute de style.`, `Tu lances un cœur de plus.`],
+    baguettes: [`Les baguettes de voyage`, `Toi, tu maîtrises. Max, lui, plante ses raviolis.`, `Tes cœurs traversent les ennemis.`],
+    cerfvolant: [`Le cerf-volant`, `Il voulait voir la mer. Il a surtout vu un arbre.`, `Tes cœurs vont plus vite et plus loin.`],
+    panda: [`Le panda en peluche`, `Acheté « pour offrir ». Il dort dans notre lit.`, `Tes cœurs tournent vers leur cible.`],
+    piment: [`Le piment « tout doux »`, `Le vendeur a ri. Beaucoup. C'était un signe.`, `Tes cœurs sont plus gros et bien plus forts.`],
+    chapeau: [`Le chapeau de paille pointu`, `Contre la pluie, le soleil et les mauvaises coiffures.`, `Tes cœurs rebondissent sur les murs.`],
+    noeud: [`Le nœud porte-bonheur`, `Un seul fil, sans début ni fin. Comme nous.`, `Tes cœurs partent plus vite.`],
+    photo: [`La photo du radeau`, `Floue, décadrée, un cormoran au milieu. Parfaite.`, `Un cœur de vie en plus, et des cœurs plus forts.`],
     minette: [`Minette`, `Petite, grise, tout en poils. Elle décide de tout.`, `Elle attrape les tirs qui t'approchent.`],
     curry: [`Curry`, `Gros, roux, et persuadé d'être léger.`, `Il bondit sur les ennemis.`],
     diplome: [`Ton master de psychologie`, `Mention très bien. Bravo, Lila.`, `Des cœurs de toutes les couleurs, bien plus forts.`],
@@ -72,12 +89,14 @@ export const TEXTES = {
     'souvenir-carnet': [`Le carnet de liaison`, `« Bavarde en classe. » Signé : tous les profs.`], 'souvenir-casquette': [`La casquette violette`, `La mode de l'époque. On ne juge pas.`], 'souvenir-plume': [`La plume du lac`, `Un cygne l'a laissée le jour du bisou.`],
     'souvenir-photomaton': [`Le photomaton`, `Trois photos, trois grimaces, aucune sérieuse.`], 'souvenir-marque': [`Le marque-page`, `Il est resté page 12 pendant tout un hiver.`], 'souvenir-plan': [`Le plan du métro`, `Tous les chemins mènent à Saint-Michel.`],
     'souvenir-cles': [`Les clés de chez nous`, `Deux trousseaux, une seule porte. Enfin.`], 'souvenir-vinyle': [`Notre premier vinyle`, `Acheté avant la table, avant les chaises, avant tout.`], 'souvenir-raclette': [`La première raclette`, `Par terre, sur un carton. La meilleure de toutes.`],
+    'souvenir-voyage': [`Notre carnet de voyage`, `Quatre villes, deux écritures, beaucoup de taches.`], 'souvenir-photo': [`La photo du radeau`, `Floue, décadrée, un cormoran au milieu. Parfaite.`], 'souvenir-lampion': [`Le petit lampion`, `On a mis un vœu dedans. Il s'est déjà réalisé.`], 'souvenir-telepherique': [`Le ticket du téléphérique`, `La ville tout en bas, et ta main dans la mienne.`], 'souvenir-cristal': [`L'éclat de la grotte`, `Il change de couleur quand tu souris. Je crois.`],
   },
 
   etages: {
     1: { chapitre: `Chapitre 1`, nom: `L'adolescence`, lieu: `Livry-Gargan`, fin: `Fin du chapitre 1` },
     2: { chapitre: `Chapitre 2`, nom: `Les retrouvailles`, lieu: `Paris, des années plus tard`, fin: `Fin du chapitre 2` },
     3: { chapitre: `Chapitre 3`, nom: `L'emménagement`, lieu: `Paris, chez nous`, fin: `Fin du chapitre 3` },
+    4: { chapitre: `Chapitre 4`, nom: `Notre voyage en Chine`, lieu: `Quelque part au-dessus des nuages`, fin: `Fin du chapitre 4` },
   },
   // La rencontre : personne ne parle. Seulement le carnet, au début et à la fin.
   college: {
@@ -118,6 +137,21 @@ export const TEXTES = {
     // Les annonces qui défilent sur le grand panneau
     annonces: [`Retard de 12 min : le train cherche ses clés.`, `Train sans arrêt. Et sans excuse non plus.`, `Le prochain train est déjà parti. Hier.`, `Incident : un pigeon a validé pour tout le monde.`, `Terminus avancé : ici.`, `Retard de 7 min, ou de 7 jours.`, `Trafic normal. C'est une blague.`, `Le conducteur prend son goûter.`, `Ralentissement : feuilles mortes. Très mortes.`, `Train supprimé. Mais avec le sourire.`, `Veuillez patienter pendant que nous patientons.`, `Merci de ne pas tenter de comprendre.`, `Le train de 8 h 02 arrivera à 8 h 02. Demain.`, `Un objet oublié a été retrouvé : la patience.`],
     fini: `Train à l'heure. Ceci n'est pas une erreur.`, fin: [`Pfff… Bon. Exceptionnellement, ce train sera à l'heure.`, `Terminus : l'aéroport. Bon voyage, tous les deux !`], max: `Au fait… regarde ce que j'ai dans ma poche.` },
+  // Dans l'avion : une bulle de Max par chose regardée.
+  avion: {
+    debut: `Nous voilà dans les nuages. Toi côté hublot, évidemment.`, bienvenue: `On a des heures devant nous. Fais le tour !`, carnet: `Tiens, un carnet tout neuf. On note tout ?`, sortie: `On descend ! Ça y est, on y est presque.`, turbulence: `Ce n'est rien. Juste un nuage un peu gros.`,
+    hublot: `Regarde, la Chine ! Ou un nuage. Un beau nuage.`, dormeur: `Il dort depuis le parking.`, panda: `Ce passager a payé plein tarif.`, enfants: `Un écouteur chacun. Ça me rappelle quelqu'un.`, guide: `« Sans piment », ça se dit… ah. Page arrachée.`, film: `On lance le film en même temps ? Trois, deux…`, passeports: `Ta photo : parfaite. La mienne : évadé.`, coussin: `Mon épaule fait aussi coussin. C'est gratuit.`, carte: `Hong Kong, Shenzhen, Guilin, Chongqing. Et toi.`, lait: `Du lait. Ça calme le piment. Retiens bien ça.`,
+  },
+  maisonThe: { max1: `D'abord le regarder. Ensuite le sentir. Ensuite…`, lila1: `Attendre qu'il refroidisse. Max ?`, max2: `…Trop tard. Ma langue est partie sans moi.`, effet: `En pleine forme !` },
+  // Les étals du marché de nuit
+  marche: { pandas: `Non. On n'a pas la place. Bon, un seul.`, eventails: `Il est très chic, sur toi. Sur moi, on dirait un paon.`, lampions: `Celui-là brille un peu comme toi le dimanche.`, cerfsvolants: `J'en avais un petit. Il vit dans un arbre, maintenant.` },
+  radeau: { indice: `Un radeau de bambou nous attend au bord de l'eau…`, debut: `La rivière, un soir. Même les montagnes se taisaient.`,
+    max1: `On dirait que quelqu'un les a peintes.`, lila1: `Max. Arrête de faire semblant de ramer.`, max2: `Je ne rame pas. Je pose pour la photo.`, lila2: `Alors souris. Un, deux…`, lila3: `Le cormoran est net. Toi, tu es tout flou.`, max3: `Normal. C'est toi que je regardais.`, fin: `J'aurais voulu que la rivière soit plus longue.` },
+  poulet: { nom: `Le Poulet de Chongqing`, titre: `en feu, et très, très piquant`, complet: `Le Poulet de Chongqing`, avant: `Ça sent bon. Ça sent… fort. Ça pique les yeux.`,
+    intro: [`COT ?! Qui a commandé « sans piment » ?`, `Ici, « sans piment », ça veut dire : un peu moins de piment.`, `TROP TARD ! C'est servi !`], max: `Pardon, monsieur… on peut avoir juste du riz ?`,
+    piments: [`Goûtez-moi ça !`, `Un peu de sauce ?`, `Bon appétit !`], bond: [`Cot… cot… HOP !`, `Attention, dessous !`], huile: [`L'huile est chaude !`, `Ça frémit…`], charge: [`Chaud devant !`, `Service rapide !`], pluie: [`Supplément piment !`, `Offert par la maison !`], fatigue: [`Pfff… j'ai… chaud…`, `De l'air… cot…`, `Ma crête fume…`], plaintes: [`Hé ! Mes plumes !`, `COT !`],
+    phase2: `Bon. Je monte le feu.`, phase3: `NIVEAU DOUZE ! PERSONNE N'A FINI LE NIVEAU DOUZE !`, mouille: [`Du LAIT ?! C'est de la triche !`, `Brrr ! C'est froid !`], pique: [`Ça pique !`, `Chaud, chaud, chaud !`, `Ma langue !`],
+    fin: [`Cot… en fait… c'est moi… qui ai la langue en feu…`, `Oh. Alors c'est ça, la fraîcheur.`, `On ne m'avait jamais offert un verre de lait.`, `La prochaine fois, je vous fais du riz. Promis. Cot.`], lila: `Tiens. Bois doucement.`, max2: `On rentre à la maison ?`, lila2: `On rentre à la maison.` },
   jury: { nom: `Le jury`, titre: `de mémoire`, complet: `Le jury de mémoire`,
     intro: [`Bonjour, mademoiselle. Vous avez vingt minutes.`, `J'ai annoté votre mémoire. Un peu. Partout.`, `Et moi, j'ai apporté mon tampon.`],
     copies: [`Page 12, une virgule !`, `Et vos sources ?`, `J'ai tout souligné.`], tampons: [`À REVOIR !`, `Et ça ? À REVOIR !`, `Tampon !`], questions: [`Une petite question…`, `Et Freud, dans tout ça ?`, `Vous êtes bien sûre ?`],

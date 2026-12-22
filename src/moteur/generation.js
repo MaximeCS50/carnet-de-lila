@@ -22,10 +22,11 @@ function essai(etage) {
   }
   // Passage secret : la case libre qui touche le plus de salles ordinaires. Il ne relie jamais deux moments
   // de l'histoire : impossible d'atteindre le lac sans passer par le collège.
-  let mieux = null; for (const s of salles) for (const d in SENS) { const x = s.gx + SENS[d][0], y = s.gy + SENS[d][1]; if (!libre(x, y)) continue; const v = Object.keys(SENS).map((k) => [k, g.get(cle(x + SENS[k][0], y + SENS[k][1]))]).filter(([k, a]) => a && ['combat', 'bonus', 'depart'].includes(a.type) && permis(a, 'secret', INVERSE[k])); const p0 = v[0]?.[1].partie; for (let i = v.length - 1; i >= 0; i--) if (v[i][1].partie !== p0) v.splice(i, 1); const n = v.length + Math.random() * 0.5; if (v.length && (!mieux || n > mieux.n)) mieux = { x, y, v, n }; }
+  let mieux = null; for (const s of salles) for (const d in SENS) { const x = s.gx + SENS[d][0], y = s.gy + SENS[d][1]; if (!libre(x, y)) continue; const v = Object.keys(SENS).map((k) => [k, g.get(cle(x + SENS[k][0], y + SENS[k][1]))]).filter(([k, a]) => a && ['combat', 'bonus', 'depart'].includes(a.type) && !etage.lieux[a.type]?.sansSecret && permis(a, 'secret', INVERSE[k])); const p0 = v[0]?.[1].partie; for (let i = v.length - 1; i >= 0; i--) if (v[i][1].partie !== p0) v.splice(i, 1); const n = v.length + Math.random() * 0.5; if (v.length && (!mieux || n > mieux.n)) mieux = { x, y, v, n }; }
   if (mieux) { const n = pose(mieux.x, mieux.y, 'secret', 0.5); mieux.v.forEach(([k, a]) => relie(n, a, k, 'secrete')); }
   // Décor, plan et ennemis de chaque salle ordinaire
   const plans = melange(etage.plans), pris = {}; let ip = 0, avant = '';
+  if (etage.parcours && !voyage(salles.filter((s) => s.type === 'combat' && !s.annexe), etage)) return null;
   if (etage.tour && !visite(salles.filter((s) => !etage.lieux[s.type]), etage)) return null;
   for (const s of salles) {
     const lieu = etage.lieux[s.type]; if (lieu) { s.fond = Array.isArray(lieu.fond) ? lieu.fond[(pris[s.type] = (pris[s.type] ?? -1) + 1) % lieu.fond.length] : lieu.fond; continue; }
@@ -38,3 +39,5 @@ function visite(salles, etage) {
   for (let i = 0; i < 60; i++) { const f = melange(etage.tour); if (salles.every((s, k) => f[k] && !(s.portes.haut && etage.sansHaut?.includes(f[k])))) { salles.forEach((s, k) => { s.fond = f[k]; }); return true; } }
   return false;
 }
+// Étage 4 : les villes se suivent toujours dans le même ordre, le long du chemin.
+function voyage(salles, etage) { if (salles.length !== etage.parcours.length) throw new Error('« parcours » doit nommer un lieu par salle de combat du chemin'); return salles.every((s, i) => { s.fond = etage.parcours[i]; return !(s.portes.haut && etage.sansHaut?.includes(s.fond)); }); }

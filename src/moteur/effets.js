@@ -6,13 +6,13 @@ const hasard = (a, b) => a + Math.random() * (b - a);
 
 export class Effets {
   constructor(jeu) { this.jeu = jeu; this.liste = []; this.reserve = []; this.taches = []; this.gel = 0; this.tremble = { a: 0, t: 1, d: 1 }; }
-  // Éclat de particules. o : { n, image, teinte (ou liste), v, vie, z, haut, grav, taille }
+  // Éclat de particules. o : { n, image, teinte (ou liste), v, vie, z, haut, grav, taille, alpha }
   eclat(x, y, o = {}) {
-    const { n = 8, image = P.carre, teinte = 0xffffff, v = 90, vie = 0.45, z = 12, haut = 60, grav = 240, taille = 1, profondeur } = o;
+    const { n = 8, image = P.carre, teinte = 0xffffff, v = 90, vie = 0.45, z = 12, haut = 60, grav = 240, taille = 1, alpha = 1, profondeur } = o;
     for (let i = 0; i < n && this.liste.length < EFFETS.particules; i++) {
       const a = Math.random() * 6.283, w = v * hasard(0.35, 1), im = this.reserve.pop() || this.jeu.add.image(0, 0, 'particules');
-      im.setVisible(true).setFrame(Array.isArray(image) ? image[i % image.length] : image).setTint(Array.isArray(teinte) ? teinte[(Math.random() * teinte.length) | 0] : teinte).setAlpha(1).setScale(taille).setRotation(0);
-      this.liste.push({ im, x, y, z, vx: Math.cos(a) * w, vy: Math.sin(a) * w * 0.7, vz: haut * hasard(0.4, 1.2), grav, t: 0, vie: vie * hasard(0.7, 1.3), taille, tourne: hasard(-6, 6), profondeur });
+      im.setVisible(true).setFrame(Array.isArray(image) ? image[i % image.length] : image).setTint(Array.isArray(teinte) ? teinte[(Math.random() * teinte.length) | 0] : teinte).setAlpha(alpha).setScale(taille).setRotation(0);
+      this.liste.push({ im, x, y, z, vx: Math.cos(a) * w, vy: Math.sin(a) * w * 0.7, vz: haut * hasard(0.4, 1.2), grav, t: 0, vie: vie * hasard(0.7, 1.3), taille, tourne: hasard(-6, 6), alpha, profondeur });
     }
   }
   tache(x, y, teinte, taille = 1, alpha = 0.5) {
@@ -32,7 +32,7 @@ export class Effets {
       const p = this.liste[i]; p.t += dt;
       if (p.t >= p.vie) { p.im.setVisible(false); this.reserve.push(p.im); this.liste.splice(i, 1); continue; }
       p.vz -= p.grav * dt; p.z += p.vz * dt; if (p.z < 0) { p.z = 0; p.vz *= -0.35; p.vx *= 0.6; p.vy *= 0.6; } p.x += p.vx * dt; p.y += p.vy * dt;
-      const k = p.t / p.vie; p.im.setPosition(p.x, p.y - p.z).setDepth(p.profondeur ?? 100 + p.y - (this.jeu.salle?.oy || 0)).setAlpha(k > 0.6 ? (1 - k) / 0.4 : 1).setRotation(p.im.frame.name === 0 ? 0 : p.tourne * p.t * 0.4);
+      const k = p.t / p.vie; p.im.setPosition(p.x, p.y - p.z).setDepth(p.profondeur ?? 100 + p.y - (this.jeu.salle?.oy || 0)).setAlpha((k > 0.6 ? (1 - k) / 0.4 : 1) * p.alpha).setRotation(p.im.frame.name === 0 ? 0 : p.tourne * p.t * 0.4);
     }
   }
 }

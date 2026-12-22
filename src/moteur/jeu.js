@@ -6,6 +6,7 @@ import { genere, INVERSE } from './generation.js';
 import { Effets, P } from './effets.js';
 import { Tirs } from './tirs.js';
 import { Salle } from './salle.js';
+import { Sol } from './sol.js';
 import { Lila, Pantin } from '../personnages/lila.js';
 import { Max } from '../personnages/max.js';
 import { Chat } from '../personnages/chats.js';
@@ -22,7 +23,7 @@ export class Jeu extends Phaser.Scene {
   constructor() { super('Jeu'); }
   create() {
     this.etage = ETAGES[partie.etage]; partie.max = this.etage.maxDebut ?? partie.max; this.vise = { x: 0, y: 0, z: 1 }; cadre(this); this.motif = this.add.tileSprite(0, 0, 940, 700, 'motif').setOrigin(0).setDepth(-10); this.mode = 'intro'; this.animation = null; this.max = null; this.chats = []; this.cortege = new Cortege(this); this.pannes = 0;
-    this.effets = new Effets(this); this.tirs = new Tirs(this); this.salles = genere(this.etage); this.souvenirs = [...this.etage.souvenirs].filter((s) => !partie.souvenirs.includes(s)); this.reserve = Object.keys(OBJETS).filter((o) => !partie.objets.includes(o) && !OBJETS[o].special && (OBJETS[o].etage ?? 1) === partie.etage).sort(() => Math.random() - 0.5);
+    this.effets = new Effets(this); this.tirs = new Tirs(this); this.sol = new Sol(this); this.salles = genere(this.etage); this.souvenirs = [...this.etage.souvenirs].filter((s) => !partie.souvenirs.includes(s)); this.reserve = Object.keys(OBJETS).filter((o) => !partie.objets.includes(o) && !OBJETS[o].special && (OBJETS[o].etage ?? 1) === partie.etage).sort(() => Math.random() - 0.5);
     // Au redémarrage, on attend toujours la nouvelle interface (monte = false) : l'ancienne va être détruite.
     this.scene.launch('Interface', { jeu: this }); this.ui = this.scene.get('Interface'); this.events.once('shutdown', () => { this.fini = true; this.ui.monte = false; this.scene.stop('Interface'); });
     this.ui.pret(() => {
@@ -36,14 +37,14 @@ export class Jeu extends Phaser.Scene {
   // Filet de sécurité : une erreur imprévue saute une image au lieu de figer le jeu.
   update(_, ms) { try { this.tic(ms); } catch (e) { console.error(e); if (++this.pannes > 40) { this.pannes = 0; this.mode = 'jeu'; } } }
   tic(ms) {
-    if (!this.lila) return; let dt = Math.min(0.034, ms / 1000); if (this.mode === 'pause') return; const f = this.effets; if (f.gel > 0) { f.gel -= dt; this.appliqueCamera(dt); return; } const c = lisCommandes();
-    if (this.mode === 'jeu') { this.lila.maj(dt, c); this.salle.maj(dt); if (this.mode === 'jeu') { this.tirs.maj(dt); this.cortege.maj(dt); this.max?.maj(dt); this.chats.forEach((q) => q.maj(dt)); this.regardePortes(c); } } else if (this.mode === 'transition') { this.lila.pantin.anime(dt, 90); this.max?.maj(dt); } else if (this.mode === 'cine') this.max?.pantin.anime(dt, 0); else if (this.mode === 'perdu') this.lila.place(); this.animation?.(dt); f.maj(dt); this.appliqueCamera(dt);
+    if (!this.lila) return; let dt = Math.min(0.034, ms / 1000); if (this.mode === 'pause') return; const f = this.effets; if (f.gel > 0) { f.gel -= dt; this.appliqueCamera(dt); return; } const c = lisCommandes(); this.salle.anime(dt);
+    if (this.mode === 'jeu') { this.lila.maj(dt, c); this.salle.maj(dt); if (this.mode === 'jeu') { this.tirs.maj(dt); this.sol.maj(dt, this.lila); this.cortege.maj(dt); this.max?.maj(dt); this.chats.forEach((q) => q.maj(dt)); this.regardePortes(c); } } else if (this.mode === 'transition') { this.lila.pantin.anime(dt, 90); this.max?.maj(dt); } else if (this.mode === 'cine') this.max?.pantin.anime(dt, 0); else if (this.mode === 'perdu') this.lila.place(); this.animation?.(dt); f.maj(dt); this.appliqueCamera(dt);
   }
   regardePortes(c) {
     const l = this.lila, s = this.salle; if (s.ferme || (s.data.groupe?.length && !s.data.nettoyee)) return; for (const [sens, o] of Object.entries(s.portes)) { if (!o.p.ouverte) continue; const [x, y] = s.lieuPorte(sens); if ({ haut: l.murY < 0 && Math.abs(l.x - x) < 19 && c.dy < -0.35, bas: l.murY > 0 && Math.abs(l.x - x) < 19 && c.dy > 0.35, gauche: l.murX < 0 && Math.abs(l.y - y) < 21 && c.dx < -0.35, droite: l.murX > 0 && Math.abs(l.y - y) < 21 && c.dx > 0.35 }[sens]) { this.passe(sens, o.p.vers); return; } }
   }
   passe(sens, vers) {
-    this.mode = 'transition'; const avant = this.salle, vieilles = this.effets.taches, l = this.lila; this.effets.taches = []; this.tirs.vide(); son('page'); const s = this.salle = new Salle(this, this.salles[vers]), e = INVERSE[sens], [px, py] = s.lieuPorte(e);
+    this.mode = 'transition'; const avant = this.salle, vieilles = this.effets.taches, l = this.lila; this.effets.taches = []; this.tirs.vide(); this.sol.vide(); son('page'); const s = this.salle = new Salle(this, this.salles[vers]), e = INVERSE[sens], [px, py] = s.lieuPorte(e);
     l.x = px + ({ gauche: 34, droite: -34 }[e] || 0); l.y = e === 'haut' ? s.bornes.y0 + 16 : e === 'bas' ? s.bornes.y1 - 10 : py + 4; l.vx *= 0.4; l.vy *= 0.4; l.inv = Math.max(l.inv, 0.5); l.place(); this.cortege.range(e); this.cortege.membres.forEach((m) => { m.dir = l.pantin.dirCorps; m.marche = false; m.maj(0); }); this.cortege.classe();
     this.tweens.add({ targets: this.vise, x: s.ox + SALLE.L / 2, y: s.oy + SALLE.H / 2, duration: PORTES.glissement * 1000, ease: 'Sine.inOut', onComplete: () => { avant.detruit(); vieilles.forEach((t) => t.destroy()); this.mode = 'jeu'; s.entre(); } });
   }

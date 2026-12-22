@@ -47,6 +47,40 @@ export const PARTITIONS = {
     { son: 'arpege', mesures: [arp('G3', 'C4', 'D#4', 'C4'), arp('G3', 'C4', 'D#4', 'G4'), arp('G#3', 'C4', 'D#4', 'C4'), arp('G3', 'B3', 'D4', 'F4'), arp('G3', 'C4', 'D#4', 'G4'), arp('G#3', 'C4', 'F4', 'C4'), arp('B3', 'D4', 'F4', 'D4'), arp('B3', 'D4', 'G4', 'F4')] },
     { son: 'chant', mesures: ['C5 . C5 . D#5 . C5 . G4 - - - . . G4 -', 'C5 . C5 . D#5 . F5 . G5 - - - F5 - D#5 -', 'G#4 - - C5 - - D#5 - G#5 - - - G5 - D#5 -', 'D5 - - B4 - - G4 - F4 - G4 - B4 - D5 -', 'G5 . G5 . F5 . D#5 . C5 - - - D#5 - C5 -', 'F5 . F5 . G#5 . F5 . C5 - - - G#4 - C5 -', 'B4 - D5 - F5 - - - G#5 - - - G5 - F5 -', 'G5 - - - D5 - - - B4 - - - G4 - - -'] },
     { son: 'tambour', mesures: [...R('g h . h c h . h g h . h c h . h', 7), 'g h . h c h . h c . c h c c c c'] } ] },
+  // Étage 4 : les airs du voyage tournent sur cinq notes, comme les mélodies chinoises.
+  // Dans l'avion et pendant les haltes : on est bien, on se promène (do majeur)
+  voyage: { tempo: 100, balance: 0.14, pistes: [
+    { son: 'basse', mesures: [pompe('C2', 'G2'), pompe('A1', 'E2'), pompe('F2', 'C3'), pompe('G2', 'D3'), pompe('C2', 'G2'), pompe('A1', 'E2'), pompe('F2', 'G2'), pompe('C2', 'G2')] },
+    { son: 'arpege', mesures: [contre('G3', 'C4', 'E4'), contre('G3', 'C4', 'E4'), contre('A3', 'C4', 'F4'), contre('G3', 'B3', 'D4'), contre('G3', 'C4', 'E4'), contre('A3', 'C4', 'E4'), contre('A3', 'D4', 'F4'), contre('G3', 'C4', 'E4')] },
+    { son: 'clochette', mesures: ['G4 . C5 . D5 . E5 . . . G5 . E5 . . .', 'D5 . C5 . A4 . . . C5 . . . . . . .', 'A4 . C5 . D5 . E5 . . . D5 . C5 . . .', 'D5 . . . G4 . . . D5 . . . E5 . D5 .', 'E5 . G5 . A5 . . . G5 . E5 . D5 . . .', 'C5 . D5 . E5 . . . A4 . . . . . . .', 'A5 . G5 . E5 . D5 . C5 . D5 . E5 . . .', 'C5 . . . . . G4 . C5 . . . . . . .'] },
+    { son: 'tambour', mesures: R('g . . h . . h . c . . h . . h .', 8) } ] },
+  // Hong Kong et Shenzhen, la nuit : les néons se reflètent par terre (la mineur)
+  neon: { tempo: 116, balance: 0.12, pistes: [
+    { son: 'basse', mesures: [basse('F2', 'C3'), basse('G2', 'D3'), basse('A2', 'E3'), basse('A2', 'G2'), basse('F2', 'C3'), basse('G2', 'D3'), basse('C3', 'G2'), basse('G2', 'E2')] },
+    { son: 'arpege', mesures: [arp('A3', 'C4', 'E4', 'C4'), arp('G3', 'B3', 'D4', 'B3'), arp('A3', 'C4', 'E4', 'G4'), arp('A3', 'C4', 'E4', 'C4'), arp('A3', 'C4', 'F4', 'C4'), arp('B3', 'D4', 'G4', 'D4'), arp('G3', 'C4', 'E4', 'C4'), arp('G3', 'B3', 'D4', 'E4')] },
+    { son: 'chant', mesures: ['A4 - - C5 - - D5 - E5 - D5 - C5 - A4 -', 'G4 - - A4 - - C5 - D5 - - - . . E5 -', 'E5 - - D5 - - C5 - A4 - - - C5 - D5 -', 'C5 - A4 - G4 - - - A4 - - - - - . .', 'A4 - - C5 - - D5 - E5 - G5 - E5 - D5 -', 'D5 - - E5 - - D5 - C5 - A4 - - - G4 -', 'G4 - A4 - C5 - - - E5 - D5 - C5 - - -', 'D5 - - - B4 - - - G4 - - - . . . .', ...R(R('.', 16).join(' '), 8)] },
+    { son: 'clochette', mesures: [...R(R('.', 16).join(' '), 8), 'C6 . . . A5 . . . E5 . . . G5 . A5 .', 'D5 . . . G5 . . . A5 . . . . . . .', 'E5 . G5 . A5 . . . C6 . . . A5 . G5 .', 'E5 . . . D5 . . . E5 . . . . . . .', 'A5 . . . G5 . . . E5 . . . D5 . C5 .', 'D5 . . . E5 . . . G5 . . . . . . .', 'E5 . G5 . A5 . . . G5 . E5 . D5 . . .', 'D5 . . . B4 . . . G4 . . . . . . .'] },
+    { son: 'tambour', mesures: [...R('g . h h c . h . g g . h c . h .', 7), 'g . h h c . h g . g c . c . c c', ...R('g . . h c . h . . g . h c . h h', 8)] } ] },
+  // Guilin : la rivière et la brume (sol majeur)
+  guilin: { tempo: 88, balance: 0.08, pistes: [
+    { son: 'nappe', mesures: [tenu('B3'), tenu('B3'), tenu('C4'), tenu('A3'), tenu('B3'), tenu('G3'), tenu('C4'), tenu('B3')] }, { son: 'nappe', mesures: [tenu('D4'), tenu('E4'), tenu('E4'), tenu('D4'), tenu('D4'), tenu('E4'), tenu('E4'), tenu('D4')] },
+    { son: 'bassedouce', mesures: [tenu('G2'), tenu('E2'), tenu('C3'), tenu('D3'), tenu('G2'), tenu('E2'), tenu('C3'), tenu('G2')] },
+    { son: 'arpege', mesures: [arp('G3', 'B3', 'D4', 'G4'), arp('G3', 'B3', 'E4', 'B3'), arp('G3', 'C4', 'E4', 'G4'), arp('F#3', 'A3', 'D4', 'A3'), arp('G3', 'B3', 'D4', 'G4'), arp('G3', 'B3', 'E4', 'G4'), arp('A3', 'C4', 'E4', 'C4'), arp('G3', 'B3', 'D4', 'B3')] },
+    { son: 'clochette', mesures: ['D5 . E5 . G5 . . . E5 . D5 . B4 . . .', 'G4 . B4 . D5 . E5 . . . . . D5 . B4 .', 'E5 . D5 . B4 . A4 . G4 . . . A4 . B4 .', 'A4 . . . D5 . . . A4 . . . . . . .', 'D5 . E5 . G5 . A5 . B5 . . . A5 . G5 .', 'E5 . . . G5 . E5 . D5 . B4 . . . . .', 'G4 . A4 . B4 . D5 . E5 . D5 . B4 . A4 .', 'G4 . . . D4 . . . G4 . . . . . . .'] },
+    { son: 'tambour', mesures: R('g . . h . . h . c . . h . g h .', 8) } ] },
+  // Chongqing : des escaliers, de la vapeur, du piment (ré mineur)
+  chongqing: { tempo: 126, balance: 0.06, pistes: [
+    { son: 'basse', mesures: [basse('D2', 'A2'), basse('D2', 'F2'), basse('C2', 'G2'), basse('A1', 'E2'), basse('D2', 'A2'), basse('F2', 'C3'), basse('G2', 'D3'), basse('A2', 'C#3')] },
+    { son: 'arpege', mesures: [arp('A3', 'D4', 'F4', 'D4'), arp('A3', 'D4', 'F4', 'A4'), arp('G3', 'C4', 'E4', 'C4'), arp('G3', 'A3', 'C4', 'E4'), arp('A3', 'D4', 'F4', 'D4'), arp('A3', 'C4', 'F4', 'C4'), arp('A#3', 'D4', 'G4', 'D4'), arp('A3', 'C#4', 'E4', 'G4')] },
+    { son: 'chant', mesures: ['D5 - . D5 - . F5 - D5 - C5 - A4 - - -', 'C5 - - D5 - - A4 - G4 - A4 - - - . .', 'G4 - - A4 - - C5 - D5 - C5 - A4 - G4 -', 'A4 - - - - - C5 - A4 - - - . . . .', 'D5 - . D5 - . F5 - G5 - F5 - D5 - - -', 'C5 - - F5 - - A5 - G5 - F5 - - - D5 -', 'G5 - F5 - D5 - F5 - D5 - C5 - A4 - C5 -', 'C#5 - - - E5 - - - A4 - - - - - . .', ...R(R('.', 16).join(' '), 8)] },
+    { son: 'clochette', mesures: [...R(R('.', 16).join(' '), 8), 'D5 . F5 . A5 . . . G5 . F5 . D5 . . .', 'F5 . . . D5 . C5 . A4 . . . . . . .', 'C5 . D5 . G5 . . . F5 . D5 . C5 . . .', 'A4 . . . C5 . . . E5 . . . . . . .', 'D5 . F5 . A5 . . . C6 . A5 . G5 . . .', 'F5 . . . A5 . G5 . F5 . . . D5 . . .', 'G5 . A5 . G5 . F5 . D5 . F5 . D5 . C5 .', 'E5 . . . C#5 . . . A4 . . . . . . .'] },
+    { son: 'tambour', mesures: [...R('g . h g c . h . g . g h c . h h', 7), 'g . h g c . h g c . c . c c c c', ...R('g . . h c . g . g . . h c . h .', 8)] } ] },
+  // Le Poulet : la crête en feu (mi mineur, très rapide)
+  poulet: { tempo: 156, balance: 0, pistes: [
+    { son: 'basse', mesures: [galop('E2', 'G2'), galop('E2', 'A2'), galop('G2', 'D2'), galop('B1', 'D#2'), galop('E2', 'G2'), galop('A2', 'E2'), galop('G2', 'A#2'), galop('B1', 'D#2')] },
+    { son: 'arpege', mesures: [arp('E3', 'G3', 'B3', 'E4'), arp('E3', 'A3', 'C4', 'E4'), arp('G3', 'B3', 'D4', 'G4'), arp('F#3', 'B3', 'D#4', 'B3'), arp('E3', 'G3', 'B3', 'G4'), arp('A3', 'C4', 'E4', 'A4'), arp('G3', 'A#3', 'C#4', 'E4'), arp('F#3', 'B3', 'D#4', 'F#4')] },
+    { son: 'chant', mesures: ['E5 . E5 . G5 . E5 . D5 - B4 - - - D5 -', 'E5 . E5 . G5 . A5 . A#5 - A5 - G5 - E5 -', 'D5 - - G5 - - B5 - A5 - G5 - E5 - D5 -', 'B4 - - D#5 - - F#5 - B5 - - - . . . .', 'G5 . G5 . B5 . G5 . A5 - E5 - - - G5 -', 'A5 . A5 . B5 . A5 . G5 - E5 - D5 - E5 -', 'B5 - A#5 - A5 - G5 - E5 - G5 - A5 - A#5 -', 'B5 - - - F#5 - - - D#5 - - - B4 - D#5 -'] },
+    { son: 'tambour', mesures: [...R('g h g h c h . g g h g h c h c h', 7), 'g h c h g h c h c . c . c c c c'] } ] },
   // Moments tendres (do majeur, boîte à musique)
   tendre: { tempo: 74, balance: 0, pistes: [
     { son: 'nappe', mesures: [tenu('C4'), tenu('B3'), tenu('A3'), tenu('A3'), tenu('G3'), tenu('A3'), tenu('A3'), tenu('B3')] }, { son: 'nappe', mesures: [tenu('E4'), tenu('D4'), tenu('C4'), tenu('C4'), tenu('E4'), tenu('C4'), tenu('D4'), tenu('F4')] },
