@@ -41,7 +41,11 @@ export class Jeu extends Phaser.Scene {
     if (this.mode === 'jeu') { this.lila.maj(dt, c); this.salle.maj(dt); if (this.mode === 'jeu') { this.tirs.maj(dt); this.sol.maj(dt, this.lila); this.cortege.maj(dt); this.max?.maj(dt); this.chats.forEach((q) => q.maj(dt)); this.regardePortes(c); } } else if (this.mode === 'transition') { this.lila.pantin.anime(dt, 90); this.max?.maj(dt); } else if (this.mode === 'cine') this.max?.pantin.anime(dt, 0); else if (this.mode === 'perdu') this.lila.place(); this.animation?.(dt); f.maj(dt); this.appliqueCamera(dt);
   }
   regardePortes(c) {
-    const l = this.lila, s = this.salle; if (s.ferme || (s.data.groupe?.length && !s.data.nettoyee)) return; for (const [sens, o] of Object.entries(s.portes)) { if (!o.p.ouverte) continue; const [x, y] = s.lieuPorte(sens); if ({ haut: l.murY < 0 && Math.abs(l.x - x) < 19 && c.dy < -0.35, bas: l.murY > 0 && Math.abs(l.x - x) < 19 && c.dy > 0.35, gauche: l.murX < 0 && Math.abs(l.y - y) < 21 && c.dx < -0.35, droite: l.murX > 0 && Math.abs(l.y - y) < 21 && c.dx > 0.35 }[sens]) { this.passe(sens, o.p.vers); return; } }
+    const l = this.lila, s = this.salle; if (s.ferme || (s.data.groupe?.length && !s.data.nettoyee)) return; for (const [sens, o] of Object.entries(s.portes)) {
+      if (!o.p.ouverte || !{ haut: l.murY < 0 && c.dy < -0.35, bas: l.murY > 0 && c.dy > 0.35, gauche: l.murX < 0 && c.dx < -0.35, droite: l.murX > 0 && c.dx > 0.35 }[sens]) continue;
+      const [x, y] = s.lieuPorte(sens), debout = sens === 'haut' || sens === 'bas', ecart = debout ? x - l.x : y - l.y; if (Math.abs(ecart) < (debout ? 19 : 21)) { this.passe(sens, o.p.vers); return; }
+      if (Math.abs(ecart) < PORTES.portee && (debout ? c.dx : c.dy) * Math.sign(ecart) > -0.4) l[debout ? 'vx' : 'vy'] = Math.sign(ecart) * PORTES.glisse; // juste à côté : elle glisse vers l'ouverture
+    }
   }
   passe(sens, vers) {
     this.mode = 'transition'; const avant = this.salle, vieilles = this.effets.taches, l = this.lila; this.effets.taches = []; this.tirs.vide(); this.sol.vide(); son('page'); const s = this.salle = new Salle(this, this.salles[vers]), e = INVERSE[sens], [px, py] = s.lieuPorte(e);

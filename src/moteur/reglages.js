@@ -19,7 +19,8 @@ export const TIR = {
   heritage: 0.38,      // part du mouvement de Lila transmise au cœur
   recul: 105,          // recul des ennemis touchés
 };
-export const PORTES = { glissement: 0.42, delaiFermeture: 0.18 };
+// portee : Lila pousse le mur à moins de cette distance d'une porte ouverte ? Elle glisse vers l'ouverture (vitesse « glisse »).
+export const PORTES = { glissement: 0.42, delaiFermeture: 0.18, portee: 54, glisse: 120 };
 export const RECOMPENSE = { chance: 0.42 };     // chance d'un petit cadeau quand une salle est vidée
 export const ENNEMIS = { delaiReveil: 0.75, vitesse: 1, degats: 1 };
 // tremblement : de combien de points l'écran bouge pour une secousse de force 1 (0 = jamais)
