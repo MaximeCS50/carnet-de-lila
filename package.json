@@ -7,6 +7,7 @@
     "dessin": "node outils/dessiner.mjs",
     "dev": "vite --host",
     "build": "vite build",
+    "publier": "node outils/publier.mjs",
     "verifier": "node outils/verifier-photos.mjs"
   },
   "dependencies": {

@@ -13,7 +13,7 @@ export const PARTITIONS = {
     { son: 'chant', mesures: ['A4 - - C5 - - B4 - A4 - E4 - - - . .', 'F4 - - A4 - - C5 - B4 - A4 - - - . .', 'D4 - - F4 - - A4 - G#4 - A4 - B4 - - -', 'G#4 - - - E4 - - - B4 - G#4 - E4 - - -', 'A4 - - C5 - - E5 - D5 - C5 - - - B4 -', 'C5 - - A4 - - F4 - A4 - C5 - - - . .', 'B4 - C5 - B4 - G#4 - E4 - F4 - G#4 - B4 -', 'A4 - - - - - . . . . . . E4 - G#4 -', ...R(R('.', 16).join(' '), 8)] },
     { son: 'clochette', mesures: [...R(R('.', 16).join(' '), 8), 'E5 . . . C5 . . . A5 . . . E5 . . .', 'D5 . . . B4 . . . G5 . . . D5 . . .', 'C5 . . . A4 . . . F5 . . . E5 . D5 .', 'B4 . . . G#4 . . . E5 . . . . . . .', 'F5 . . . D5 . . . A5 . . . F5 . . .', 'E5 . . . C5 . . . A5 . G5 . E5 . . .', 'D5 . . . F5 . . . B5 . . . A5 . . .', 'G#5 . . . E5 . . . B4 . . . G#4 . . .'] },
     { son: 'tambour', mesures: [...R('g . . h c . h . g . g h c . h h', 7), 'g . . h c . h . g . c h c . c c', ...R('g . h . . . h . g . h . . . h h', 8)] } ] },
-  // JC : gymnase, gros bras (mi mineur, rapide)
+  // JC : gros bras (mi mineur, rapide)
   boss: { tempo: 146, balance: 0, pistes: [
     { son: 'basse', mesures: [galop('E2', 'G2'), galop('E2', 'A#2'), galop('C2', 'E2'), galop('B1', 'D#2'), galop('E2', 'G2'), galop('G2', 'B2'), galop('A2', 'C3'), galop('B1', 'D#2')] },
     { son: 'arpege', mesures: [arp('E3', 'G3', 'B3', 'G3'), arp('E3', 'G3', 'A#3', 'G3'), arp('E3', 'G3', 'C4', 'G3'), arp('D#3', 'F#3', 'B3', 'A3'), arp('E3', 'G3', 'B3', 'E4'), arp('G3', 'B3', 'D4', 'B3'), arp('A3', 'C4', 'E4', 'C4'), arp('B3', 'D#4', 'F#4', 'A4')] },

@@ -8,7 +8,7 @@ export const TEXTES = {
   perdu: { titre: `Oh non, un gros chagrin…`, sous: `Un câlin, et on recommence ce chapitre.`, bouton: `Câlin` },
   passer: `Passer`,
   suite: `Touche pour continuer`,
-  fin: { avant: [`Et puis on est rentrés.`, `Le canapé, les chats, toi et moi.`, `Voilà tout ce que je voulais te raconter.`], message: `Joyeux Noël mon amour,\nde la part de ton compagnon pour la vie.`, souvenirs: `Les souvenirs que tu as ramassés`, rejouer: `Rejouer`, titre: `Fermer le carnet` },
+  fin: { avant: [`Et puis on est rentrés.`, `Le canapé, un plaid, toi et moi.`, `Voilà tout ce que je voulais te raconter.`], message: `Joyeux Noël mon amour,\nde la part de ton compagnon pour la vie.`, souvenirs: `Les souvenirs que tu as ramassés`, rejouer: `Rejouer`, titre: `Fermer le carnet` },
 
   // Les bulles de Max. Il en choisit une au hasard dans chaque liste.
   max: {
@@ -25,12 +25,18 @@ export const TEXTES = {
     victoire: [`Je n'ai jamais douté. Presque.`],
   },
 
+  // Pour chaque objet : le nom, le souvenir, puis ce qu'il change dans le jeu.
   objets: {
-    baladeur: [`Le vieux baladeur`, `Un écouteur chacun. Tes cœurs partent plus vite.`], barrette: [`La barrette étoile`, `Ça brille. Tes cœurs sont plus gros.`],
-    scoubidou: [`Le scoubidou`, `Tout tordu : tes cœurs tournent vers leur cible.`], gloss: [`Le gloss cerise`, `Des bisous qui collent. Tes cœurs font plus d'effet.`],
-    mot: [`Le mot plié en quatre`, `« Tu m'aimes ? Oui / Oui ». Deux cœurs à la fois.`], baskets: [`Les baskets dorées`, `Interdites en sport. Tu cours plus vite.`],
-    gomme: [`La gomme bicolore`, `Le côté bleu troue la feuille. Tes cœurs rebondissent.`], bracelet: [`Le bracelet d'amitié`, `Un nœud, un vœu. Un cœur de plus.`],
-    stylo: [`Le stylo quatre couleurs`, `Toutes les couleurs ! Tes cœurs traversent.`], max: [`Max !`, `Il te suit partout. Il parle un peu trop.`],
+    baladeur: [`L'écouteur partagé`, `Un pour toi, un pour moi, la même chanson en boucle.`, `Tes cœurs partent plus vite.`],
+    sweat: [`Le sweat de Max`, `Emprunté un soir de froid. Jamais rendu.`, `Tes cœurs sont plus gros et plus forts.`],
+    scoubidou: [`Le scoubidou`, `Commencé en perm, jamais terminé.`, `Tes cœurs tournent vers leur cible.`],
+    gloss: [`Ton gloss cerise`, `Max en a eu plein la joue. Il n'a rien dit.`, `Tes cœurs font plus d'effet.`],
+    mot: [`Le petit mot de Max`, `« Tu veux être ma copine ? » Deux cases : Oui, et Oui.`, `Tu lances deux cœurs à la fois.`],
+    baskets: [`Les baskets rouges de Max`, `Trois tailles trop grandes. Tu les gardes quand même.`, `Tu cours plus vite.`],
+    gomme: [`La gomme gravée`, `« M + L », au compas. Pas très discret.`, `Tes cœurs rebondissent sur les murs.`],
+    bracelet: [`Le bracelet de Lk`, `Ta meilleure amie veille sur toi, même ici.`, `Un cœur de vie en plus.`],
+    stylo: [`Le stylo quatre couleurs`, `Celui des petits cœurs dans tes marges.`, `Tes cœurs traversent les ennemis.`],
+    max: [`Max !`, `Il te suit partout. Il parle un peu trop.`],
   },
   souvenirs: {
     'souvenir-carnet': [`Le carnet de liaison`, `« Bavarde en classe. » Signé : tous les profs.`], 'souvenir-casquette': [`La casquette violette`, `La mode de l'époque. On ne juge pas.`], 'souvenir-plume': [`La plume du lac`, `Un cygne l'a laissée le jour du bisou.`],
@@ -39,15 +45,11 @@ export const TEXTES = {
   etages: {
     1: { chapitre: `Chapitre 1`, nom: `L'adolescence`, lieu: `Livry-Gargan`, fin: `Fin du chapitre 1` },
   },
+  // La rencontre : personne ne parle. Seulement le carnet, au début et à la fin.
   college: {
-    debut: `Livry-Gargan. Un matin comme les autres, devant le collège.`,
-    vu: `Et là, je t'ai vue.`,
-    silence: `Plus de cour, plus de cloche, plus un bruit. Juste toi.`,
-    max: `Bnj… Bonj… B…`,
-    lila: `Hein ?`,
-    sonnerie: `DRIIIING !`,
-    fuite: `Je… j'ai maths !`,
-    fin: `J'étais déjà amoureux. Je ne te l'ai juste pas dit tout de suite.`,
+    debut: `Un matin comme les autres, devant le collège.`,
+    fin: `On ne s'est pas dit un mot, ce jour-là.`,
+    fin2: `Mais ce regard, je l'ai gardé.`,
   },
   lac: {
     indice: `Il y a quelqu'un devant l'eau…`,
@@ -57,7 +59,7 @@ export const TEXTES = {
     bisou: `Notre premier bisou.`,
     fin: `Depuis ce soir-là, je te suis partout.`,
   },
-  jc: { nom: `JC`, titre: `Le gros costaud du gymnase`, cadeau: `Tiens, un cœur avant de commencer.`,
-    intro: [`Alors, on vient jouer dans MON gymnase ?`, `Échauffe-toi bien, petite.`], cris: [`Han !`, `Prends ça !`, `Et une droite !`], sol: [`TREMBLEMENT !`, `Et HOP !`], fatigue: [`Pfff… pfff…`, `Deux… secondes…`, `Point de côté…`], colere: `Bon, là, j'enlève les gants !`,
+  jc: { nom: `JC`, titre: `le boss d'Antonin et Pierre Magne`, complet: `JC le boss d'Antonin et Pierre Magne`, cadeau: `Tiens, un cœur avant de commencer.`,
+    intro: [`Alors, on vient jouer dans MON salon ?`, `Essuie tes pieds, je viens de laver le carrelage.`], cris: [`Han !`, `Prends ça !`, `Et une droite !`], sol: [`TREMBLEMENT !`, `Et HOP !`], fatigue: [`Pfff… pfff…`, `Deux… secondes…`, `Point de côté…`], colere: `Bon, là, j'enlève les gants !`,
     fin: [`Pfiou… Respect, petite.`, `Bon. Prends soin d'elle, le frisé.`] },
 };

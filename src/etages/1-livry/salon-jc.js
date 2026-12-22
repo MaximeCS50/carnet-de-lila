@@ -1,4 +1,4 @@
-// Le gymnase de JC : un cœur offert, la présentation, le combat, puis la page vers la suite.
+// Le salon de JC : un cœur offert, la présentation, le combat, puis la page vers la suite.
 import { JC } from '../../boss/jc.js';
 import { Cine } from '../../moteur/cinematique.js';
 import { P } from '../../moteur/effets.js';
@@ -7,8 +7,8 @@ import { musique, apaise } from '../../audio/musique.js';
 import { TEXTES } from '../../textes/textes.js';
 const T = TEXTES.jc;
 
-export const gymnase = {
-  fond: 'gymnase', boss: true,
+export const salonJC = {
+  fond: 'salon-jc', boss: true, bornes: { y0: 76 }, solides: [[36, 262, 24, 18], [454, 262, 24, 18]],
   monte(s, jeu) { if (!s.data.gagne) { s.boss = new JC(jeu, s.ox + 257, s.oy + 150); } else this.page(s, jeu); },
   entre(s, jeu) {
     if (s.data.gagne) return; s.fermePortes(true); musique(null); new Cine(jeu, 'jc').joue(async (c) => {

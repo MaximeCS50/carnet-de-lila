@@ -7,5 +7,6 @@ export const C = {
   marine: ['#161a33', '#262c52', '#3b4478'], noir: ['#15131c', '#282633', '#444256'],
   creme: ['#c9b48c', '#ecdcb6', '#fff3d6'], jean: ['#34507a', '#4d72a3', '#6f96c4'],
   gris: ['#8f8d94', '#bcbac0', '#dcdae0'], cremeT: ['#cfc0a8', '#efe5d2', '#fffaf0'], rougeC: ['#8a2438', '#c43c50', '#ee7a86'], ecaille: ['#5e2c14', '#a8531c', '#e08a2e'],
+  electrique: ['#1530a8', '#2458f5', '#6a94ff'],
   bleu: '#5f8fae', bleuC: '#a9d3e2',
 };

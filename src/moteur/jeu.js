@@ -49,9 +49,9 @@ export class Jeu extends Phaser.Scene {
   // Lila lève l'objet au-dessus d'elle, avec un petit panneau.
   brandit(image, titre, phrase, suite, echelle = 1) {
     this.mode = 'cine'; const l = this.lila, p = l.pantin; l.vx = l.vy = 0; l.inv = 0; l.place(); p.pose(4).regarde('bas').expression('joie'); son('objet'); const im = typeof image === 'string' ? this.add.image(l.x, l.y - 64, image).setOrigin(0.5, 1) : image; im.setDepth(3000).setScale(0); this.tweens.add({ targets: im, scale: echelle, duration: 260, ease: 'Back.out' }); this.effets.anneau(l.x, l.y - 70, 60, 0xffe9a8, 0.5);
-    this.effets.eclat(l.x, l.y - 4, { n: 18, image: [P.etoile, P.coeur], teinte: [0xffd24a, 0xff9aa8, 0xffffff], z: 66, v: 90, vie: 0.8, haut: 70 }); this.ui.banniere(titre, phrase); this.time.delayedCall(2300, () => { im.destroy(); p.pose(null).expression('normal'); this.mode = 'jeu'; suite?.(); });
+    this.effets.eclat(l.x, l.y - 4, { n: 18, image: [P.etoile, P.coeur], teinte: [0xffd24a, 0xff9aa8, 0xffffff], z: 66, v: 90, vie: 0.8, haut: 70 }); const lignes = [phrase].flat(); this.ui.banniere(titre, lignes[0], lignes[1], l.y - this.cameras.main.scrollY < 205); this.time.delayedCall(lignes[1] ? 3400 : 2600, () => { im.destroy(); p.pose(null).expression('normal'); this.mode = 'jeu'; suite?.(); });
   }
-  prendObjet(nom) { const [t, s] = TEXTES.objets[nom]; this.brandit(`objet-${nom}`, t, s, () => { this.lila.prend(nom); this.ui.coeurs(); this.effets.anneau(this.lila.x, this.lila.y - 20, 50, 0xff9aa8); }); }
+  prendObjet(nom) { const [t, ...s] = TEXTES.objets[nom]; this.brandit(`objet-${nom}`, t, s, () => { this.lila.prend(nom); this.ui.coeurs(); this.effets.anneau(this.lila.x, this.lila.y - 20, 50, 0xff9aa8); }); }
   prendSouvenir(nom) { if (!partie.souvenirs.includes(nom)) partie.souvenirs.push(nom); sauve(); const [t, s] = TEXTES.souvenirs[nom]; this.brandit(nom, t, s, () => this.max?.dit('souvenir', true)); }
   gagneMax(version) { partie.max = version; this.max?.detruit(); this.max = new Max(this, this.lila.x + 28, this.lila.y, version); this.max.silence = 5; }
   gagneMaxAvecPanneau() { const [t, s] = TEXTES.objets.max, p = new Pantin(this, 'max-ado', this.lila.x, this.lila.y - 58, 0).expression('joie'); this.brandit(p.boite, t, s, () => { this.gagneMax(1); musique(this.etage.musique); this.salle.data.nettoyee = true; }, 2 / 3); }

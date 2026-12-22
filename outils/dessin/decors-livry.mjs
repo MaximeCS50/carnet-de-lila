@@ -2,6 +2,7 @@
 import { S, Toile, hasard, briques, lattes, dalles, grain, herbe, fissure, murs, lumiere, vignette, colleBas, panneau, melange, trame } from './decor.mjs';
 import { ecris, centre } from './police.mjs';
 import * as A from './accessoires-livry.mjs';
+import { salonJC } from './decor-jc.mjs';
 const { L, H, x0, y0, x1, y1, cx } = S, l = x1 - x0, h = y1 - y0;
 const NUIT = ['#1c1428', '#2a1f3a', '#40304f'], PL = ['#2a1a2c', '#5c4058', '#8a6680'];
 const neuve = () => new Toile(L, H);
@@ -76,18 +77,6 @@ export function lac() { const t = neuve();
   colleBas(t, A.lampadaire(), 62, 206); colleBas(t, A.lampadaire(), 452, 206); colleBas(t, A.buisson(), 60, 274); colleBas(t, A.buisson(), 454, 274);
   lumiere(t, 62, 130, 70, 80, '#ffd878', 0.4); lumiere(t, 452, 130, 70, 80, '#ffd878', 0.4); lumiere(t, cx, 190, 170, 80, '#ffb090', 0.24); vignette(t, '#140c28'); return t; }
 
-export function gymnase() { const t = neuve();
-  lattes(t, x0, y0, l, h, ['#8a4a30', '#c47c48', '#e8a868'], 8, hasard(3));
-  const trait = (f, c) => t.peint(f, c); trait(t.forme().ovale(cx, 163, 56, 56).sauf(t.forme().ovale(cx, 163, 53, 53)), '#fff0d8bb'); trait(t.forme().rect(cx - 1, y0, 3, h), '#fff0d8bb'); trait(t.forme().rect(x0 + 10, y0 + 10, l - 20, h - 20).sauf(t.forme().rect(x0 + 13, y0 + 13, l - 26, h - 26)), '#5a86c0bb');
-  for (const s of [0, 1]) { const X = s ? x1 - 70 : x0 + 13; trait(t.forme().rect(X, 118, 57, 90).sauf(t.forme().rect(X + 3, 121, 51, 84)), '#d8505abb'); }
-  murs(t, { dessus: NUIT, plinthe: ['#2a1a2c', '#4a5a8c', '#7a90c4'], cote: ['#4a3350', '#6a4a68'], face: (t, x, y, a, b) => { t.rect(x, y, a, b, '#7a86a8'); grain(t, x, y, a, b, ['#6c789a', '#8c98b8'], 300); } });
-  for (const X of [60, 120, 340, 400]) { for (let y = 12; y < 40; y += 5) t.rect(X, y, 48, 2, '#d8a060'); t.rect(X, 10, 3, 30, '#9a6238'); t.rect(X + 45, 10, 3, 30, '#9a6238'); }
-  t.rect(182, 10, 34, 20, '#fff8ee'); t.rect(190, 18, 18, 12, '#d8505a'); t.rect(192, 20, 14, 10, '#fff8ee'); 
-  t.rect(296, 11, 38, 20, '#1e1420'); ecris(t, 'JC', 301, 17, '#ff6a5a'); ecris(t, '-', 313, 17, '#ff6a5a'); ecris(t, 'L', 319, 17, '#ffd24a');
-  t.ombre(t.forme().ovale(66, 262, 9, 9), ['#a8501c', '#e8843a', '#ffb868']); t.rect(65, 253, 1, 18, '#5a2c14'); t.rect(57, 262, 18, 1, '#5a2c14');
-  t.ombre(t.forme().rect(416, 252, 50, 20), ['#2a4a7a', '#3e6aa8', '#6c98d0']); t.rect(424, 252, 1, 20, '#2a4a7a');
-  neon(t, 150); neon(t, 364); vignette(t); return t; }
-
 export function bonus() { const t = neuve();
   lattes(t, x0, y0, l, h, ['#5a3040', '#8a4e54', '#b07468']);
   const tapis = t.forme().ovale(cx, 166, 120, 62); t.peint(tapis, '#a83a50'); t.peint(tapis.copie().sauf(t.forme().ovale(cx, 166, 114, 57)), '#ffd98a'); t.peint(t.forme().ovale(cx, 166, 96, 46).sauf(t.forme().ovale(cx, 166, 93, 43)), '#e8788a');
@@ -102,4 +91,4 @@ export function secret() { const t = neuve();
   const al = hasard(9); for (let i = 0; i < 70; i++) { const x = x0 + al() * l | 0, y = y0 + 12 + al() * (h - 20) | 0, c = ['#fff3a8', '#cfe0ff', '#ffb0c0'][al() * 3 | 0]; t.px(x, y, c); if (al() < 0.35) { t.px(x - 1, y, c); t.px(x + 1, y, c); t.px(x, y - 1, c); t.px(x, y + 1, c); } }
   ecris(t, 'CABANE', 70, 18, '#5a3418'); ecris(t, 'interdite aux profs', 322, 18, '#5a3418'); t.peint(t.forme().ovale(cx, 170, 90, 44), '#6a5a94'); t.peint(t.forme().ovale(cx, 168, 84, 40), '#8474b0');
   lumiere(t, cx, 160, 160, 110, '#ffd890', 0.45); vignette(t, '#0c0614', 0.8); return t; }
-export const FONDS = { couloir: () => couloir(0), couloir2: () => couloir(1), classe, cour, parc, college, lac, gymnase, bonus, secret };
+export const FONDS = { couloir: () => couloir(0), couloir2: () => couloir(1), classe, cour, parc, college, lac, 'salon-jc': salonJC, bonus, secret };

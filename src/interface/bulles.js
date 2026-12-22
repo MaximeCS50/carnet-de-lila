@@ -9,6 +9,6 @@ export class Bulle {
     this.boite = scene.add.container(0, 0, [g, t]).setDepth(3500).setScale(0.2); scene.tweens.add({ targets: this.boite, scale: 1, duration: 190, ease: 'Back.out' });
   }
   // evite = un personnage à ne pas cacher (Lila) : la bulle passe alors sous celui qui parle.
-  suit(x, y, evite) { if (evite && Math.abs(evite.x - x) < this.l / 2 + 12 && evite.y > y - this.h - 4 && evite.y - 56 < y) y += this.h + 62; const c = this.scene.cameras.main, z = c.zoom / ECH, g = c.scrollX, m = this.l / 2 + 6; this.boite.setPosition(Math.max(g + m, Math.min(g + vue.l / z - m, x)), Math.max(c.scrollY + this.h + 8, y)); return this; }
+  suit(x, y, evite) { const c = this.scene.cameras.main, z = c.zoom / ECH, fond = c.scrollY + vue.h / z - (this.scene.ui?.leBoss ? 40 : 12); if (evite && Math.abs(evite.x - x) < this.l / 2 + 12 && evite.y > y - this.h - 4 && evite.y - 56 < y) { const dessous = y + this.h + 62; y = dessous < fond ? dessous : Math.min(y, evite.y - 66); } const g = c.scrollX, m = this.l / 2 + 6; this.boite.setPosition(Math.max(g + m, Math.min(g + vue.l / z - m, x)), Math.max(c.scrollY + this.h + 8, y)); return this; }
   detruit() { const b = this.boite; if (!b.scene) return; this.scene.tweens.add({ targets: b, scale: 0, duration: 110, onComplete: () => b.destroy() }); }
 }

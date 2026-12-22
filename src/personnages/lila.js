@@ -26,7 +26,7 @@ export class Pantin {
     if (v > 14) { this.pas += dt * (4 + v / 22); const p = Math.floor(this.pas) % 4; this.tete.y = -59 + (p % 2 ? 1 : 0); this.dessine(p); } else { this.tete.y = -59 + (Math.sin((this.pas += dt * 2.6)) > 0.4 ? 1 : 0); this.dessine(0); }
     this.clin -= dt; if (this.clin < 0 && this.expr === 'normal') { this.expr = 'cligne'; this.clin = 0.11; } else if (this.clin < 0 && this.expr === 'cligne') { this.expr = 'normal'; this.clin = 1.5 + Math.random() * 3; }
   }
-  accessoires(liste) { this.acc.forEach((a) => a.destroy()); this.acc = liste.map((n) => { const surTete = ['ecouteurs', 'barrette', 'gloss'].includes(n), a = this.scene.add.image(0, 0, `acc-${n}`).setOrigin(0.5, 0); a.surTete = surTete; if (surTete) this.boite.add(a); else this.boite.addAt(a, 2); return a; }); this.dessine(); }
+  accessoires(liste) { this.acc.forEach((a) => a.destroy()); this.acc = liste.map((n) => { const surTete = ['ecouteurs', 'gloss'].includes(n), a = this.scene.add.image(0, 0, `acc-${n}`).setOrigin(0.5, 0); a.surTete = surTete; if (surTete) this.boite.add(a); else this.boite.addAt(a, 2); return a; }); this.dessine(); }
   detruit() { this.boite.destroy(); }
 }
 

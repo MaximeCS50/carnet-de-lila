@@ -1,4 +1,4 @@
-// Devant le collège : la première fois qu'on s'est vus.
+// Devant le collège : la première fois qu'ils se voient. Personne ne parle, tout passe par les regards.
 import { Pantin } from '../../personnages/lila.js';
 import { Cine } from '../../moteur/cinematique.js';
 import { P } from '../../moteur/effets.js';
@@ -9,18 +9,34 @@ const T = TEXTES.college;
 
 export const college = {
   fond: 'college', sansNord: true, bornes: { y0: 126 }, solides: [[58, 172, 22, 16], [436, 172, 22, 16]],
-  monte(s, jeu) { if (!s.data.fait) { s.max = new Pantin(jeu, 'max-ado', s.ox + 318, s.oy + 150); s.max.boite.setDepth(100 + 150); s.max.regarde('bas'); } },
+  monte(s, jeu) { if (!s.data.fait) { s.max = new Pantin(jeu, 'max-ado', s.ox + 300, s.oy + 146); s.max.boite.setDepth(100 + 146); s.max.regarde('bas'); } },
   entre(s, jeu) { if (!s.data.fait) { s.data.fait = true; new Cine(jeu, 'college').joue((c) => rencontre(c, s, jeu)); } },
   maj(s, jeu, dt) { s.max?.anime(dt, 0); },
   demonte(s) { s.max?.detruit(); },
 };
 
 async function rencontre(c, s, jeu) {
-  const l = jeu.lila, L = l.pantin, M = s.max, X = s.ox, Y = s.oy, f = jeu.effets; musique('tendre'); c.anims.add((dt) => { if (!c.marcheM) M.anime(dt, 0); if (!c.marcheL) L.anime(dt, 0); });
-  const lila = async (x, y, t) => { c.marcheL = true; await c.marche(L, x, y, t); c.marcheL = false; l.x = x; l.y = y; };
-  c.camera(X + 257, Y + 132, 1, 0.6); c.dire(T.debut); await c.attendre(0.4); await lila(X + 196, Y + 172, 1.9); L.regarde('bas'); await c.attendre(1.4); jeu.ui.tait();
-  await c.camera(M.boite.x, M.boite.y - 34, 1.75, 1); M.regarde('gauche'); await c.attendre(0.6); son('coupDeFoudre'); jeu.ui.teinte(0xff8aa8, 0.16); M.expression('joie'); f.mot(M.boite.x, M.boite.y - 74, '!', 0xff8aa8); f.eclat(M.boite.x, M.boite.y - 6, { n: 14, image: P.coeur, teinte: [0xff6a8a, 0xffc0cc], z: 60, v: 70, haut: 90, grav: 90, vie: 1.1 }); await c.dire(T.vu);
-  c.camera(L.boite.x, L.boite.y - 34, 1.9, 1.4); const scintille = jeu.time.addEvent({ delay: 170, loop: true, callback: () => f.eclat(L.boite.x + (Math.random() - 0.5) * 70, L.boite.y - Math.random() * 20, { n: 1, image: [P.etoile, P.coeur][(Math.random() * 2) | 0], teinte: [0xfff3a8, 0xffc0cc, 0xffffff], z: 20 + Math.random() * 40, v: 10, haut: 26, grav: 6, vie: 1.3 }) }); son('coeur'); await c.attendre(0.8); L.regarde('droite').expression('joie'); await c.dire(T.silence); scintille.remove();
-  await c.camera(X + 257, Y + 140, 1.55, 0.9); M.expression('normal'); await c.dire(T.max, 'max-ado'); L.expression('normal'); await c.dire(T.lila, 'lila-ado'); jeu.ui.teinte(0, 0); son('sonnerie'); f.secousse(1.5, 700); f.mot(X + 257, Y + 60, T.sonnerie, 0xffd24a); M.expression('mal'); await c.attendre(0.7); await c.dire(T.fuite, 'max-ado');
-  c.marcheM = true; await c.marche(M, X + 257, Y + 118, 0.7); await c.marche(M, X + 257, Y + 92, 0.45); await c.bouge(M.boite, { alpha: 0 }, 0.2); M.detruit(); s.max = null; c.anims.clear(); await c.camera(X + 257, Y + 134, 1, 0.8); L.regarde('haut'); await c.dire(T.fin); c.camera(X + 257, Y + 158, 1, 0.3); await c.attendre(0.3); L.regarde('bas').expression('normal'); musique(jeu.etage.musique);
+  const l = jeu.lila, L = l.pantin, M = s.max, X = s.ox, Y = s.oy, f = jeu.effets, k = l.x < X + 257 ? 1 : -1, cx = X + 257, y = Y + 176; // k : sens de marche de Lila
+  const enMarche = new Set(); c.anims.add((dt) => [L, M].forEach((p) => { if (!enMarche.has(p)) p.anime(dt, 0); }));
+  // Marche ; « tete » permet de regarder ailleurs que devant soi.
+  const va = async (p, x, yy, t, tete) => { enMarche.add(p); const m = c.marche(p, x, yy, t); if (tete) p.regarde(tete, p.dirCorps); await m; enMarche.delete(p); if (p === L) { l.x = x; l.y = yy; } };
+  const vers = (sens) => (sens > 0 ? 'droite' : 'gauche'), petitCoeur = (p) => f.eclat(p.boite.x, p.boite.y, { n: 1, image: P.coeur, teinte: 0xff8aa2, z: 64, v: 4, haut: 26, grav: 4, vie: 1.5 });
+  let petales = 0; c.anims.add((dt) => { if ((petales += dt) > 0.22) { petales = 0; f.eclat(cx + (Math.random() - 0.3) * 260, Y + 190 + Math.random() * 60, { n: 1, image: P.coeur, teinte: [0xf2a8bc, 0xffd0dc], z: 110, v: 26, haut: -14, grav: 14, vie: 2.6, taille: 0.67 }); } });
+  musique('tendre'); c.camera(cx, Y + 132, 1, 0.6); c.dire(T.debut); await Promise.all([va(L, cx - k * 130, y, 1.7), va(M, cx + k * 130, y - 6, 1.7)]); L.regarde(vers(k)); M.regarde('bas'); await c.attendre(1.3); jeu.ui.tait();
+  // Ils avancent l'un vers l'autre, chacun dans ses pensées.
+  c.camera(cx, Y + 146, 1.7, 2); await Promise.all([va(L, cx - k * 46, y, 1.5), va(M, cx + k * 46, y - 6, 1.5)]);
+  // Ils se croisent : tout ralentit.
+  jeu.ui.teinte(0xffc0b0, 0.14); son('coeur'); await Promise.all([va(L, cx + k * 34, y, 3), va(M, cx - k * 34, y - 6, 3)]); await c.attendre(0.1);
+  // Elle se retourne ; lui ne voit rien.
+  await Promise.all([va(L, cx + k * 48, y, 1.1, vers(-k)), va(M, cx - k * 48, y - 6, 1.1)]); L.regarde(vers(k)); await c.attendre(0.35);
+  // Il se retourne ; trop tard.
+  M.regarde(vers(k), vers(-k)); await c.attendre(1); M.regarde(vers(-k)); await c.attendre(0.45);
+  // Et là, tous les deux en même temps.
+  L.regarde(vers(-k), vers(k)); M.regarde(vers(k), vers(-k)); await c.attendre(0.75); son('coeur'); petitCoeur(L); petitCoeur(M); c.camera(cx, Y + 142, 1.95, 1.2); await c.attendre(1.2);
+  L.expression('cligne'); await c.attendre(0.12); L.expression('joie'); await c.attendre(0.25); M.expression('joie'); await c.attendre(0.9);
+  // Pris sur le fait : chacun regarde ailleurs.
+  L.expression('normal').regarde(vers(k)); M.expression('normal').regarde(vers(-k)); await c.attendre(0.7); son('sonnerie'); jeu.ui.teinte(0, 0); await c.attendre(0.5);
+  c.camera(cx, Y + 134, 1, 1.1); await va(M, cx, Y + 118, 1); await va(M, cx, Y + 92, 0.5); await c.bouge(M.boite, { alpha: 0 }, 0.25); M.detruit(); s.max = null; enMarche.add(M);
+  L.regarde('haut'); await c.dire(T.fin); L.regarde('bas').expression('joie'); petitCoeur(L); son('coeur'); await c.dire(T.fin2);
+  c.anims.clear(); L.expression('normal'); c.camera(cx, Y + 158, 1, 0.3); await c.attendre(0.3); musique(jeu.etage.musique);
 }

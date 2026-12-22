@@ -11,10 +11,11 @@ const R = REGLAGES_JC;
 
 export class JC extends Boss {
   constructor(jeu, x, y) {
-    super(jeu, x, y, { pv: R.pv, r: 27, hautCible: 12, garde: 0.6, nom: T.nom }); const a = jeu.add; this.om = a.image(x, y, 'ombre').setScale(2.1, 1.7).setAlpha(0.35).setDepth(3); this.g = a.graphics().setDepth(3.5); this.corps = a.image(x, y, 'jc-corps').setOrigin(0.5, 1); this.tete = a.image(x, y, 'jc-tete').setOrigin(0.5, 1); this.poings = [-1, 1].map((s) => ({ s, x: x + s * 44, y, z: 16, im: a.image(x, y, 'jc-poing').setFlipX(s > 0), om: a.image(x, y, 'ombre').setAlpha(0.3).setDepth(3).setScale(0.8), manches: [0, 1, 2].map(() => a.image(x, y, 'jc-manche')), libre: false })); this.expr = 0; this.souffle = 0; this.bond = 0; this.anime(0, jeu.lila);
+    super(jeu, x, y, { pv: R.pv, r: 27, hautCible: 12, garde: 0.6, nom: T.complet }); const a = jeu.add; this.om = a.image(x, y, 'ombre').setScale(2.1, 1.7).setAlpha(0.35).setDepth(3); this.g = a.graphics().setDepth(3.5); this.corps = a.image(x, y, 'jc-corps').setOrigin(0.5, 1); this.tete = a.image(x, y, 'jc-tete').setOrigin(0.5, 1); this.poings = [-1, 1].map((s) => ({ s, x: x + s * 44, y, z: 16, im: a.image(x, y, 'jc-poing').setFlipX(s > 0), om: a.image(x, y, 'ombre').setAlpha(0.3).setDepth(3).setScale(0.8), manches: [0, 1, 2].map(() => a.image(x, y, 'jc-manche')), libre: false })); this.expr = 0; this.souffle = 0; this.bond = 0; this.anime(0, jeu.lila);
   }
   parle(s, d = 1.5) { this.bulle?.detruit(); const b = this.bulle = new Bulle(this.jeu, s, { fond: 0xffe0b0, largeur: 150 }); this.finBulle = d; return b; }
-  clignote() { this.flash = 0.07; for (const i of [this.corps, this.tete]) i.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL); }
+  // flash rosé : en blanc, il disparaîtrait sur le carrelage
+  clignote() { this.flash = 0.07; for (const i of [this.corps, this.tete]) i.setTint(0xffa8b4).setTintMode(Phaser.TintModes.FILL); }
   anime(dt, l) {
     const by = this.jeu.salle.oy, d = 100 + this.y - by, res = Math.sin(this.t * (this.faible ? 9 : 3.4)) * (this.faible ? 2.5 : 1.2), h = this.y - this.bond, tass = this.faible ? 6 : 0; this.om.setPosition(this.x, this.y - 2); this.corps.setPosition(this.x, h + 2).setDepth(d).setScale(1 + res * 0.006, 1 - tass * 0.012 - res * 0.006); this.tete.setPosition(this.x + (this.tremble ? (Math.random() - 0.5) * 3 : 0), h - 48 + tass + res).setDepth(d + 1).setFrame(this.flash > 0 ? 3 : this.expr);
     if (this.flash > 0 && (this.flash -= dt) <= 0) for (const i of [this.corps, this.tete]) i.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
