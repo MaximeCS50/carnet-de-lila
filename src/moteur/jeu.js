@@ -23,7 +23,8 @@ export class Jeu extends Phaser.Scene {
   create() {
     this.etage = ETAGES[partie.etage]; partie.max = this.etage.maxDebut ?? partie.max; this.vise = { x: 0, y: 0, z: 1 }; cadre(this); this.motif = this.add.tileSprite(0, 0, 940, 700, 'motif').setOrigin(0).setDepth(-10); this.mode = 'intro'; this.animation = null; this.max = null; this.chats = []; this.cortege = new Cortege(this); this.pannes = 0;
     this.effets = new Effets(this); this.tirs = new Tirs(this); this.salles = genere(this.etage); this.souvenirs = [...this.etage.souvenirs].filter((s) => !partie.souvenirs.includes(s)); this.reserve = Object.keys(OBJETS).filter((o) => !partie.objets.includes(o) && !OBJETS[o].special && (OBJETS[o].etage ?? 1) === partie.etage).sort(() => Math.random() - 0.5);
-    this.scene.launch('Interface', { jeu: this }); this.ui = this.scene.get('Interface'); this.events.once('shutdown', () => { this.fini = true; this.scene.stop('Interface'); });
+    // Au redémarrage, on attend toujours la nouvelle interface (monte = false) : l'ancienne va être détruite.
+    this.scene.launch('Interface', { jeu: this }); this.ui = this.scene.get('Interface'); this.events.once('shutdown', () => { this.fini = true; this.ui.monte = false; this.scene.stop('Interface'); });
     this.ui.pret(() => {
       const d = this.salles[0]; d.vue = d.visitee = true; this.salle = new Salle(this, d); this.lila = new Lila(this, this.salle.ox + SALLE.cx, this.salle.oy + SALLE.cy + 30, this.etage.ado); if (partie.max && !this.etage.seule) this.max = new Max(this, this.lila.x - 30, this.lila.y, partie.max); this.recadre(); this.appliqueCamera(); this.ui.coeurs(); this.salle.entre();
       musique(this.etage.musique); apaise(true); this.ui.chapitre(TEXTES.etages[partie.etage], () => { this.mode = 'jeu'; });
