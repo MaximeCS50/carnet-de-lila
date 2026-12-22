@@ -26,18 +26,18 @@ export class Jeu extends Phaser.Scene {
     // Au redémarrage, on attend toujours la nouvelle interface (monte = false) : l'ancienne va être détruite.
     this.scene.launch('Interface', { jeu: this }); this.ui = this.scene.get('Interface'); this.events.once('shutdown', () => { this.fini = true; this.ui.monte = false; this.scene.stop('Interface'); });
     this.ui.pret(() => {
-      const d = this.salles[0]; d.vue = d.visitee = true; this.salle = new Salle(this, d); this.lila = new Lila(this, this.salle.ox + SALLE.cx, this.salle.oy + SALLE.cy + 30, this.etage.ado); if (partie.max && !this.etage.seule) this.max = new Max(this, this.lila.x - 30, this.lila.y, partie.max); this.recadre(); this.appliqueCamera(); this.ui.coeurs(); this.salle.entre();
+      const d = this.salles[0]; d.vue = d.visitee = true; this.salle = new Salle(this, d); const [dx, dy] = this.salle.lieu.debut || [SALLE.cx, this.salle.cy - this.salle.oy + 30]; this.lila = new Lila(this, this.salle.ox + dx, this.salle.oy + dy, this.etage.ado); if (partie.max && !this.etage.seule) this.max = new Max(this, this.lila.x - 30, this.lila.y, partie.max); this.recadre(); this.appliqueCamera(); this.ui.coeurs(); this.salle.entre();
       musique(this.etage.musique); apaise(true); this.ui.chapitre(TEXTES.etages[partie.etage], () => { this.mode = 'jeu'; });
     });
   }
   surEcran() { if (this.salle && this.mode !== 'transition') this.recadre(); }
   recadre() { Object.assign(this.vise, { x: this.salle.ox + SALLE.L / 2, y: this.salle.oy + SALLE.H / 2, z: 1 }); }
-  appliqueCamera() { const c = this.cameras.main, v = this.vise; c.setZoom(ECH * v.z); c.setScroll(v.x - vue.l / 2 / v.z, v.y - vue.h / 2 / v.z); const m = this.motif; m.setPosition(c.scrollX - 8, c.scrollY - 8); m.setTilePosition((c.scrollX - 8) * 0.9, (c.scrollY - 8) * 0.9); }
+  appliqueCamera(dt = 0) { const c = this.cameras.main, v = this.vise, [a, b] = this.effets?.decalage(dt) || [0, 0]; c.setZoom(ECH * v.z); c.setScroll(v.x - vue.l / 2 / v.z + a, v.y - vue.h / 2 / v.z + b); const m = this.motif; m.setPosition(c.scrollX - 8, c.scrollY - 8); m.setTilePosition((c.scrollX - 8) * 0.9, (c.scrollY - 8) * 0.9); }
   // Filet de sécurité : une erreur imprévue saute une image au lieu de figer le jeu.
   update(_, ms) { try { this.tic(ms); } catch (e) { console.error(e); if (++this.pannes > 40) { this.pannes = 0; this.mode = 'jeu'; } } }
   tic(ms) {
-    if (!this.lila) return; let dt = Math.min(0.034, ms / 1000); if (this.mode === 'pause') return; const f = this.effets; if (f.gel > 0) { f.gel -= dt; this.appliqueCamera(); return; } const c = lisCommandes();
-    if (this.mode === 'jeu') { this.lila.maj(dt, c); this.salle.maj(dt); if (this.mode === 'jeu') { this.tirs.maj(dt); this.cortege.maj(dt); this.max?.maj(dt); this.chats.forEach((q) => q.maj(dt)); this.regardePortes(c); } } else if (this.mode === 'transition') { this.lila.pantin.anime(dt, 90); this.max?.maj(dt); } else if (this.mode === 'cine') this.max?.pantin.anime(dt, 0); else if (this.mode === 'perdu') this.lila.place(); this.animation?.(dt); f.maj(dt); this.appliqueCamera();
+    if (!this.lila) return; let dt = Math.min(0.034, ms / 1000); if (this.mode === 'pause') return; const f = this.effets; if (f.gel > 0) { f.gel -= dt; this.appliqueCamera(dt); return; } const c = lisCommandes();
+    if (this.mode === 'jeu') { this.lila.maj(dt, c); this.salle.maj(dt); if (this.mode === 'jeu') { this.tirs.maj(dt); this.cortege.maj(dt); this.max?.maj(dt); this.chats.forEach((q) => q.maj(dt)); this.regardePortes(c); } } else if (this.mode === 'transition') { this.lila.pantin.anime(dt, 90); this.max?.maj(dt); } else if (this.mode === 'cine') this.max?.pantin.anime(dt, 0); else if (this.mode === 'perdu') this.lila.place(); this.animation?.(dt); f.maj(dt); this.appliqueCamera(dt);
   }
   regardePortes(c) {
     const l = this.lila, s = this.salle; if (s.ferme || (s.data.groupe?.length && !s.data.nettoyee)) return; for (const [sens, o] of Object.entries(s.portes)) { if (!o.p.ouverte) continue; const [x, y] = s.lieuPorte(sens); if ({ haut: l.murY < 0 && Math.abs(l.x - x) < 19 && c.dy < -0.35, bas: l.murY > 0 && Math.abs(l.x - x) < 19 && c.dy > 0.35, gauche: l.murX < 0 && Math.abs(l.y - y) < 21 && c.dx < -0.35, droite: l.murX > 0 && Math.abs(l.y - y) < 21 && c.dx > 0.35 }[sens]) { this.passe(sens, o.p.vers); return; } }

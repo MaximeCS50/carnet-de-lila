@@ -3,11 +3,11 @@ import { TIR } from './reglages.js';
 import { dansSolide, dist } from './physique.js';
 import { P } from './effets.js';
 import { son } from '../audio/sons.js';
-const TEINTES = [0xff6a8a, 0xf01c4c, 0x6ac0ff, 0x6ae08a, 0xffd24a, 0xc08aff], TE = [0x3e6ac8, 0xff8ac0, 0xfff8dc, 0xf07a3a, 0xffc84a, 0x8a5234, 0xf4f6ff, 0xffb0b8];
+const TEINTES = [0xff6a8a, 0xf01c4c, 0x6ac0ff, 0x6ae08a, 0xffd24a, 0xc08aff], TE = [0x3e6ac8, 0xff8ac0, 0xfff8dc, 0xf07a3a, 0xffc84a, 0x8a5234, 0xf4f6ff, 0xffb0b8, 0xbcbcd0, 0x5af0e0, 0xf0482c, 0xf070c8, 0x7ae07a]; // éclats : bleu, rose, crème, orange, jaune, brun, blanc, rosé, gris, turquoise, rouge, magenta, vert
 
 export class Tirs {
   constructor(jeu) { this.jeu = jeu; this.amis = []; this.ennemis = []; this.reserve = []; }
-  prend(planche, image) { const o = this.reserve.pop() || { im: this.jeu.add.image(0, 0, 'tirs'), om: this.jeu.add.image(0, 0, 'ombre').setAlpha(0.3).setDepth(3) }; o.im.setTexture(planche, image).setVisible(true).setAlpha(1).setRotation(0); o.om.setVisible(true); return o; }
+  prend(planche, image) { const o = this.reserve.pop() || { im: this.jeu.add.image(0, 0, 'tirs'), om: this.jeu.add.image(0, 0, 'ombre').setAlpha(0.3).setDepth(3) }; o.im.setTexture(planche, image).setVisible(true).setAlpha(1).setRotation(0).clearTint(); o.om.setVisible(true); return o; }
   coeur(x, y, dx, dy, s, o = {}) {
     const t = this.prend('tirs', o.couleur ?? s.couleur), v = s.vitesse;
     Object.assign(t, { x, y, z: o.z ?? 22, vx: dx * v + (o.hx || 0), vy: dy * v + (o.hy || 0), reste: o.portee ?? s.portee, degats: o.degats ?? s.degats, taille: o.taille ?? s.taille, courbe: s.courbe, rebonds: s.rebonds, perce: s.perce, touches: new Set(), t: 0, coul: o.couleur ?? s.couleur });
@@ -39,8 +39,8 @@ export class Tirs {
     const l = jeu.lila;
     for (let i = this.ennemis.length - 1; i >= 0; i--) {
       const t = this.ennemis[i]; t.t += dt; t.x += t.vx * dt; t.y += t.vy * dt; t.reste -= Math.hypot(t.vx, t.vy) * dt; if (t.reste < 24) t.z = Math.max(1, t.z - 60 * dt);
-      if (t.reste <= 0 || t.x < b.x0 || t.x > b.x1 || t.y < b.y0 || t.y > b.y1 || dansSolide(s, t.x, t.y)) { this.creve(this.ennemis, i, TE[t.coul]); continue; }
-      if (Math.hypot(l.x - t.x, l.y - 6 - t.y) < 11 + 3 * t.taille && l.blesse(1, t)) { this.creve(this.ennemis, i, TE[t.coul]); continue; }
+      if (t.reste <= 0 || t.x < b.x0 || t.x > b.x1 || t.y < b.y0 || t.y > b.y1 || dansSolide(s, t.x, t.y)) { this.creve(this.ennemis, i, t.teinte ?? TE[t.coul]); continue; }
+      if (Math.hypot(l.x - t.x, l.y - 6 - t.y) < 11 + 3 * t.taille && l.blesse(1, t)) { this.creve(this.ennemis, i, t.teinte ?? TE[t.coul]); continue; }
       this.place(t);
     }
   }

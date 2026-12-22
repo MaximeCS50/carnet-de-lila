@@ -28,6 +28,10 @@ export const TEXTES = {
   // Phrases propres à un étage ; elles remplacent celles du dessus.
   maxEtage: {
     2: { entree: [`Toutes ces années, et tu vises toujours aussi bien.`, `Cette fois, je t'aide.`, `Paris, c'est mieux à deux.`, `Après ça, on prend un café ?`, `Je couvre ta gauche !`], vide: [`T'es trop forte.`, `Bientôt diplômée !`, `On n'a pas perdu la main.`], boss: [`Tu connais ton sujet par cœur !`], vulnerable: [`Il cherche ses mots, vas-y !`, `Maintenant, réponds avec le cœur !`], victoire: [`Ma psychologue préférée !`] },
+    // Étage 3 : une phrase par lieu (le nom du décor), puis les phrases générales
+    3: { entree: [`On devait juste acheter une lampe.`, `Attention derrière toi, mon cœur.`], vide: [`Place nette !`, `T'es trop forte.`, `Livraison effectuée.`, `Allez, on continue la balade.`, `Prochaine visite ?`],
+      champ: [`La tour Eiffel ! Et presque personne devant.`], canal: [`Le canal. Après, on s'assoit au bord ?`], marche: [`Deux euros les trois… trois quoi ?`], passage: [`J'adore ces passages. On ne sait jamais où ça sort.`], toits: [`Ne regarde pas en bas. Regarde-moi.`], musee: [`Chut. Ici, même les tableaux te regardent.`], magasin: [`On vient pour une lampe. UNE lampe.`], puces: [`Rien d'utile ici. J'adore. Prends-le !`], fromagerie: [`Respire par la bouche. Oh, un cadeau !`], grenier: [`Une cachette sous les toits !`],
+      boss: [`Regarde les feux avant de traverser !`], vulnerable: [`Il prend sa pause, vas-y !`, `Maintenant, mon cœur !`], victoire: [`Un RER à l'heure. C'est historique.`] },
   },
 
   // Pour chaque objet : le nom, le souvenir, puis ce qu'il change dans le jeu.
@@ -48,6 +52,16 @@ export const TEXTES = {
     papillons: [`Les petits papiers collants`, `Un sur l'écran, un sur le frigo, un sur le chat.`, `Tu lances un cœur de plus.`],
     cle: [`La clé avec le mémoire`, `« memoire_final_v7_VRAIMENT_final »`, `Tes cœurs tournent vers leur cible.`],
     totebag: [`Le grand sac en toile`, `Il contient deux livres, un gilet et toute ta vie.`, `Tes cœurs vont plus loin.`],
+    divan: [`Le divan de poche`, `Une place, tout confort. On y perd surtout ses clés.`, `Un cœur de vie en plus.`],
+    carnet: [`Le carnet qui note tout seul`, `Il écrit « intéressant… » même quand c'est faux.`, `Tes cœurs partent plus vite.`],
+    mouchoirs: [`La boîte de mouchoirs infinie`, `Elle a tout entendu. Elle ne dira rien.`, `Tu lances un cœur de plus.`],
+    encre: [`La tache d'encre`, `Un papillon ? Un chat ? Non : une tache.`, `Tes cœurs rebondissent sur les murs.`],
+    pendule: [`La pendule des cinquante minutes`, `« On va s'arrêter là pour aujourd'hui. »`, `Tes cœurs vont plus vite et plus loin.`],
+    tasse: [`La tasse « Hmm, hmm »`, `Deux mots, et tout le monde se sent compris.`, `Tes cœurs sont plus gros et plus forts.`],
+    plante: [`La plante confidente`, `Elle sait tout sur tout le monde. Arrose-la bien.`, `Tes cœurs tournent vers leur cible.`],
+    lunettes: [`Les lunettes de psy`, `Surtout utiles pour regarder par-dessus.`, `Tes cœurs traversent les ennemis.`],
+    plaque: [`Ta plaque dorée`, `« Lila, psychologue. » Ça en jette.`, `Un cœur de vie en plus, et des cœurs plus forts.`],
+    billets: [`Deux billets pour la Chine`, `Le hublot pour toi, les biscuits pour lui.`, `Tu cours plus vite, et te voilà en pleine forme.`],
     minette: [`Minette`, `Petite, grise, tout en poils. Elle décide de tout.`, `Elle attrape les tirs qui t'approchent.`],
     curry: [`Curry`, `Gros, roux, et persuadé d'être léger.`, `Il bondit sur les ennemis.`],
     diplome: [`Ton master de psychologie`, `Mention très bien. Bravo, Lila.`, `Des cœurs de toutes les couleurs, bien plus forts.`],
@@ -57,11 +71,13 @@ export const TEXTES = {
   souvenirs: {
     'souvenir-carnet': [`Le carnet de liaison`, `« Bavarde en classe. » Signé : tous les profs.`], 'souvenir-casquette': [`La casquette violette`, `La mode de l'époque. On ne juge pas.`], 'souvenir-plume': [`La plume du lac`, `Un cygne l'a laissée le jour du bisou.`],
     'souvenir-photomaton': [`Le photomaton`, `Trois photos, trois grimaces, aucune sérieuse.`], 'souvenir-marque': [`Le marque-page`, `Il est resté page 12 pendant tout un hiver.`], 'souvenir-plan': [`Le plan du métro`, `Tous les chemins mènent à Saint-Michel.`],
+    'souvenir-cles': [`Les clés de chez nous`, `Deux trousseaux, une seule porte. Enfin.`], 'souvenir-vinyle': [`Notre premier vinyle`, `Acheté avant la table, avant les chaises, avant tout.`], 'souvenir-raclette': [`La première raclette`, `Par terre, sur un carton. La meilleure de toutes.`],
   },
 
   etages: {
     1: { chapitre: `Chapitre 1`, nom: `L'adolescence`, lieu: `Livry-Gargan`, fin: `Fin du chapitre 1` },
     2: { chapitre: `Chapitre 2`, nom: `Les retrouvailles`, lieu: `Paris, des années plus tard`, fin: `Fin du chapitre 2` },
+    3: { chapitre: `Chapitre 3`, nom: `L'emménagement`, lieu: `Paris, chez nous`, fin: `Fin du chapitre 3` },
   },
   // La rencontre : personne ne parle. Seulement le carnet, au début et à la fin.
   college: {
@@ -88,6 +104,20 @@ export const TEXTES = {
     fin: `Cette fois, on ne s'est plus quittés.`,
     studio: `Ta chambre. Quelqu'un t'attendait… même deux.`,
   },
+  // Notre appartement : une bulle de Max par objet regardé.
+  appartement: {
+    debut: `Des cartons partout, et deux prénoms sur la sonnette.`, bienvenue: `Bienvenue chez nous ! Fais le tour, regarde.`, cles: `Tiens, j'oubliais le plus important…`, sortie: `Bon. Il nous manque une lampe. On sort ?`,
+    affiche: `Cent films à voir. On en a vu trois.`, platine: `La platine d'abord. Les priorités, quoi.`, canape: `Testé par des professionnels de la sieste.`, tele: `Promis : un seul épisode.`, etagere: `Par couleur ? Par taille ? Par terre ?`, penderie: `Ça, c'est ton côté. Et ça aussi.`, plante: `Elle pousse plus vite qu'on ne déballe.`, raclette: `Pas de chaises, mais une raclette. Ça va.`, boule: `Une lampe branchée ! Plus que neuf.`, cartons: `Carton « divers ». Ils s'appellent tous « divers ».`, valise: `Déjà prête à repartir, celle-là ?`, fenetre: `Vue sur cour. Et sur l'arbre rouge.`,
+  },
+  cabinet: { indice: `Ton cabinet. Et déjà un premier patient…`,
+    pigeon1: `Rou… Docteur, personne ne m'aime.`, lila1: `Psychologue. Et… on vous court après, peut-être ?`, pigeon2: `Tous les jours ! Des enfants, surtout.`, lila2: `Et pourtant, vous revenez toujours.`, pigeon3: `…Rou ! C'est EXACTEMENT ça !`, lila3: `On va s'arrêter là pour aujourd'hui.`, pigeon4: `Merci, docteur ! Je vous règle en miettes.`, fin: `Première séance, premier patient guéri.` },
+  rer: { nom: `Le RER B`, titre: `et son conducteur, jamais à l'heure`, complet: `Le conducteur du RER B`,
+    intro: [`Mesdames et messieurs, ce train est en retard.`, `La raison ? Vous. Vous avez l'air heureux, ça bloque la ligne.`, `Éloignez-vous de la bordure du quai. Ou pas. Je préviens, c'est tout.`],
+    tickets: [`Contrôle des tickets !`, `Votre titre de transport !`, `Ticket ! Et ticket !`], depart: [`Attention au départ !`, `En voiture !`, `Celui-là ne s'arrête pas !`], siffle: [`TRIIIIIT !`, `Fermeture des portes !`], fatigue: [`Panne… de conducteur…`, `Pause café. Cinq minutes.`, `Mon dos…`, `Je suis en grève… un peu.`], pointe: `HEURE DE POINTE !`, plaintes: [`Hé ! Mon uniforme !`, `Je le signale !`],
+    voie: `Voie`, danger: `Éloignez-vous de la voie`, dans: [`dans 2 min`, `dans 2 h`, `bientôt`, `peut-être`, `demain`, `un jour`, `hier`], prochain: `Prochain train`,
+    // Les annonces qui défilent sur le grand panneau
+    annonces: [`Retard de 12 min : le train cherche ses clés.`, `Train sans arrêt. Et sans excuse non plus.`, `Le prochain train est déjà parti. Hier.`, `Incident : un pigeon a validé pour tout le monde.`, `Terminus avancé : ici.`, `Retard de 7 min, ou de 7 jours.`, `Trafic normal. C'est une blague.`, `Le conducteur prend son goûter.`, `Ralentissement : feuilles mortes. Très mortes.`, `Train supprimé. Mais avec le sourire.`, `Veuillez patienter pendant que nous patientons.`, `Merci de ne pas tenter de comprendre.`, `Le train de 8 h 02 arrivera à 8 h 02. Demain.`, `Un objet oublié a été retrouvé : la patience.`],
+    fini: `Train à l'heure. Ceci n'est pas une erreur.`, fin: [`Pfff… Bon. Exceptionnellement, ce train sera à l'heure.`, `Terminus : l'aéroport. Bon voyage, tous les deux !`], max: `Au fait… regarde ce que j'ai dans ma poche.` },
   jury: { nom: `Le jury`, titre: `de mémoire`, complet: `Le jury de mémoire`,
     intro: [`Bonjour, mademoiselle. Vous avez vingt minutes.`, `J'ai annoté votre mémoire. Un peu. Partout.`, `Et moi, j'ai apporté mon tampon.`],
     copies: [`Page 12, une virgule !`, `Et vos sources ?`, `J'ai tout souligné.`], tampons: [`À REVOIR !`, `Et ça ? À REVOIR !`, `Tampon !`], questions: [`Une petite question…`, `Et Freud, dans tout ça ?`, `Vous êtes bien sûre ?`],

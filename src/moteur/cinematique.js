@@ -4,7 +4,7 @@ import { partie } from './sauvegarde.js';
 export class Cine {
   constructor(jeu, id) { this.jeu = jeu; this.id = id; this.saute = false; this.anims = new Set(); this.attentes = new Set(); }
   async joue(histoire) {
-    const { jeu } = this, { ui } = jeu; jeu.mode = 'cine'; jeu.lila.fige = true; jeu.lila.vx = jeu.lila.vy = jeu.lila.inv = 0; jeu.lila.place(); jeu.animation = (dt) => this.anims.forEach((f) => f(dt)); ui.bandes(true); if (partie.vus.includes(this.id)) ui.passer(() => { this.saute = true; [...this.attentes].forEach((f) => f()); });
+    const { jeu } = this, { ui } = jeu; jeu.mode = 'cine'; jeu.max?.tait(); jeu.lila.fige = true; jeu.lila.vx = jeu.lila.vy = jeu.lila.inv = 0; jeu.lila.place(); jeu.animation = (dt) => this.anims.forEach((f) => f(dt)); ui.bandes(true); if (partie.vus.includes(this.id)) ui.passer(() => { this.saute = true; [...this.attentes].forEach((f) => f()); });
     await histoire(this); ui.passer(null); ui.bandes(false); ui.tait(); jeu.animation = null; vu(this.id); jeu.lila.fige = false; jeu.recadre(); jeu.mode = 'jeu';
   }
   // saut : ce qu'il faut faire si la joueuse passe la scène.

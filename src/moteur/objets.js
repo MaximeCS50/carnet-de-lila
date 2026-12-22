@@ -19,11 +19,24 @@ export const OBJETS = {
   papillons: { etage: 2, effet: (s) => { s.double += 1; s.degats *= 0.85; } },
   cle: { etage: 2, effet: (s) => { s.courbe += 6; s.portee *= 1.15; } },
   totebag: { etage: 2, porte: 'totebag', effet: (s) => { s.portee *= 1.35; s.vitesse *= 1.12; } },
+  // Étage 3 : le cabinet de Lila, psychologue
+  divan: { etage: 3, effet: (s) => { s.vieMax += 2; }, soin: 4 },
+  carnet: { etage: 3, effet: (s) => { s.cadence *= 0.8; } },
+  mouchoirs: { etage: 3, effet: (s) => { s.double += 1; s.degats *= 0.88; } },
+  encre: { etage: 3, effet: (s) => { s.rebonds += 1; s.degats *= 1.15; s.couleur = 5; } },
+  pendule: { etage: 3, effet: (s) => { s.portee *= 1.25; s.vitesse *= 1.15; s.cadence *= 0.92; } },
+  tasse: { etage: 3, effet: (s) => { s.degats *= 1.3; s.taille += 0.25; } },
+  plante: { etage: 3, effet: (s) => { s.courbe += 6; s.degats *= 1.1; s.couleur = 3; } },
+  lunettes: { etage: 3, porte: 'lunettes', effet: (s) => { s.perce += 1; s.degats *= 1.12; } },
   // Hors tirage : donnés par l'histoire. « compagnon » : ne quitte pas l'étage.
   minette: { special: true, compagnon: true },
   curry: { special: true, compagnon: true },
   diplome: { special: true, effet: (s) => { s.arcenciel = true; s.degats *= 1.35; s.taille += 0.2; } },
+  plaque: { special: true, effet: (s) => { s.vieMax += 2; s.degats *= 1.2; }, soin: 8 },
+  billets: { special: true, effet: (s) => { s.vitesseLila *= 1.1; }, soin: 20 },
 };
+// Force de tir de Lila, par seconde : la vie des deux derniers boss s'adapte aux objets ramassés, le combat garde la même durée.
+export const puissance = (s) => (s.degats * (1 + (s.double - 1) * 0.8)) / s.cadence;
 export function statistiques(objets) {
   const s = { cadence: TIR.cadence, vitesse: TIR.vitesse, portee: TIR.portee, degats: TIR.degats, taille: 1, couleur: 0, courbe: 0, rebonds: 0, perce: 0, double: 1, arcenciel: false, paillettes: false, vitesseLila: LILA.vitesse, vieMax: LILA.vie };
   objets.forEach((o) => OBJETS[o]?.effet?.(s)); s.taille = Math.min(2.2, s.taille); s.cadence = Math.max(0.13, s.cadence); return s;

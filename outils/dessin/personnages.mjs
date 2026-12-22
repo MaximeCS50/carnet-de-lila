@@ -176,6 +176,8 @@ export const accTete = {
     else { t.ombre(t.forme().ovale(9, 26, 3, 5).ovale(39, 26, 3, 5), r); t.peint(t.forme().si((x, y) => { const k = Math.hypot((x + 0.5 - 24) / 16.5, (y + 0.5 - 22) / 16.5); return k <= 1 && k > 0.9 && y < 21; }), '#3a3444'); }
   },
 };
+// Les lunettes rondes de psy (étage 3)
+accTete.lunettes = (t, d) => { const c = ['#7a3a1c', '#c8783c', '#ffd8a0']; if (d === 'haut') return; const v = d === 'cote' ? [[23, 6], [33.5, 4.6]] : [[17.5, 6], [30.5, 6]]; for (const [x, r] of v) { t.peint(t.forme().ovale(x, 27.5, r - 1, 5), '#d8f4ff3a'); t.peint(t.forme().ovale(x, 27.5, r, 6).sauf(t.forme().ovale(x, 27.5, r - 1, 5)), c[1]); t.px(x - 2, 22, c[2]); t.px(x - 1, 22, c[2]); t.px(x - 3, 25, '#ffffff'); } t.rect(d === 'cote' ? 28 : 23, 26, 2, 1, c[1]); if (d === 'cote') t.rect(12, 26, 5, 1, c[0]); else { t.rect(9, 26, 3, 1, c[0]); t.rect(36, 26, 3, 1, c[0]); } };
 export const accCorps = {
   baskets(t, d, p) { const a = p === 1 ? 2 : 0, b = p === 3 ? 2 : 0, av = p === 1 ? 3 : p === 3 ? -3 : 0, f = C.rougeC; const f1 = t.forme(); if (d === 'cote') f1.ovale(24.6 - av, 57 - (av > 0 ? 1 : 0), 3.4, 2.2, 3).ovale(24.6 + av, 57 - (av < 0 ? 1 : 0), 3.4, 2.2, 3); else f1.ovale(19.5, 57 - a, 3.4, 2.2, 3).ovale(28.5, 57 - b, 3.4, 2.2, 3); t.ombre(f1, f, { bas: 0, droite: 1 }); t.peint(f1.copie().si((x, y) => f1.a(x, y + 1), 0), '#ffffff'); },
   // Le sweat de Max, bien trop grand pour elle

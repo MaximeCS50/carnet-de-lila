@@ -5,6 +5,7 @@ import { partie } from '../moteur/sauvegarde.js';
 import { deplace } from '../moteur/physique.js';
 import { P } from '../moteur/effets.js';
 import { son } from '../audio/sons.js';
+const SUR_TETE = ['ecouteurs', 'lunettes', 'chapeau'];
 const DIR = { bas: 0, cote: 1, haut: 2 }, EX = { normal: 0, bisou: 1, mal: 2, joie: 3, cligne: 4 };
 
 // Un personnage dessiné en deux morceaux (corps + tête), utilisé aussi pour Max et les cinématiques.
@@ -26,7 +27,7 @@ export class Pantin {
     if (v > 14) { this.pas += dt * (4 + v / 22); const p = Math.floor(this.pas) % 4; this.tete.y = -59 + (p % 2 ? 1 : 0); this.dessine(p); } else { this.tete.y = -59 + (Math.sin((this.pas += dt * 2.6)) > 0.4 ? 1 : 0); this.dessine(0); }
     this.clin -= dt; if (this.clin < 0 && this.expr === 'normal') { this.expr = 'cligne'; this.clin = 0.11; } else if (this.clin < 0 && this.expr === 'cligne' && !this.ferme) { this.expr = 'normal'; this.clin = 1.5 + Math.random() * 3; }
   }
-  accessoires(liste) { this.acc.forEach((a) => a.destroy()); this.acc = liste.map((n) => { const surTete = n === 'ecouteurs', a = this.scene.add.image(0, 0, `acc-${n}`).setOrigin(0.5, 0); a.surTete = surTete; if (surTete) this.boite.add(a); else this.boite.addAt(a, 2); return a; }); this.dessine(); }
+  accessoires(liste) { this.acc.forEach((a) => a.destroy()); this.acc = liste.map((n) => { const surTete = SUR_TETE.includes(n), a = this.scene.add.image(0, 0, `acc-${n}`).setOrigin(0.5, 0); a.surTete = surTete; if (surTete) this.boite.add(a); else this.boite.addAt(a, 2); return a; }); this.dessine(); }
   detruit() { this.boite.destroy(); }
 }
 

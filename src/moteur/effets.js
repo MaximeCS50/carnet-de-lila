@@ -5,7 +5,7 @@ export const P = { carre: 0, coeur: 1, etoile: 2, fumee: 3, papier: 4, note: 5, 
 const hasard = (a, b) => a + Math.random() * (b - a);
 
 export class Effets {
-  constructor(jeu) { this.jeu = jeu; this.liste = []; this.reserve = []; this.taches = []; this.gel = 0; }
+  constructor(jeu) { this.jeu = jeu; this.liste = []; this.reserve = []; this.taches = []; this.gel = 0; this.tremble = { a: 0, t: 1, d: 1 }; }
   // Éclat de particules. o : { n, image, teinte (ou liste), v, vie, z, haut, grav, taille }
   eclat(x, y, o = {}) {
     const { n = 8, image = P.carre, teinte = 0xffffff, v = 90, vie = 0.45, z = 12, haut = 60, grav = 240, taille = 1, profondeur } = o;
@@ -21,7 +21,9 @@ export class Effets {
     this.taches.push(im); if (this.taches.length > 36) this.taches.shift().destroy();
   }
   anneau(x, y, r, teinte = 0xffffff, duree = 0.3) { const g = this.jeu.add.graphics().setDepth(3), o = { k: 0.2 }; this.jeu.tweens.add({ targets: o, k: 1, duration: duree * 1000, ease: 'Cubic.out', onUpdate: () => { g.clear().lineStyle(3 * (1.1 - o.k) + 0.5, teinte, 1.1 - o.k).strokeEllipse(x, y, r * 2 * o.k, r * 1.3 * o.k); }, onComplete: () => g.destroy() }); }
-  secousse(force = 1, ms = 120) { const c = this.jeu.cameras.main; c.shake(ms, 0.0022 * force * EFFETS.tremblement, true); }
+  secousse(force = 1, ms = 120) { const q = this.tremble, a = force * EFFETS.tremblement; if (a > q.a * Math.max(0, 1 - q.t / q.d)) this.tremble = { a, t: 0, d: ms / 1000 }; }
+  // De combien décaler l'image maintenant (le tremblement s'éteint doucement).
+  decalage(dt) { const q = this.tremble; q.t += dt; const k = q.a * Math.max(0, 1 - q.t / q.d); return k > 0.05 ? [(Math.random() * 2 - 1) * k, (Math.random() * 2 - 1) * k * 0.8] : [0, 0]; }
   arret(s = EFFETS.arretImage) { this.gel = Math.max(this.gel, s); }
   mot(x, y, s, teinte = 0xffe9b0) { const t = texte(this.jeu, x, y, s, { teinte }).setDepth(4000); this.jeu.tweens.add({ targets: t, y: y - 22, alpha: { from: 1, to: 0 }, duration: 900, ease: 'Cubic.out', onComplete: () => t.destroy() }); }
   vide() { this.taches.forEach((t) => t.destroy()); this.taches = []; }
