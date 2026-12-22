@@ -8,8 +8,8 @@ import { TEXTES } from '../../textes/textes.js';
 const T = TEXTES.jc;
 
 export const salonJC = {
-  fond: 'salon-jc', boss: true, bornes: { y0: 76 }, solides: [[36, 262, 24, 18], [454, 262, 24, 18]],
-  monte(s, jeu) { if (!s.data.gagne) { s.boss = new JC(jeu, s.ox + 257, s.oy + 150); } else this.page(s, jeu); },
+  fond: 'salon-jc', boss: true, bornes: { x0: 98, x1: 408, y0: 86 }, solides: [[98, 246, 18, 36]],
+  monte(s, jeu) { if (!s.data.gagne) { s.boss = new JC(jeu, s.ox + 257, s.oy + 160); } else this.page(s, jeu); },
   entre(s, jeu) {
     if (s.data.gagne) return; s.fermePortes(true); musique(null); new Cine(jeu, 'jc').joue(async (c) => {
       c.anims.add((dt) => { s.boss.t += dt; s.boss.anime(dt, jeu.lila); }); await c.attendre(0.4); await c.camera(s.boss.x, s.boss.y - 42, 1.6, 0.8); s.boss.expr = 1; son('impact'); jeu.effets.secousse(3, 260); await c.dire(T.intro[0], 'jc'); s.boss.expr = 0; await c.dire(T.intro[1], 'jc'); jeu.ui.versus(T.nom, T.titre); son('claque'); await c.attendre(1.9);
@@ -24,6 +24,6 @@ export const salonJC = {
     jeu.time.delayedCall(1500, () => new Cine(jeu, 'jc-fin').joue(async (c) => { c.anims.add((dt) => { boss.t += dt; boss.anime(dt, jeu.lila); }); await c.camera(boss.x, boss.y - 40, 1.5, 0.7); await c.dire(T.fin[0], 'jc'); boss.expr = 0; if (jeu.max) await c.dire(T.fin[1], 'jc'); }).then(() => { son('victoire'); apaise(true); musique(jeu.etage.musique); jeu.lila.inv = 0; s.fermePortes(false); s.lache('coeur', s.ox + 200, s.oy + 236); s.lache('coeur', s.ox + 314, s.oy + 236); this.page(s, jeu); jeu.max?.dit('victoire', true); jeu.ui.carte(); }));
   },
   // La page apparaît du côté opposé à Lila, pour ne pas partir sans le vouloir.
-  page(s, jeu) { s.page = s.garde(jeu.add.image(s.ox + (jeu.lila?.x > s.ox + 257 ? 130 : 384), s.oy + 238, 'page').setDepth(6)); jeu.effets.anneau(s.page.x, s.page.y, 70, 0xfff3a8, 0.6); },
+  page(s, jeu) { s.page = s.garde(jeu.add.image(s.ox + (jeu.lila?.x > s.ox + 257 ? 152 : 362), s.oy + 238, 'page').setDepth(6)); jeu.effets.anneau(s.page.x, s.page.y, 70, 0xfff3a8, 0.6); },
   demonte(s) { if (s.boss && !s.ennemis.includes(s.boss)) s.boss.detruit(); },
 };

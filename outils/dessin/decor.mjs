@@ -57,8 +57,8 @@ export const herbe = (t, x0, y0, l, h, [s, b, c], al = hasard(8)) => {
 export const fissure = (t, x, y, n, c, al) => { for (let i = 0; i < n; i++) { t.px(x, y, c); x += al() < 0.7 ? 1 : 0; y += al() < 0.5 ? 1 : al() < 0.3 ? -1 : 0; if (al() < 0.1) t.px(x, y + 1, c); } };
 
 // Les quatre murs : la face du haut est visible, les autres sont vus du dessus.
-export function murs(t, m) {
-  const { L, H, x0, y0, x1, y1 } = S, [s, b, c] = m.dessus;
+export function murs(t, m, zone = S) { // zone : pour une pièce plus petite que la salle
+  const { L, H, x0, y0, x1, y1 } = zone, [s, b, c] = m.dessus;
   t.rect(0, 0, L, y0, b); t.rect(0, y0, x0, H - y0, b); t.rect(x1, y0, L - x1, H - y0, b); t.rect(0, y1, L, H - y1, b);
   grain(t, 0, 0, L, H, [s], 0);
   const al = hasard(21); for (let i = 0; i < 900; i++) { const x = al() * L | 0, y = al() * H | 0; if (x < x0 - 6 || x > x1 + 6 || y > y1 + 6) t.px(x, y, al() < 0.5 ? s : c); }

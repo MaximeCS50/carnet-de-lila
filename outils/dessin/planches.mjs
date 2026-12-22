@@ -40,6 +40,6 @@ export function planches() {
   met('tirs', O.tirs()); met('tirs-ennemis', O.tirsEnnemis()); met('hud-coeurs', O.hud()); met('particules', O.particules()); met('taches', O.taches()); met('ombre', O.ombreSol()); met('fente', O.fente()); met('page', O.page());
   for (const s of ['haut', 'bas', 'cote']) met(`porte-${s}`, ['normale', 'boss', 'bonus', 'secrete'].flatMap((g) => [O.porte(g, s, false), O.porte(g, s, true)]));
   met('manche', O.manche()); met('pommeau', [O.pommeau(false), O.pommeau(true)]); met('pause', O.boutonPause()); met('carte', O.carte());
-  met('fond-salon', Sc.salon(false)); met('fond-salon-noel', Sc.salon(true)); met('titre', Sc.titre()); met('motif', Sc.motif()); met('icone', Sc.icone()); met('sapin', Sc.sapin()); met('plaid', Sc.plaid()); met('cadeaux', Sc.cadeaux()); met('carton', Sc.carton()); met('table', Sc.tableBasse());
+  met('fond-salon', Sc.salon(false)); met('fond-salon-noel', Sc.salon(true)); met('titre', Sc.titre()); met('motif', Sc.motif()); met('icone', Sc.icone()); met('sapin', Sc.sapin()); met('couple', Sc.couple()); met('cadeaux', Sc.cadeaux()); met('carton', Sc.carton()); met('table', Sc.tableBasse());
   return { planches: p, polices: [police(false), police(true)] };
 }

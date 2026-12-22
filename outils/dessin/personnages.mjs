@@ -1,6 +1,7 @@
 // Lila et Max, ados et adultes : têtes (3 directions x 5 expressions) et corps (3 directions x 5 poses).
 import { Toile } from './toile.mjs';
 import { C } from './couleurs.mjs';
+import { teteMax } from './max.mjs';
 
 const L = 48, H = 62, COU = 33; // la tête occupe y 0-45, le corps commence à y = 33
 export const DIRS = ['bas', 'cote', 'haut'];
@@ -65,6 +66,7 @@ function bouche(t, e, cx, y) {
 }
 
 export function tete(q, dir = 'bas', e = 'normal') {
+  if (q.modele) return teteMax(q.modele, dir, e);
   const t = new Toile(L, 46), lila = q.qui === 'lila', c = chevelure(t, q, dir), cote = dir === 'cote', dos = dir === 'haut';
   const oreilles = !(q.ado); // cachées par les cheveux chez les ados
   if (oreilles && !cote) t.ombre(t.forme().ovale(10.5, 27, 2.6, 3.4).ovale(37.5, 27, 2.6, 3.4), C.peau);
@@ -186,4 +188,4 @@ export const caseAcc = (type, nom, d, p) => {
   if (type === 'tete') { const t = new Toile(L, 46); accTete[nom](t, d); return t; }
   const t = new Toile(L, H); accCorps[nom](t, d, p); const r = new Toile(L, H - COU); r.colle(t, 0, -COU); return r;
 };
-export const QUI = { 'lila-ado': { qui: 'lila', ado: true }, 'lila-adulte': { qui: 'lila' }, 'max-ado': { qui: 'max', ado: true }, 'max-adulte': { qui: 'max' } };
+export const QUI = { 'lila-ado': { qui: 'lila', ado: true }, 'lila-adulte': { qui: 'lila' }, 'max-ado': { qui: 'max', ado: true, modele: 1 }, 'max-adulte': { qui: 'max', modele: 'adulte' } };
