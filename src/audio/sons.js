@@ -56,8 +56,10 @@ const SONS = {
   huile: () => { souffle({ f: 4200, f2: 2600, d: 0.75, v: 0.11, type: 'highpass' }); for (let i = 0; i < 9; i++) souffle({ f: 3000 + Math.random() * 3000, t: Math.random() * 0.6, d: 0.02, v: 0.13 }); }, geyser: () => { souffle({ f: 260, f2: 1900, d: 0.55, v: 0.3 }); note({ f: 85, f2: 230, d: 0.32, v: 0.22, onde: 'triangle' }); },
   bat: () => { for (let i = 0; i < 4; i++) souffle({ f: 520, f2: 260, t: i * 0.075, d: 0.06, v: 0.2, q: 0.8 }); }, gorgee: () => { for (let i = 0; i < 3; i++) note({ f: 290, f2: 540, t: i * 0.2, d: 0.09, v: 0.15, onde: 'sine' }); }, lait: () => { souffle({ f: 3800, f2: 900, d: 0.5, v: 0.22, type: 'highpass' }); suite([784, 988, 1175, 1568], 0.06, { v: 0.09, onde: 'sine' }); },
   gong: () => { for (const [f, d, v] of [[98, 2.6, 0.22], [147, 2, 0.12], [233, 1.5, 0.09], [311, 1, 0.06], [523, 0.5, 0.04]]) note({ f, f2: f * 0.985, d, v, onde: 'sine', vibre: true }); souffle({ f: 900, f2: 200, d: 0.4, v: 0.16, type: 'lowpass' }); },
-  fusee: () => note({ f: 420, f2: 1900, d: 0.7, v: 0.028, onde: 'sine', vibre: true }), petard: () => { souffle({ f: 900, f2: 160, d: 0.4, v: 0.2, type: 'lowpass' }); note({ f: 150, f2: 45, d: 0.2, v: 0.18, onde: 'triangle' }); for (let i = 0; i < 7; i++) souffle({ f: 5000, t: 0.12 + Math.random() * 0.45, d: 0.02, v: 0.06, type: 'highpass' }); },
+  fusee: () => note({ f: 420, f2: 1900, d: 0.7, v: 0.028, onde: 'sine', vibre: true }), petard: () => { souffle({ f: 900, f2: 160, d: 0.4, v: 0.13, type: 'lowpass' }); note({ f: 150, f2: 45, d: 0.2, v: 0.11, onde: 'triangle' }); for (let i = 0; i < 7; i++) souffle({ f: 5000, t: 0.12 + Math.random() * 0.45, d: 0.02, v: 0.06, type: 'highpass' }); },
   perdu: () => suite([494, 440, 392, 330], 0.2, { v: 0.13, onde: 'triangle' }),
 };
-const dernier = {};
-export function son(nom) { if (!au.c || au.c.state !== 'running') return; const t = au.c.currentTime; if (t - (dernier[nom] ?? -1) < 0.03) return; dernier[nom] = t; SONS[nom]?.(); }
+const dernier = {}; let muetJusqua = 0;
+// Coupe les bruitages un instant : quand on passe une scène, ils ne partent pas tous à la fois.
+export function silence(s) { if (au.c) muetJusqua = au.c.currentTime + s; }
+export function son(nom) { if (!au.c || au.c.state !== 'running') return; const t = au.c.currentTime; if (t < muetJusqua || t - (dernier[nom] ?? -1) < 0.03) return; dernier[nom] = t; SONS[nom]?.(); }

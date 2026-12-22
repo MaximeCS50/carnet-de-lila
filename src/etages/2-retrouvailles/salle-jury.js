@@ -14,7 +14,7 @@ export const salleJury = {
   entre(s, jeu) {
     if (s.data.gagne) return; s.fermePortes(true); musique(null); const b = s.boss, [, p] = b.membres, X = s.ox + 257, Y = s.oy;
     new Cine(jeu, 'jury').joue(async (c) => {
-      c.anims.add((dt) => b.anime(dt)); await c.attendre(0.4); await c.camera(X, Y + 104, 1.5, 0.9); son('claque'); p.expr = 1; await c.dire(T.intro[0], 'jury-1'); p.expr = 0; b.membres[0].expr = 1; await c.dire(T.intro[1], 'jury-0'); b.membres[0].expr = 0; b.membres[2].expr = 1; await c.dire(T.intro[2], 'jury-2'); b.membres[2].expr = 0; jeu.ui.versus(T.nom, T.titre); son('impact'); await c.attendre(1.9);
+      c.anims.add((dt) => b.anime(dt)); await c.attendre(0.4); await c.camera(X, Y + 104, 1.5, 0.9); son('claque'); p.expr = 1; await c.dire(T.intro[0], 'jury-1'); p.expr = 0; b.membres[0].expr = 1; await c.dire(T.intro[1], 'jury-0'); b.membres[0].expr = 0; b.membres[2].expr = 1; await c.dire(T.intro[2], 'jury-2'); b.membres[2].expr = 0; c.versus(T.nom, T.titre); son('impact'); await c.attendre(1.9);
     }).then(() => { const l = jeu.lila; l.soigne(2); son('ramasse'); jeu.effets.eclat(l.x, l.y, { n: 12, image: P.coeur, teinte: 0xff9aa8, z: 26 }); jeu.effets.mot(l.x, l.y - 66, '+ ♥', 0xff9aa8); musique('jury'); apaise(false); b.membres.forEach((m) => { m.expr = 0; }); s.ennemis.push(...b.membres.map((m) => new Cible(m))); b.lance(); s.combat = true; jeu.max?.dit('boss', true); });
   },
   maj(s, jeu, dt) { if (s.combat && !s.boss.mort) s.boss.maj(dt, jeu.lila); else s.boss.anime(dt); majPage(s, jeu, dt); },

@@ -12,7 +12,7 @@ export const salonJC = {
   monte(s, jeu) { if (!s.data.gagne) { s.boss = new JC(jeu, s.ox + 257, s.oy + 160); } else this.page(s, jeu); },
   entre(s, jeu) {
     if (s.data.gagne) return; s.fermePortes(true); musique(null); new Cine(jeu, 'jc').joue(async (c) => {
-      c.anims.add((dt) => { s.boss.t += dt; s.boss.anime(dt, jeu.lila); }); await c.attendre(0.4); await c.camera(s.boss.x, s.boss.y - 42, 1.6, 0.8); s.boss.expr = 1; son('impact'); jeu.effets.secousse(3, 260); await c.dire(T.intro[0], 'jc'); s.boss.expr = 0; await c.dire(T.intro[1], 'jc'); jeu.ui.versus(T.nom, T.titre); son('claque'); await c.attendre(1.9);
+      c.anims.add((dt) => { s.boss.t += dt; s.boss.anime(dt, jeu.lila); }); await c.attendre(0.4); await c.camera(s.boss.x, s.boss.y - 42, 1.6, 0.8); s.boss.expr = 1; son('impact'); jeu.effets.secousse(3, 260); await c.dire(T.intro[0], 'jc'); s.boss.expr = 0; await c.dire(T.intro[1], 'jc'); c.versus(T.nom, T.titre); son('claque'); await c.attendre(1.9);
     }).then(() => { const l = jeu.lila; l.soigne(2); son('ramasse'); jeu.effets.eclat(l.x, l.y, { n: 12, image: P.coeur, teinte: 0xff9aa8, z: 26 }); jeu.effets.mot(l.x, l.y - 66, '+ ♥', 0xff9aa8); musique('boss'); apaise(false); s.ennemis.push(s.boss); s.boss.lance(); jeu.max?.dit('boss', true); });
   },
   maj(s, jeu, dt) {

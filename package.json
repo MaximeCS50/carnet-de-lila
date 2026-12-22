@@ -8,6 +8,7 @@
     "dev": "vite --host",
     "build": "vite build",
     "publier": "node outils/publier.mjs",
+    "qr": "node outils/qr.mjs",
     "verifier": "node outils/verifier-photos.mjs"
   },
   "dependencies": {

@@ -14,7 +14,7 @@ export const quaiRER = {
   calme(s) { const b = s.boss; b.muet = true; b.faible = false; b.expr = 7; b.urgent = 0; b.ecrit(T.fini, 0x8af0a0); b.pan[1].setText(''); s.solides.push({ x: s.ox + 30, y: s.oy + 96, l: 454, h: 30 }); },
   entre(s, jeu) {
     if (s.data.gagne) return; s.fermePortes(true); musique(null); const b = s.boss; new Cine(jeu, 'rer').joue(async (c) => {
-      c.anims.add((dt) => { b.t += dt; b.anime(dt, jeu.lila); }); await c.attendre(0.9); await c.camera(b.x, b.y - 36, 1.45, 0.9); b.expr = 2; son('sifflet'); await c.dire(T.intro[0], 'conducteur'); b.expr = 0; await c.dire(T.intro[1], 'conducteur'); b.expr = 4; await c.dire(T.intro[2], 'conducteur'); b.expr = 2; jeu.ui.versus(T.nom, T.titre); son('impact'); son('train'); await c.attendre(1.9); b.expr = 0;
+      c.anims.add((dt) => { b.t += dt; b.anime(dt, jeu.lila); }); await c.attendre(0.9); await c.camera(b.x, b.y - 36, 1.45, 0.9); b.expr = 2; son('sifflet'); await c.dire(T.intro[0], 'conducteur'); b.expr = 0; await c.dire(T.intro[1], 'conducteur'); b.expr = 4; await c.dire(T.intro[2], 'conducteur'); b.expr = 2; c.versus(T.nom, T.titre); son('impact'); son('train'); await c.attendre(1.9); b.expr = 0;
     }).then(() => { const l = jeu.lila; l.soigne(2); son('ramasse'); jeu.effets.eclat(l.x, l.y, { n: 12, image: P.coeur, teinte: 0xff9aa8, z: 26 }); jeu.effets.mot(l.x, l.y - 66, '+ ♥', 0xff9aa8); musique('rer'); apaise(false); s.ennemis.push(b); b.lance(); jeu.max?.dit('boss', true); });
   },
   maj(s, jeu, dt) { const b = s.boss; if (!s.ennemis.includes(b)) { b.t += dt; b.anime(dt, jeu.lila); } majPage(s, jeu, dt); },
