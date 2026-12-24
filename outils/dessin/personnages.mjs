@@ -2,6 +2,7 @@
 import { Toile } from './toile.mjs';
 import { C } from './couleurs.mjs';
 import { teteMax } from './max.mjs';
+import { teteAdulte } from './max-adulte.mjs';
 
 const L = 48, H = 62, COU = 33; // la tête occupe y 0-45, le corps commence à y = 33
 export const DIRS = ['bas', 'cote', 'haut'];
@@ -66,7 +67,7 @@ function bouche(t, e, cx, y) {
 }
 
 export function tete(q, dir = 'bas', e = 'normal') {
-  if (q.modele) return teteMax(q.modele, dir, e);
+  if (q.modele === 'adulte') return teteAdulte(dir, e); if (q.modele) return teteMax(q.modele, dir, e);
   const t = new Toile(L, 46), lila = q.qui === 'lila', c = chevelure(t, q, dir), cote = dir === 'cote', dos = dir === 'haut';
   const oreilles = !(q.ado); // cachées par les cheveux chez les ados
   if (oreilles && !cote) t.ombre(t.forme().ovale(10.5, 27, 2.6, 3.4).ovale(37.5, 27, 2.6, 3.4), C.peau);

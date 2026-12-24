@@ -29,7 +29,7 @@ function carte() {
   for (const [a, b] of [[x - 9, y - 9], [x + c - 5, y - 9], [x - 9, y + c - 3], [x + c - 5, y + c - 3]]) { for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) coeur(t, a + i, b + j, NOIR, 2); coeur(t, a, b, '#ff7a90', 2); t.rect(a + 3, b + 2, 2, 2, '#ffd0d8'); }
   const m = x + c / 2; ecrit(t, 'The Binding of Lilo', m, 9, '#ffe0a0', 2); ecrit(t, 'Un jeu rien que pour toi', m, 32, '#ffc8d0'); ecrit(t, "Vise avec l'appareil photo,", m, y + c + 8, '#fff6e6'); ecrit(t, 'puis tourne ton téléphone.', m, y + c + 19, '#fff6e6');
   // Nous deux, et les chats
-  t.colle(chat('minette'), 14, 206); debout(t, 'lila-adulte', 68, 236, 'joie'); debout(t, 'max-adulte', 112, 236, 'normal'); t.colle(chat('curry'), 132, 208, 1, true); for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) coeur(t, 83 + i, 158 + j, NOIR, 2); coeur(t, 83, 158, '#ff7a90', 2); coeur(t, 97, 146, '#ffc0cc'); coeur(t, 76, 143, '#ffc0cc'); return t;
+  t.colle(chat('minette'), 12, 206); debout(t, 'lila-adulte', 64, 236, 'joie'); debout(t, 'max-adulte', 103, 236, 'normal'); /* son chignon cache la boule du poteau */ t.colle(chat('curry'), 126, 208, 1, true); for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) coeur(t, 76 + i, 158 + j, NOIR, 2); coeur(t, 76, 158, '#ff7a90', 2); coeur(t, 90, 146, '#ffc0cc'); coeur(t, 69, 143, '#ffc0cc'); return t;
 }
 
 // Note dans l'image sa taille sur le papier : 300 points par pouce, pour s'imprimer à la bonne dimension.
