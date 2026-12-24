@@ -22,7 +22,7 @@ import { son } from '../audio/sons.js';
 export class Jeu extends Phaser.Scene {
   constructor() { super('Jeu'); }
   create() {
-    this.etage = ETAGES[partie.etage]; partie.max = this.etage.maxDebut ?? partie.max; this.vise = { x: 0, y: 0, z: 1 }; cadre(this); this.motif = this.add.tileSprite(0, 0, 940, 700, 'motif').setOrigin(0).setDepth(-10); this.mode = 'intro'; this.animation = null; this.max = null; this.chats = []; this.cortege = new Cortege(this); this.pannes = 0;
+    this.time.paused = false; this.etage = ETAGES[partie.etage]; partie.max = this.etage.maxDebut ?? partie.max; this.vise = { x: 0, y: 0, z: 1 }; cadre(this); this.motif = this.add.tileSprite(0, 0, 940, 700, 'motif').setOrigin(0).setDepth(-10); this.mode = 'intro'; this.animation = null; this.max = null; this.chats = []; this.cortege = new Cortege(this); this.pannes = 0;
     this.effets = new Effets(this); this.tirs = new Tirs(this); this.sol = new Sol(this); this.salles = genere(this.etage); this.souvenirs = [...this.etage.souvenirs].filter((s) => !partie.souvenirs.includes(s)); this.reserve = Object.keys(OBJETS).filter((o) => !partie.objets.includes(o) && !OBJETS[o].special && (OBJETS[o].etage ?? 1) === partie.etage).sort(() => Math.random() - 0.5);
     // Au redémarrage, on attend toujours la nouvelle interface (monte = false) : l'ancienne va être détruite.
     this.scene.launch('Interface', { jeu: this }); this.ui = this.scene.get('Interface'); this.events.once('shutdown', () => { this.fini = true; this.ui.monte = false; this.scene.stop('Interface'); });
