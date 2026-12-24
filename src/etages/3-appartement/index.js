@@ -23,10 +23,11 @@ export const EMMENAGEMENT = {
   // Ce qui est dessiné dans le décor et qu'on ne traverse pas : [x, y, largeur, hauteur]
   reliefs: { puces: [[56, 134, 38, 16], [424, 158, 32, 14], [46, 236, 44, 26], [408, 252, 56, 16]], fromagerie: [[44, 128, 32, 16], [428, 132, 36, 16], [46, 248, 58, 20], [398, 254, 64, 14]], grenier: [[52, 126, 64, 14], [434, 148, 24, 10], [44, 196, 40, 20], [56, 254, 40, 14], [416, 250, 48, 14]] },
   // Les gens et les bêtes du décor (dessin : outils/dessin/pnj.mjs, règles : src/etages/gens.js), et ce qui bouge derrière.
+  // Règle de Maxime : pas un personnage dans chaque salle à monstres. Ici : derrière un stand, au fond du décor, ou dans une salle sans ennemis.
   gens: {
-    champ: [['dame_chien', 190, 122], ['chien', 216, 125, { rayon: 60 }]], canal: [['accordeoniste', 291, 118]],
+    canal: [['accordeoniste', 236, 104, { rayon: 76 }]],
     marche: [['maraicher', 79, 101, { comptoir: 77, store: 48, rayon: 84, haut: 58 }], ['maraichere', 179, 101, { comptoir: 77, store: 48, rayon: 84, haut: 58 }], ['poissonniere', 335, 101, { comptoir: 77, store: 48, rayon: 84, haut: 58 }]],
-    passage: [['chapeliere', 325, 106]], magasin: [['vendeur_meubles', 257, 122]], puces: [['brocanteur', 189, 110]], fromagerie: [['fromager', 189, 106]],
+    puces: [['brocanteur', 189, 110]], fromagerie: [['fromager', 189, 106]],
   },
   ambiances: AMBIANCES,
   souvenirs: ['souvenir-vinyle', 'souvenir-raclette'],

@@ -204,5 +204,7 @@ export const QUI_EST_LA = {
 TIENT.verre = (B, x, y) => { B.ombre(B.ov(x, y - 2, 6.6, 2), nue('#c8d0dc', 0.3), { bas: 1, droite: 1 }); B.ombre(B.po([[x - 3, y - 12], [x + 4, y - 12], [x + 3, y - 3], [x - 2, y - 3]]), nue('#ffffff', 0.16), { bas: 0, droite: 1 }); B.peint(B.re(x - 2, y - 10, 5, 1), '#e8f0ff'); };
 export const gens = (nom, i = 0) => { if (nom === 'chien') return chien(i); const o = QUI_EST_LA[nom]; if (!o) throw new Error(`Personne ne s'appelle « ${nom} » dans pnj.mjs`); return personne(o, i); };
 export const tetePNJ = (nom, i = 0) => portrait(QUI_EST_LA[nom], i);
-export const NOMS_PNJ = [...Object.keys(QUI_EST_LA), 'chien'];
+// Dessinés mais plus posés nulle part (trop de monde dans les salles à monstres) : ils ne sont pas envoyés dans le jeu. Pour en reposer un, le retirer d'ici puis l'ajouter à la table « gens » d'un étage.
+const EN_RESERVE = ['boulanger', 'etudiante', 'dame_chien', 'chien', 'chapeliere', 'vendeur_meubles', 'jardiniere', 'animalier', 'touriste', 'vendeur_nouilles', 'chef_piment'];
+export const NOMS_PNJ = [...Object.keys(QUI_EST_LA), 'chien'].filter((n) => !EN_RESERVE.includes(n));
 export const TOUT_LE_MONDE = (i = 0) => Object.keys(QUI_EST_LA).map((n) => gens(n, i));

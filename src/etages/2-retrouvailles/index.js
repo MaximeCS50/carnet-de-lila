@@ -27,15 +27,16 @@ export const RETROUVAILLES = {
   // Ce qui est dessiné dans le décor et qu'on ne traverse pas : [x, y, largeur, hauteur]
   reliefs: {
     rue: [[46, 100, 120, 28], [198, 120, 11, 9], [306, 120, 11, 9], [48, 178, 88, 20], [420, 170, 32, 14], [350, 246, 58, 12]], quai: [[191, 108, 11, 9], [295, 108, 11, 9]], cafe: [[39, 90, 192, 15], [288, 90, 186, 14]], boulangerie: [[288, 90, 188, 15]],
-    montmartre: [[204, 112, 22, 9]], universite: [[59, 123, 11, 9], [445, 123, 11, 9]], fleuriste: [[292, 88, 136, 15], [44, 106, 54, 13], [436, 104, 22, 11], [44, 250, 102, 30], [368, 250, 102, 30]], cave: [[46, 88, 90, 24], [378, 88, 90, 24], [48, 250, 90, 20], [376, 250, 90, 20]],
+    universite: [[59, 123, 11, 9], [445, 123, 11, 9]], fleuriste: [[292, 88, 136, 15], [44, 106, 54, 13], [436, 104, 22, 11], [44, 250, 102, 30], [368, 250, 102, 30]], cave: [[46, 88, 90, 24], [378, 88, 90, 24], [48, 250, 90, 20], [376, 250, 90, 20]],
   },
   // Meubles et objets de la rue posés à la main : [image, x, y du bas]
-  meubles: { rue: [['meuble-bouche-metro', 92, 200], ['meuble-colonne', 436, 184], ['meuble-banc-paris', 379, 258]], montmartre: [['obs-chevalet', 215, 122]], 'saint-michel': [['meuble-banc-paris', 435, 170]] },
+  meubles: { rue: [['meuble-bouche-metro', 92, 200], ['meuble-colonne', 436, 184], ['meuble-banc-paris', 379, 258]], montmartre: [['obs-chevalet', 215, 108]], 'saint-michel': [['meuble-banc-paris', 435, 170]] },
   // Les gens du décor (voir src/etages/gens.js).
+  // Règle de Maxime : pas un personnage dans chaque salle à monstres. Ici : derrière un stand, au fond du décor, ou dans une salle sans ennemis.
   gens: {
-    rue: [['garcon', 184, 126, { solide: true }], ['parisienne', 394, 194, { solide: true }], ['monsieur_baguette', 402, 130, { solide: true }]], quai: [['bouquiniste', 325, 114]], metro: [['accordeoniste', 189, 122, { solide: true }], ['etudiante', 330, 122, { solide: true }]],
-    cafe: [['garcon', 146, 86, { comptoir: 66, rayon: 80 }]], bistrot: [['chef', 176, 81, { comptoir: 58, store: 19, rayon: 86, haut: 56 }]], boulangerie: [['boulangere', 350, 83, { comptoir: 63, rayon: 86 }], ['boulanger', 189, 108]], montmartre: [['peintre', 189, 118]],
-    jardin: [['dame_chien', 306, 114], ['chien', 332, 116]], universite: [['etudiante', 204, 122]], 'saint-michel': [['accordeoniste', 86, 142, { solide: true }]], fleuriste: [['fleuriste', 360, 86, { comptoir: 66, rayon: 84 }]],
+    rue: [['garcon', 184, 126, { solide: true }], ['parisienne', 394, 194, { solide: true }], ['monsieur_baguette', 402, 130, { solide: true }]], quai: [['bouquiniste', 341, 83, { comptoir: 66, rayon: 84 }]],
+    cafe: [['garcon', 146, 86, { comptoir: 66, rayon: 80 }]], bistrot: [['chef', 176, 81, { comptoir: 58, store: 19, rayon: 86, haut: 56 }]], boulangerie: [['boulangere', 350, 83, { comptoir: 63, rayon: 86 }]], montmartre: [['peintre', 189, 106, { rayon: 76 }]],
+    'saint-michel': [['accordeoniste', 86, 142, { solide: true }]], fleuriste: [['fleuriste', 360, 86, { comptoir: 66, rayon: 84 }]],
   },
   ambiances: AMBIANCES,
   souvenirs: ['souvenir-photomaton', 'souvenir-marque', 'souvenir-plan'],

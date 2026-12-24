@@ -33,8 +33,9 @@ export const CHINE = {
   // Où poser le cadeau d'une salle de halte, quand le milieu est pris.
   places: { 'maison-the': [322, 204] },
   // Les gens du décor (voir ../gens.js) : [nom, x, y des pieds, options]
+  // Règle de Maxime : pas un personnage dans chaque salle à monstres. Ici : derrière un stand, au fond du décor, ou dans une salle sans ennemis.
   gens: {
-    avion: [['hotesse', 434, 176, { rayon: 60 }]], 'maison-the': [['maitre_the', 340, 116]], ruelle: [['vendeur_nouilles', 306, 108]], baie: [['touriste', 330, 114]], rizieres: [['fermiere', 116, 120]], fondue: [['chef_piment', 206, 119]],
+    avion: [['hotesse', 434, 176, { rayon: 60 }]], 'maison-the': [['maitre_the', 340, 116]], rizieres: [['fermiere', 116, 106, { rayon: 76 }]],
     'marche-nuit': [['vendeur_pandas', 101, 98], ['vendeuse_eventails', 162, 98], ['vendeuse_lampions', 370, 98], ['papi_cerfs', 437, 98]].map(([n, x, y]) => [n, x, y, { store: 52, comptoir: 81, rayon: 50 }]),
   },
   ambiances: AMBIANCES,

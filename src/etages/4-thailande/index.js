@@ -33,9 +33,10 @@ export const THAILANDE = {
   // Où poser le cadeau d'une salle de halte, quand le milieu est pris.
   places: { kraprao: [372, 214], superette: [257, 200] },
   // Les gens du décor (voir ../gens.js) : [nom, x, y des pieds, options]
+  // Règle de Maxime : pas un personnage dans chaque salle à monstres. Ici : derrière un stand, au fond du décor, ou dans une salle sans ennemis.
   gens: {
     hall: [['receptionniste', 257, 95, { comptoir: 75, rayon: 60 }]], kraprao: [['serveuse', 312, 150, { solide: true }], ['cuisinier', 412, 89, { comptoir: 72, rayon: 76 }]], superette: [['caissier', 445, 84, { comptoir: 67, rayon: 72 }]],
-    plantes: [['jardiniere', 200, 116]], animaux: [['animalier', 316, 112]], arun: [['moine', 150, 120]], palais: [['touriste', 330, 120]], yaowarat: [['mamie_thai', 206, 112], ['cuisinier', 312, 112]],
+    arun: [['moine', 150, 108, { rayon: 76 }]],
     cuisine: [['cuisinier', 86, 95], ['vendeur_brochettes', 191, 95], ['mamie_thai', 300, 95], ['vendeuse_jus', 425, 95]].map(([n, x, y]) => [n, x, y, { store: 47, comptoir: 79, rayon: 58, haut: 52 }]),
   },
   ambiances: AMBIANCES, souvenirs: [],
