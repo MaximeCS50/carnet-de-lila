@@ -1,4 +1,5 @@
 node_modules/
 dist/
+apercu/
 .DS_Store
 *.log

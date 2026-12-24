@@ -99,15 +99,15 @@ export class Toile {
     }
     return this;
   }
-  png() {
-    const brut = Buffer.alloc((this.l * 4 + 1) * this.h);
-    for (let y = 0; y < this.h; y++) Buffer.from(this.d.buffer, y * this.l * 4, this.l * 4).copy(brut, y * (this.l * 4 + 1) + 1);
+  // Les pixels ligne par ligne, prêts à être compressés.
+  brut() { const r = Buffer.alloc((this.l * 4 + 1) * this.h); for (let y = 0; y < this.h; y++) Buffer.from(this.d.buffer, this.d.byteOffset + y * this.l * 4, this.l * 4).copy(r, y * (this.l * 4 + 1) + 1); return r; }
+  png(serre = deflateSync(this.brut(), { level: 9 })) {
     const bloc = (type, donnees) => {
       const t = Buffer.concat([Buffer.from(type), donnees]), s = Buffer.alloc(4), c = Buffer.alloc(4);
       s.writeUInt32BE(donnees.length); c.writeUInt32BE(crc(t)); return Buffer.concat([s, t, c]);
     };
     const e = Buffer.alloc(13); e.writeUInt32BE(this.l, 0); e.writeUInt32BE(this.h, 4); e.set([8, 6, 0, 0, 0], 8);
-    return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), bloc('IHDR', e), bloc('IDAT', deflateSync(brut, { level: 9 })), bloc('IEND', Buffer.alloc(0))]);
+    return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), bloc('IHDR', e), bloc('IDAT', serre), bloc('IEND', Buffer.alloc(0))]);
   }
 }
 
