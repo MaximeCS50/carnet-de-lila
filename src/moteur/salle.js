@@ -41,8 +41,9 @@ export class Salle {
     p.forEach((l, r) => [...l].forEach((c, i) => {
       const x = this.ox + SALLE.x0 + (i + 0.5) * SALLE.T, bas = this.oy + this.haut + (r + 1) * this.pas; if (c === 'e') this.points.push([x, bas - 10]); if (!'#ox'.includes(c) || (voie && bas - this.oy > voie[0] && bas - this.oy < voie[1])) return;
       if ((proches.includes('haut') && r < 2 && Math.abs(i - 6) < 2) || (proches.includes('bas') && r > 4 && Math.abs(i - 6) < 2) || (proches.includes('gauche') && i < 2 && Math.abs(r - 3) < 2) || (proches.includes('droite') && i > 10 && Math.abs(r - 3) < 2)) return;
-      const id = `${i},${r}`; if (this.data.casses.includes(id)) return; const nom = c === 'x' ? m.x[(i * 3 + r) % m.x.length] : m[c], om = this.garde(this.jeu.add.image(x, bas - 5, 'ombre').setAlpha(0.3).setDepth(3)), im = this.garde(this.jeu.add.image(x, bas, `obs-${nom}`).setOrigin(0.5, 1).setDepth(100 + bas - 4 - this.oy)), o = { id, im, om, x, y: bas, pv: c === 'x' ? 3 : 0, nom };
-      const l2 = c === 'x' ? 22 : 30, rect = { x: x - l2 / 2, y: bas - 23, l: l2, h: 20, obstacle: o }; o.rect = rect; this.solides.push(rect); this.obstacles.push(o);
+      const id = `${i},${r}`; if (this.data.casses.includes(id)) return; const nom = c === 'x' ? m.x[(i * 3 + r) % m.x.length] : m[c], om = this.garde(this.jeu.add.image(x, bas - 5, 'ombre').setAlpha(0.3).setDepth(3)), im = this.garde(this.jeu.add.image(x, bas, `obs-${nom}`).setOrigin(0.5, 1).setDepth(100 + bas - 4 - this.oy)), o = { id, im, om, x, y: bas, pv: c === 'x' ? 1 : 0, nom };
+      const l2 = c === 'x' ? 20 : 28, rect = { x: x - l2 / 2, y: bas - 22, l: l2, h: 18, obstacle: o, bas: c !== 'x' && im.height <= 40 }; // « bas » : les cœurs passent au-dessus
+      o.rect = rect; this.solides.push(rect); this.obstacles.push(o);
     }));
   }
   frappeObstacle(o, t) {

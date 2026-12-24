@@ -14,4 +14,5 @@ export function deplace(e, dt, salle, vole = false) {
 }
 export const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 export const vers = (a, b) => { const d = dist(a, b) || 1; return { x: (b.x - a.x) / d, y: (b.y - a.y) / d, d }; };
-export const dansSolide = (salle, x, y, m = 0) => salle.solides.find((o) => x > o.x - m && x < o.x + o.l + m && y > o.y - m && y < o.y + o.h + m);
+// Ce qui arrête un tir : les murs de meubles hauts (avec un peu de tolérance sur les bords) et ce qui se casse. Les meubles bas laissent tout passer.
+export const arreteTir = (salle, x, y) => salle.solides.find((o) => { if (o.bas) return false; const m = !o.obstacle ? 1 : o.obstacle.pv ? 2 : -4; return x > o.x - m && x < o.x + o.l + m && y > o.y - m && y < o.y + o.h + m; });

@@ -1,6 +1,6 @@
 // Les petits cœurs de Lila et les projectiles des ennemis.
 import { TIR } from './reglages.js';
-import { dansSolide, dist } from './physique.js';
+import { arreteTir, dist } from './physique.js';
 import { P } from './effets.js';
 import { son } from '../audio/sons.js';
 const TEINTES = [0xff6a8a, 0xf01c4c, 0x6ac0ff, 0x6ae08a, 0xffd24a, 0xc08aff], TE = [0x3e6ac8, 0xff8ac0, 0xfff8dc, 0xf07a3a, 0xffc84a, 0x8a5234, 0xf4f6ff, 0xffb0b8, 0xbcbcd0, 0x5af0e0, 0xf0482c, 0xf070c8, 0x7ae07a]; // éclats : bleu, rose, crème, orange, jaune, brun, blanc, rosé, gris, turquoise, rouge, magenta, vert
@@ -27,7 +27,7 @@ export class Tirs {
       if (t.courbe) { let c = null, m = 120; for (const e of s.cibles()) { const d = dist(t, e); if (d < m && !t.touches.has(e)) { m = d; c = e; } } if (c) { const a = Math.atan2(c.y - t.y, c.x - t.x), k = t.courbe * dt; t.vx += (Math.cos(a) * v - t.vx) * k; t.vy += (Math.sin(a) * v - t.vy) * k; } }
       t.x += t.vx * dt; t.y += t.vy * dt; if (t.reste < 36) t.z = Math.max(1, t.z - (44 - t.reste) * dt * 5);
       if (t.reste <= 0) { this.creve(this.amis, i, TEINTES[t.coul]); son('splash'); continue; }
-      let mur = t.x < b.x0 - 2 || t.x > b.x1 + 2 || t.y < b.y0 - 4 || t.y > b.y1 + 6, axeX = t.x < b.x0 - 2 || t.x > b.x1 + 2; const o = !mur && dansSolide(s, t.x, t.y, 2);
+      let mur = t.x < b.x0 - 2 || t.x > b.x1 + 2 || t.y < b.y0 - 4 || t.y > b.y1 + 6, axeX = t.x < b.x0 - 2 || t.x > b.x1 + 2; const o = !mur && arreteTir(s, t.x, t.y);
       if (mur) s.frappeMur(t);
       if (o) { mur = true; axeX = Math.abs(t.vx) > Math.abs(t.vy); if (o.obstacle) s.frappeObstacle(o.obstacle, t); }
       if (mur) { if (t.rebonds > 0) { t.rebonds--; if (axeX) t.vx *= -1; else t.vy *= -1; t.x += t.vx * dt * 2; t.y += t.vy * dt * 2; son('rebond'); } else { this.creve(this.amis, i, TEINTES[t.coul]); son('splash'); continue; } }
@@ -39,7 +39,7 @@ export class Tirs {
     const l = jeu.lila;
     for (let i = this.ennemis.length - 1; i >= 0; i--) {
       const t = this.ennemis[i]; t.t += dt; t.x += t.vx * dt; t.y += t.vy * dt; t.reste -= Math.hypot(t.vx, t.vy) * dt; if (t.reste < 24) t.z = Math.max(1, t.z - 60 * dt);
-      if (t.reste <= 0 || t.x < b.x0 || t.x > b.x1 || t.y < b.y0 || t.y > b.y1 || dansSolide(s, t.x, t.y)) { this.creve(this.ennemis, i, t.teinte ?? TE[t.coul]); continue; }
+      if (t.reste <= 0 || t.x < b.x0 || t.x > b.x1 || t.y < b.y0 || t.y > b.y1 || arreteTir(s, t.x, t.y)) { this.creve(this.ennemis, i, t.teinte ?? TE[t.coul]); continue; }
       if (Math.hypot(l.x - t.x, l.y - 6 - t.y) < 11 + 3 * t.taille && l.blesse(1, t)) { this.creve(this.ennemis, i, t.teinte ?? TE[t.coul]); continue; }
       this.place(t);
     }

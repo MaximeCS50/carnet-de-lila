@@ -23,10 +23,10 @@ export const MODELES = {
   4: { nom: 'Boucles courtes, front dégagé', yeux: 'amande', oreilles: true, long2: 1, crane: [24, 20.5, 13, 12],
     bas: { sous: [[11.8, 20, 2.4], [36.2, 20, 2.4], [12.3, 15.6, 2.8], [35.7, 15.6, 2.8]], sur: [[15, 12, 2.8], [33, 12, 2.8], [19.5, 9.6, 3], [28.5, 9.6, 3], [24, 8.6, 3], [22, 13, 2.4], [27, 12.8, 2.4], [17.4, 15, 1.9]] },
     cote: { sous: [[12.5, 24, 2.6], [12, 18.5, 2.8], [14, 13, 2.8]], sur: [[17, 21, 2.2], [17.5, 15.6, 2.8], [18.5, 10, 2.9], [24, 8.4, 3], [30, 8.8, 3], [35, 11.6, 2.6], [23.5, 13.2, 2.6], [29, 13, 2.4]] } },
-  5: { nom: 'Casquette rouge et boucles', yeux: 'grand', casquette: true, crane: [24, 21, 13.5, 12.5],
-    bas: { sous: [[10.4, 22, 3], [37.6, 22, 3], [10.8, 27.4, 2.6], [37.2, 27.4, 2.6]], sur: [[13.4, 20.4, 2.4], [34.8, 20.4, 2.4], [13.2, 25, 1.9], [35.2, 25, 1.9]] },
+  5: { nom: 'Casquette rouge et boucles', yeux: 'grand', casquette: true, crane: [24, 21, 13.8, 12.5], rond: [24.8, 13, 12.3, 2.15],
+    bas: { sous: [[9.6, 22, 3], [38.4, 22, 3], [9.8, 27.4, 2.7], [38.2, 27.4, 2.7]], sur: [[12.6, 20.4, 2.3], [35.6, 20.4, 2.3], [11.8, 25, 1.8], [36.4, 25, 1.8]] },
     cote: { sous: [[13, 28.8, 2.8], [10.6, 23.6, 3.2], [11, 19, 2.8]], sur: [[17, 25, 2.6], [15.4, 20.4, 2.8], [20, 20.2, 2.4]] } },
-  adulte: { nom: 'Max adulte', yeux: 'doux', oreilles: true, adulte: true, long2: 1, crane: [24, 20.5, 15, 13], joues: 13.4, bas: { sous: [], sur: [] }, cote: { sous: [], sur: [] } },
+  adulte: { nom: 'Max adulte', yeux: 'doux', oreilles: true, adulte: true, crane: [24, 20.8, 15.4, 13], rond: [25, 14, 13.2, 2.1], bas: { sous: [], sur: [] }, cote: { sous: [], sur: [] } },
 };
 
 const V = { K: '#1d1418', W: '#ffffff', D: '#2f6a3c', G: '#57a653', g: '#aee287' };
@@ -53,8 +53,17 @@ function sourire(t, e, cx, y, m) {
   if (e === 'bisou') { t.rect(cx - 1, y - 1, 2, 3, '#d8606c'); t.px(cx + 1, y, '#f08a94'); }
   else if (e === 'mal') { t.rect(cx - 2, y, 4, 2, '#6a2230'); t.px(cx - 3, y + 1, C.bouche); }
   else if (e === 'joie') { t.rect(cx - 3, y - 1, 7, 1, '#6a2230'); t.rect(cx - 3, y, 6, 1, '#ffffff'); t.rect(cx - 2, y + 1, 4, 1, '#c4505c'); }
-  else if (m.adulte) { t.rect(cx - 3, y, 6, 1, '#a04450'); t.px(cx - 4, y - 1, '#a04450'); t.px(cx + 3, y - 1, '#a04450'); t.rect(cx - 2, y + 1, 4, 1, '#d88a80'); } // vrai sourire
+  else if (m.adulte) { t.rect(cx - 2, y, 4, 1, '#96404a'); t.px(cx - 3, y - 1, '#96404a'); t.px(cx + 2, y - 1, '#96404a'); t.rect(cx - 1, y + 1, 2, 1, '#dc9486'); } // vrai sourire
   else { t.rect(cx - 2, y, 4, 1, '#a8505a'); t.px(cx + 2, y - 1, '#a8505a'); t.px(cx + 3, y - 1, C.peau[0]); } // petit sourire en coin
+}
+
+// Barbe courte : rousse et fournie au menton, à peine une ombre sur les joues. La moustache est plus brune.
+const ROUX = ['#6b3c27', '#8d5636', '#aa7048'], BRUN = ['#452a1e', '#6a4130'], VOILE = '#cf9b7c';
+function barbe(t, visage, x0, cx, cote) {
+  const [rx, ry] = cote ? [9.8, 7.2] : [11.2, 7.2], bord = t.forme().si((x, y) => visage.a(x, y) && y >= 27 && ((x + 0.5 - x0) / rx) ** 2 + ((y + 0.5 - 28) / ry) ** 2 > 1);
+  t.ombre(bord, ROUX, { bas: 1, droite: 0, haut: 0, gauche: 0 }); t.peint(bord.copie().si((x, y) => y > 30, 0), VOILE);
+  t.peint(bord.copie().si((x, y) => y < 33 || (x * 5 + y * 3) % 8, 0), ROUX[2]);
+  t.texte(cx - 6, 34, ['MB........BM', 'BBB......BBB'], { M: BRUN[1], B: ROUX[1] }); // le bouc relie la moustache au menton
 }
 
 export function teteMax(n, dir = 'bas', e = 'normal') {
@@ -73,8 +82,7 @@ export function teteMax(n, dir = 'bas', e = 'normal') {
     return t.contour(C.trait);
   }
   // visage : ovale, menton net
-  const peau = t.forme().ovale(fx, 25.5, m.joues ? m.joues - (cote ? 1.4 : 0) : cote ? 10.5 : 11.6, 11.6 + bas, m.joues ? 2.5 : 2.35), menton = t.forme().ovale(cote ? 30 : 24, 34 + bas, m.joues ? 8.5 : 6.5, 4, 2.2); menton.si((x, y) => y > 38 + bas, 0);
-  const visage = peau.copie(); for (let y = 0; y < 46; y++) for (let x = 0; x < 48; x++) if (menton.a(x, y)) visage.rect(x, y, 1, 1);
+  const R = m.rond, visage = R ? t.forme().ovale(fx, R[0], R[1] - (cote ? 1.3 : 0), R[2], R[3]) : t.forme().ovale(fx, 25.5, cote ? 10.5 : 11.6, 11.6 + bas, 2.35).plus(t.forme().ovale(cote ? 30 : 24, 34 + bas, 6.5, 4, 2.2).si((x, y) => y > 38 + bas, 0));
   const front = m.long ? (x) => { const d = x + 0.5 - fx; return (d < 7 ? 16 + 7 * ((7 - d) / 18) ** 0.8 : 16 + (d - 7) * 1.8) + [0, 1, 2, 1, 0][x % 5]; } : m.adulte ? (x) => 12.6 + (Math.abs(x + 0.5 - fx) / 12.8) ** 3 * 7 : m.long2 ? () => 14 : () => 12;
   visage.si((x, y) => y < front(x), 0); t.ombre(visage, C.peau, { bas: 1, droite: 1, haut: 0 });
   if (cote && m.oreilles) { t.ombre(t.forme().ovale(17.5, 27 + bas, 2.4, 3.2), C.peau); t.px(17, 27 + bas, C.peau[0]); }
@@ -82,7 +90,7 @@ export function teteMax(n, dir = 'bas', e = 'normal') {
   if (m.ras) { t.peint(t.forme().rect(cote ? 18 : 12, 18, 2, 6), RAS[1]); if (!cote) t.peint(t.forme().rect(34, 18, 2, 6), RAS[1]); }
   if (m.adulte) { // cheveux tirés, barbe courte, moustache
     const o = fx - 24, cx = cote ? 30 : 24; t.peint(t.forme().trait(21 + o, 9, 14 + o, 17).trait(27 + o, 9, 34 + o, 16).dans(crane).sauf(visage), CH[0]); t.peint(t.forme().trait(24 + o, 9, 17 + o, 13).trait(29 + o, 9, 33 + o, 13).dans(crane).sauf(visage), CH[2]);
-    t.peint(t.forme().si((x, y) => visage.a(x, y) && (y >= 37 || (y >= 30 && Math.abs(x + 0.5 - fx) > (cote ? 9.6 : 11)) || (y >= 34 && Math.abs(x + 0.5 - cx) > 6.2))), (x, y) => C.barbe[(x * 3 + y * 5) % 4 ? 1 : 0]);
+    barbe(t, visage, cote ? fx + 1 : fx, cx, cote);
   } else if (m.long) { // longue mèche ondulée, balayée depuis la raie
     const o = fx - 24, tr = (c, ...l) => l.forEach(([x, y, x2, y2, w = 1]) => t.peint(t.forme().trait(x + o, y, x2 + o, y2, w).dans(crane).sauf(visage), c));
     tr(CH[0], [30, 9, 21, 14], [21, 14, 13, 22], [31, 9, 35, 15], [26, 9, 15, 14]); tr(CH[2], [28, 8, 19, 12], [29, 11, 20, 16], [20, 16, 14, 23], [34, 10, 37, 17]);
@@ -91,7 +99,7 @@ export function teteMax(n, dir = 'bas', e = 'normal') {
   boucles(t, k.sur); if (m.casquette) casquette(t, dir);
   regard(t, m, e, dir); const cx = cote ? 30 : 24;
   t.px(cx, 30 + bas, C.peau[0]); t.px(cx + 1, 30 + bas, C.peau[0]); t.px(cx + 1, 29 + bas, C.peau[0]); // nez
-  if (m.adulte) { t.rect(cx - 3, 32 + bas, 7, 1, C.barbe[1]); t.px(cx - 4, 32 + bas, C.barbe[0]); t.px(cx + 4, 32 + bas, C.barbe[0]); }
+  if (m.adulte) t.texte(cx - 6, 31, ['..mmm..mmm..', '.MMMMMMMMMM.', 'MMm......mMM'], { M: BRUN[0], m: BRUN[1] }); // moustache
   sourire(t, e, cx, 34 + bas, m); if (e === 'joie' || e === 'bisou' || m.adulte) for (const x of cote ? [21, 22, 36] : (m.adulte ? [13, 14, 34, 35] : [15, 16, 32, 33])) t.px(x, 31 + bas, C.joue + 'aa');
   return t.contour(C.trait);
 }
