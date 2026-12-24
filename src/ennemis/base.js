@@ -14,7 +14,7 @@ export const creeEnnemi = (jeu, type, x, y, attente) => new Ennemi(jeu, type, x,
 
 export class Ennemi {
   constructor(jeu, type, x, y, attente = 0.7) {
-    const d = TOUS[type]; Object.assign(this, { jeu, type, d, x, y, vx: 0, vy: 0, kx: 0, ky: 0, z: d.z || 0, r: d.r, pv: d.pv * (jeu.etage.vigueur ?? 1), lourd: d.lourd, t: Math.random() * 2, attente, actif: false, mort: false, image: 0, ex: 1, ey: 1, face: 1 });
+    const d = TOUS[type]; Object.assign(this, { jeu, type, d, x, y, vx: 0, vy: 0, kx: 0, ky: 0, z: d.z || 0, r: d.r, pv: d.pv * (jeu.etage.vigueur?.(jeu.lila.s) ?? 1), lourd: d.lourd, t: Math.random() * 2, attente, actif: false, mort: false, image: 0, ex: 1, ey: 1, face: 1 });
     this.om = jeu.add.image(x, y, 'ombre').setDepth(3).setAlpha(0); this.im = jeu.add.image(x, y, `en-${type}`).setOrigin(0.5, 1).setScale(0); d.init?.(this); jeu.effets.eclat(x, y, { n: 7, image: P.fumee, teinte: 0xc8b8d0, taille: 0.7, v: 40, z: 6 });
   }
   maj(dt, lila) {

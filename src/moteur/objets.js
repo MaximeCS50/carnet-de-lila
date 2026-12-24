@@ -57,6 +57,9 @@ export const OBJETS = {
 };
 // Force de tir de Lila, par seconde : la vie des deux derniers boss s'adapte aux objets ramassés, le combat garde la même durée.
 export const puissance = (s) => (s.degats * (1 + (s.double - 1) * 0.8)) / s.cadence;
+// Résistance des monstres dans les derniers étages : elle suit un peu la force de Lila, pour que les salles restent vivantes. Jamais plus dur pour une Lila peu équipée.
+// repere : la force à partir de laquelle ils durcissent (9,7 au départ du jeu, 20 à 60 à la fin) ; max : le plus résistant possible.
+export const resistance = (repere, max) => (s) => Math.max(1, Math.min(max, (puissance(s) / repere) ** 0.65));
 export function statistiques(objets) {
   const s = { cadence: TIR.cadence, vitesse: TIR.vitesse, portee: TIR.portee, degats: TIR.degats, taille: 1, couleur: 0, courbe: 0, rebonds: 0, perce: 0, double: 1, arcenciel: false, paillettes: false, vitesseLila: LILA.vitesse, vieMax: LILA.vie };
   objets.forEach((o) => OBJETS[o]?.effet?.(s)); s.taille = Math.min(2.2, s.taille); s.cadence = Math.max(0.13, s.cadence); return s;

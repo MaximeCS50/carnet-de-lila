@@ -1,5 +1,6 @@
 // Étage 5 : notre voyage en Chine. L'avion, quatre villes qui se suivent, puis le Poulet de Chongqing.
 import { PLANS } from '../plans.js';
+import { resistance } from '../../moteur/objets.js';
 import { depart } from './depart.js';
 import { radeau } from './radeau.js';
 import { marmite } from './marmite.js';
@@ -12,7 +13,7 @@ const COUT = { bao: 1.9, enseigne: 1.9, dingding: 1.8, bagage: 1.8, drone: 1.9, 
 const UN_SEUL = ['dingding', 'buffle'];
 
 export const CHINE = {
-  ado: false, maxDebut: 2, icone: 12, vigueur: 1.2, musique: 'voyage', plans: PLANS, // vigueur : résistance des monstres
+  ado: false, maxDebut: 2, icone: 12, vigueur: resistance(28, 2), musique: 'voyage', plans: PLANS,
   chemin: ['depart', 'combat', 'combat', 'combat', 'combat', 'combat', 'radeau', 'combat', 'combat', 'combat', 'boss'],
   jalons: ['radeau'], annexes: ['bonus', 'bonus'],
   // Les villes, dans l'ordre du voyage. « sansHaut » : une porte y cacherait le paysage.
