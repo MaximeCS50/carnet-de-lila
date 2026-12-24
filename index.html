@@ -18,7 +18,8 @@
     html, body { position: fixed; inset: 0; overflow: hidden; background: #140c1c; overscroll-behavior: none; touch-action: none; }
     #jeu, #jeu canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
     #marges { position: absolute; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-    #attente { position: absolute; inset: 0; display: grid; place-content: center; }
+    #attente { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; }
+    #attente p { color: #ffe9c9; font: 500 15px/1.4 ui-rounded, system-ui, sans-serif; }
     #attente div { width: 180px; height: 10px; border: 2px solid #fff0e0; } #barre { display: block; height: 100%; width: 0; background: #f0506a; }
     #tourne { display: none; position: absolute; inset: 0; z-index: 9; background: #140c1c; color: #ffe9c9; font: 600 20px/1.5 ui-rounded, system-ui, sans-serif; text-align: center; padding: 20px; place-content: center; justify-items: center; gap: 26px; }
     #tourne i { width: 54px; height: 96px; border: 5px solid #ff9aa8; border-radius: 12px; animation: tourne 2.4s ease-in-out infinite; }
@@ -29,7 +30,7 @@
 <body>
   <div id="marges"></div>
   <div id="jeu"></div>
-  <div id="attente"><div><b id="barre"></b></div></div>
+  <div id="attente"><div><b id="barre"></b></div><p id="mot" hidden>Le réseau est un peu lent, encore un instant…</p></div>
   <div id="tourne"><i></i><p>Tourne ton téléphone,<br>le carnet s'ouvre en largeur.</p></div>
   <script type="module" src="/src/main.js"></script>
 </body>
