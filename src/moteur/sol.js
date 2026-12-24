@@ -1,13 +1,13 @@
-// Ce qui brûle par terre (flammèches, flaques d'huile) et ce qui tombe du ciel sur un point marqué au sol.
+// Ce qui brûle par terre (flammèches, flaques d'huile), ce qui pique (piquants), ce qui colle (riz gluant : Lila marche au ralenti) et ce qui tombe du ciel sur un point marqué au sol.
 import { P } from './effets.js';
 import { son } from '../audio/sons.js';
-const FEUX = { flammeche: { rx: 9, ry: 6, vie: 2, dessus: true }, flaque: { rx: 25, ry: 11, vie: 6 } };
+const FEUX = { flammeche: { rx: 9, ry: 6, vie: 2, dessus: true }, flaque: { rx: 25, ry: 11, vie: 6 }, epines: { rx: 17, ry: 9, vie: 4.5, dessus: true, fixe: true }, riz: { rx: 20, ry: 10, vie: 6, fixe: true, colle: true } };
 
 export class Sol {
   constructor(jeu) { this.jeu = jeu; this.feux = []; this.chutes = []; this.g = null; }
   // o : { vie (secondes), taille }
   feu(x, y, nom = 'flammeche', o = {}) {
-    const d = FEUX[nom], t = o.taille ?? 1, f = { x, y, t: Math.random() * 0.1, k: (Math.random() * 4) | 0, vie: o.vie ?? d.vie, rx: d.rx * t, ry: d.ry * t, taille: t, nom, im: this.jeu.add.image(x, y + (d.dessus ? 3 : 0), nom, 0).setOrigin(0.5, d.dessus ? 1 : 28 / 46).setScale(0.1) };
+    const d = FEUX[nom], t = o.taille ?? 1, f = { x, y, t: Math.random() * 0.1, k: (Math.random() * 4) | 0, vie: o.vie ?? d.vie, rx: d.rx * t, ry: d.ry * t, taille: t, nom, colle: d.colle, fixe: d.fixe, im: this.jeu.add.image(x, y + (d.dessus ? 3 : 0), nom, 0).setOrigin(0.5, d.dessus ? 1 : nom === 'riz' ? 0.5 : 28 / 46).setScale(0.1) };
     this.feux.push(f); if (this.feux.length > 26) this.ote(0); return f;
   }
   // Quelque chose tombe en « duree » secondes sur (x, y), signalé par une ombre qui grandit.
@@ -19,7 +19,7 @@ export class Sol {
   vide() { while (this.feux.length) this.ote(0); this.chutes.forEach((c) => c.im.destroy()); this.chutes = []; this.g?.clear(); }
   maj(dt, l) {
     const { jeu } = this, oy = jeu.salle.oy;
-    for (let i = this.feux.length - 1; i >= 0; i--) { const f = this.feux[i]; if (!f) continue; f.t += dt; if (f.t > f.vie) { this.ote(i); continue; } const e = Math.min(1, f.t / 0.22, (f.vie - f.t) / 0.4) * f.taille; f.im.setFrame((((f.t * 9) | 0) + f.k) % 4).setScale(e).setDepth(f.nom === 'flaque' ? 2.6 : 100 + f.y - oy); if (e > 0.7 * f.taille && ((l.x - f.x) / (f.rx + 5)) ** 2 + ((l.y - f.y) / (f.ry + 4)) ** 2 < 1) l.blesse(1, f); }
+    for (let i = this.feux.length - 1; i >= 0; i--) { const f = this.feux[i]; if (!f) continue; f.t += dt; if (f.t > f.vie) { this.ote(i); continue; } const e = Math.min(1, f.t / 0.22, (f.vie - f.t) / 0.4) * f.taille; f.im.setFrame(f.fixe ? f.k : (((f.t * 9) | 0) + f.k) % 4).setScale(e).setDepth(f.nom === 'flaque' || f.colle ? 2.6 : 100 + f.y - oy); if (e > 0.7 * f.taille && ((l.x - f.x) / (f.rx + 5)) ** 2 + ((l.y - f.y) / (f.ry + 4)) ** 2 < 1) { if (f.colle) l.englue = 0.12; else l.blesse(1, f); } }
     if (this.chutes.length || this.trace) { const g = this.g ??= jeu.add.graphics().setDepth(2.9); g.clear(); this.trace = this.chutes.length > 0; }
     for (let i = this.chutes.length - 1; i >= 0; i--) {
       const c = this.chutes[i]; if (!c) continue; c.t += dt; const k = Math.min(1, c.t / c.duree), r = c.r + 3; this.g.fillStyle(0x200810, 0.16 + k * 0.22).fillEllipse(c.x, c.y, r * 2 * (0.35 + k * 0.65), r * 1.2 * (0.35 + k * 0.65)); this.g.lineStyle(1.4, Math.floor(c.t * 9) % 2 ? 0xffd84a : 0xff5a3c, 0.5 + k * 0.45).strokeEllipse(c.x, c.y, r * 2, r * 1.2);

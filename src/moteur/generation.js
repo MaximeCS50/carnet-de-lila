@@ -9,12 +9,13 @@ function essai(etage) {
   const libre = (x, y) => !g.has(cle(x, y)), voisines = (x, y) => Object.values(SENS).filter(([a, b]) => g.has(cle(x + a, y + b))).length;
   const pose = (x, y, type, etape) => { const s = { id: salles.length, gx: x, gy: y, type, etape, portes: {}, nettoyee: false, visitee: false, vue: false, casses: [], ramasse: [] }; salles.push(s); g.set(cle(x, y), s); return s; };
   const relie = (a, b, sens, genre) => { a.portes[sens] = { vers: b.id, genre, ouverte: genre !== 'secrete' }; b.portes[INVERSE[sens]] = { vers: a.id, genre, ouverte: genre !== 'secrete' }; };
-  const interdit = (t, sens) => (sens === 'haut' && sansNord(t)) || etage.lieux[t]?.sans?.includes(sens); // « sans » : les murs où ce lieu n'accepte pas de porte
-  const permis = (a, typeB, sens) => !interdit(a.type, sens) && !interdit(typeB, INVERSE[sens]) && !(etage.lieux[typeB]?.boss && sens !== 'haut'); // on entre toujours chez un boss par le bas
-  let cur = pose(0, 0, etage.chemin[0], 0), partie = 0; cur.partie = 0;
+  // « sans » : les murs où ce lieu n'accepte pas de porte ; « sansHaut » : les décors (connus d'avance dans un étage à « parcours ») dont le paysage serait caché
+  const interdit = (t, sens, fond) => (sens === 'haut' && (sansNord(t) || (fond && etage.sansHaut?.includes(fond)))) || etage.lieux[t]?.sans?.includes(sens);
+  const permis = (a, typeB, sens, fondB) => !interdit(a.type, sens, a.fond) && !interdit(typeB, INVERSE[sens], fondB) && !(etage.lieux[typeB]?.boss && sens !== 'haut'); // on entre toujours chez un boss par le bas
+  let cur = pose(0, 0, etage.chemin[0], 0), partie = 0, lieux = 0; cur.partie = 0;
   for (let i = 1; i < etage.chemin.length; i++) {
-    const type = etage.chemin[i], opt = melange(Object.keys(SENS)).filter((s) => { const x = cur.gx + SENS[s][0], y = cur.gy + SENS[s][1]; return libre(x, y) && voisines(x, y) === 1 && permis(cur, type, s); });
-    if (!opt.length) return null; const n = pose(cur.gx + SENS[opt[0]][0], cur.gy + SENS[opt[0]][1], type, i / (etage.chemin.length - 1)); relie(cur, n, opt[0], type === 'boss' ? 'boss' : 'normale'); cur = n; if (etage.jalons?.includes(type)) partie++; n.partie = partie;
+    const type = etage.chemin[i], fond = type === 'combat' ? etage.parcours?.[lieux++] : undefined, opt = melange(Object.keys(SENS)).filter((s) => { const x = cur.gx + SENS[s][0], y = cur.gy + SENS[s][1]; return libre(x, y) && voisines(x, y) === 1 && permis(cur, type, s, fond); });
+    if (!opt.length) return null; const n = pose(cur.gx + SENS[opt[0]][0], cur.gy + SENS[opt[0]][1], type, i / (etage.chemin.length - 1)); if (fond) n.fond = fond; relie(cur, n, opt[0], type === 'boss' ? 'boss' : 'normale'); cur = n; if (etage.jalons?.includes(type)) partie++; n.partie = partie;
   }
   for (const type of etage.annexes) {
     const choix = melange(salles.filter((s) => s.type === 'combat')).flatMap((s) => melange(Object.keys(SENS)).map((d) => [s, d])).find(([s, d]) => { const x = s.gx + SENS[d][0], y = s.gy + SENS[d][1]; return libre(x, y) && voisines(x, y) === 1 && permis(s, type, d); });

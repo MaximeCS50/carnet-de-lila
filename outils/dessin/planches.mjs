@@ -33,7 +33,17 @@ import { OBSTACLES4, PAYSAGE4, libellule } from './accessoires-chine.mjs';
 import { ENNEMIS4 } from './ennemis-chine.mjs';
 import * as V from './objets-chine.mjs';
 import * as Po from './poulet.mjs';
-accTete.chapeau = V.accChapeau;
+import * as BV from './bangkok-ville.mjs';
+import * as BM from './bangkok-marche.mjs';
+import * as BT from './bangkok-temples.mjs';
+import * as BN from './bangkok-nuit.mjs';
+import * as BH from './bangkok-haltes.mjs';
+import { OBSTACLES_TH, MEUBLES_TH, receptionniste } from './accessoires-thai.mjs';
+import { ENNEMIS_TH } from './ennemis-thai.mjs';
+import * as TH from './objets-thai.mjs';
+import * as Du from './durian.mjs';
+accTete.chapeau = V.accChapeau; accTete.mongkol = TH.accMongkol; Object.assign(accCorps, { pantalon: TH.accPantalon, malai: TH.accMalai, sai: TH.accSai });
+const FONDS_TH = { hall: BV.hall, soi: BV.soi, passerelle: BV.passerelle, plantes: BM.plantes, animaux: BM.animaux, fleuve: BT.fleuve, arun: BT.arun, palais: BT.palais, yaowarat: BN.yaowarat, cuisine: BN.cuisine, ring: BN.ring, kraprao: BH.kraprao, superette: BH.superette, 'jardin-varan': BH.jardin, piscine: BH.piscine };
 
 const bande = (images) => { const l = Math.max(...images.map((i) => i.l)), h = Math.max(...images.map((i) => i.h)), t = new Toile(l * images.length, h); images.forEach((im, i) => t.colle(im, i * l + ((l - im.l) >> 1), h - im.h)); return { toile: t, l, h, n: images.length }; };
 const miroir = (i) => { const t = new Toile(i.l, i.h); t.colle(i, 0, 0, 1, true); return t; };
@@ -58,22 +68,25 @@ export function planches(part = [0, 1]) {
   for (const n of Object.keys(accTete)) met(`acc-${n}`, () => DIRS.flatMap((d) => EXPR.map(() => caseAcc('tete', n, d, 0))));
   for (const n of Object.keys(accCorps)) met(`acc-${n}`, () => DIRS.flatMap((d) => [0, 1, 2, 3, 4].map((i) => caseAcc('corps', n, d, i))));
   for (const n of ['minette', 'curry']) { met(n, () => chat(n)); met(`objet-${n}`, () => chat(n)); }
-  for (const [n, f] of tous(FONDS, FONDS2, FONDS3, LIEUX_JOUR, LIEUX_JOUR2, LIEUX_JOUR3, CHEZ_NOUS, G.FONDS_GARE, VILLES_HK, VILLES_SZ, VILLES_GL, VILLES_CQ, VOYAGE, HALTES)) met(`fond-${n}`, () => f());
-  for (const [n, f] of tous(OBSTACLES, OBSTACLES2, OBSTACLES3, OBSTACLES4)) met(`obs-${n}`, () => f());
+  for (const [n, f] of tous(FONDS, FONDS2, FONDS3, LIEUX_JOUR, LIEUX_JOUR2, LIEUX_JOUR3, CHEZ_NOUS, G.FONDS_GARE, VILLES_HK, VILLES_SZ, VILLES_GL, VILLES_CQ, VOYAGE, HALTES, FONDS_TH)) met(`fond-${n}`, () => f());
+  for (const [n, f] of tous(OBSTACLES, OBSTACLES2, OBSTACLES3, OBSTACLES4, OBSTACLES_TH)) met(`obs-${n}`, () => f());
   met('socle', () => socle());
-  for (const [n, e] of tous(ENNEMIS, ENNEMIS2, ENNEMIS3, ENNEMIS4)) met(`en-${n}`, () => imagesEnnemi(e));
+  for (const [n, e] of tous(ENNEMIS, ENNEMIS2, ENNEMIS3, ENNEMIS4, ENNEMIS_TH)) met(`en-${n}`, () => imagesEnnemi(e));
   met('jc-corps', () => JC.corpsJC()); met('jc-tete', () => [0, 1, 2, 3, 4].map(JC.teteJC)); met('jc-poing', () => [JC.poingJC(0), JC.poingJC(1)]); met('jc-manche', () => JC.mancheJC());
   met('jury', () => [0, 1, 2].flatMap((n) => [0, 1, 2, 3, 4].map((e) => Ju.examinateur(n, e)))); met('jury-bureau', () => Ju.bureauJury()); met('jury-tampon', () => Ju.tampon()); met('jury-marque', () => Ju.marque()); met('jury-question', () => [Ju.bulleQuestion(0), Ju.bulleQuestion(1)]); met('copie', () => O.copie()); met('tirs-paris', () => O.tirsParis());
-  for (const [n, f] of tous(O.OBJETS, J.OBJETS3, V.OBJETS4)) met(`objet-${n}`, () => icone(f));
-  for (const [n, f] of tous(O.SOUVENIRS, J.SOUVENIRS3, V.SOUVENIRS4)) met(n, () => icone(f));
+  for (const [n, f] of tous(O.OBJETS, J.OBJETS3, V.OBJETS4, TH.OBJETS_TH)) met(`objet-${n}`, () => icone(f));
+  for (const [n, f] of tous(O.SOUVENIRS, J.SOUVENIRS3, V.SOUVENIRS4, TH.SOUVENIRS_TH)) met(n, () => icone(f));
   for (const [n, f] of Object.entries(O.PICKUPS)) met(`ramasse-${n}`, () => f()); met('ramasse-lait', () => V.lait());
-  for (const [n, f] of tous(MEUBLES, MEUBLES_AVION, PAYSAGE4, COUCHES_RADEAU)) met(`meuble-${n}`, () => f());
+  for (const [n, f] of tous(MEUBLES, MEUBLES_AVION, PAYSAGE4, COUCHES_RADEAU, MEUBLES_TH)) met(`meuble-${n}`, () => f());
   met('lueur', () => V.lueur()); met('halo', () => V.lueur(300, 210));
   met('conducteur', () => [0, 1, 2, 3, 4, 5, 6, 7].map(G.conducteur)); met('tete-conducteur', () => G.teteConducteur()); met('rer-motrice', () => [G.motrice(), miroir(G.motrice()), G.motrice(true), miroir(G.motrice(true))]); met('rer-wagon', () => G.wagon()); met('feu', () => [G.feu(false), G.feu(true)]); met('patient', () => [0, 1, 2, 3].map(J.patient)); met('tete-patient', () => J.tetePatient()); met('tete-patient-gueri', () => J.tetePatient(true)); met('tirs-jour', () => J.tirsJour());
   // Étage 4 : ce qui bouge en Chine, puis le Poulet et tout son piment
   const n4 = [0, 1, 2, 3]; met('hotesse', () => [hotesse(0), hotesse(1)]); met('libellule', () => [libellule(0), libellule(1)]); met('bouillon', () => n4.map(bouillon)); met('lanterne-eau', () => [lanterneEau(0), lanterneEau(1)]); met('sceau', () => Object.keys(V.SCEAUX).map(V.sceau)); met('tirs-chine', () => V.tirsChine()); met('eclabousse', () => V.eclabousse());
   for (const ph of [0, 1, 2]) met(`poulet-${ph + 1}`, () => Array.from({ length: Po.POSES }, (_, i) => Po.poulet(ph, i))); met('poulet-calme', () => [0, 1, 2, 10, 11].map((i) => Po.poulet(3, i))); met('tete-poulet', () => Po.tetePoulet()); met('tete-poulet-calme', () => Po.tetePoulet(true));
   met('feu-crete', () => n4.map(Po.crete)); met('feu-queue', () => n4.map(Po.queue)); met('brasier', () => n4.map(Po.brasier)); met('flammeche', () => n4.map(Po.flammeche)); met('flaque', () => n4.map(Po.flaque)); met('zone-huile', () => Po.zone()); met('geyser', () => n4.map(Po.geyser)); met('piment-ciel', () => [Po.pimentCiel(0), Po.pimentCiel(1)]); met('verre-lait', () => [0, 1, 2].map(Po.verre));
+  // Étage Thaïlande : ce qui bouge à Bangkok, puis le Durian royal
+  const n2 = [0, 1], n3 = [0, 1, 2]; met('receptionniste', () => n2.map(receptionniste)); met('serveuse', () => n2.map(BH.serveuse)); met('tete-serveuse', () => BH.teteServeuse()); met('varan', () => n3.map(BH.varan)); met('pilote', () => n2.map(BT.pilote)); met('eau-piscine', () => n4.map(BH.eauPiscine)); met('ascenseur', () => n3.map(BH.ascenseur)); met('lanterne-ciel', () => n2.map(BH.lanterneCiel)); met('plaque', () => TH.PLAQUES.map(TH.plaque)); met('tirs-thai', () => TH.tirsThai());
+  for (const ph of n3) met(`durian-${ph + 1}`, () => Array.from({ length: Du.POSES }, (_, i) => Du.durian(ph, i))); met('durian-calme', () => [0, 1, 2, 9, 10, 11].map((i) => Du.durian(3, i))); met('durian-boule', () => n3.map(Du.boule)); met('durian-ouvert', () => Du.ouvert()); met('tete-durian', () => Du.teteDurian()); met('tete-durian-calme', () => Du.teteDurian(true)); met('epines', () => n4.map(Du.epinesSol)); met('riz', () => n4.map(Du.rizSol)); met('ventilateur', () => n4.map(Du.ventilateur)); met('vague', () => n4.map(Du.vague));
   met('tirs', () => O.tirs()); met('tirs-ennemis', () => O.tirsEnnemis()); met('hud-coeurs', () => O.hud()); met('particules', () => O.particules()); met('taches', () => O.taches()); met('ombre', () => O.ombreSol()); met('fente', () => O.fente()); met('page', () => O.page());
   for (const s of ['haut', 'bas', 'cote']) met(`porte-${s}`, () => ['normale', 'boss', 'bonus', 'secrete'].flatMap((g) => [O.porte(g, s, false), O.porte(g, s, true)]));
   met('manche', () => O.manche()); met('pommeau', () => [O.pommeau(false), O.pommeau(true)]); met('pause', () => O.boutonPause()); met('carte', () => O.carte());

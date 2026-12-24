@@ -7,17 +7,18 @@ import { ENNEMIS as REG } from '../moteur/reglages.js';
 import { LIVRY } from './livry.js';
 import { PARIS } from './paris.js';
 import { EMMENAGEMENT } from './emmenagement.js';
+import { THAILANDE } from './thailande.js';
 import { CHINE } from './chine.js';
-const TOUS = { ...LIVRY, ...PARIS, ...EMMENAGEMENT, ...CHINE };
+const TOUS = { ...LIVRY, ...PARIS, ...EMMENAGEMENT, ...THAILANDE, ...CHINE };
 export const creeEnnemi = (jeu, type, x, y, attente) => new Ennemi(jeu, type, x, y, attente);
 
 export class Ennemi {
   constructor(jeu, type, x, y, attente = 0.7) {
-    const d = TOUS[type]; Object.assign(this, { jeu, type, d, x, y, vx: 0, vy: 0, kx: 0, ky: 0, z: d.z || 0, r: d.r, pv: d.pv, lourd: d.lourd, t: Math.random() * 2, attente, actif: false, mort: false, image: 0, ex: 1, ey: 1, face: 1 });
+    const d = TOUS[type]; Object.assign(this, { jeu, type, d, x, y, vx: 0, vy: 0, kx: 0, ky: 0, z: d.z || 0, r: d.r, pv: d.pv * (jeu.etage.vigueur ?? 1), lourd: d.lourd, t: Math.random() * 2, attente, actif: false, mort: false, image: 0, ex: 1, ey: 1, face: 1 });
     this.om = jeu.add.image(x, y, 'ombre').setDepth(3).setAlpha(0); this.im = jeu.add.image(x, y, `en-${type}`).setOrigin(0.5, 1).setScale(0); d.init?.(this); jeu.effets.eclat(x, y, { n: 7, image: P.fumee, teinte: 0xc8b8d0, taille: 0.7, v: 40, z: 6 });
   }
   maj(dt, lila) {
-    this.t += dt; if (!this.actif) { this.attente -= dt; const k = Math.min(1, Math.max(0, 1 - this.attente / 0.6)); this.ex = this.ey = k < 1 ? k * (1 + Math.sin(k * 9) * 0.12) : 1; if (this.attente <= 0) this.actif = true; this.place(); return; }
+    if (this.mort) return; this.t += dt; if (!this.actif) { this.attente -= dt; const k = Math.min(1, Math.max(0, 1 - this.attente / 0.6)); this.ex = this.ey = k < 1 ? k * (1 + Math.sin(k * 9) * 0.12) : 1; if (this.attente <= 0) this.actif = true; this.place(); return; }
     this.d.maj(this, dt * REG.vitesse, lila); const vx = this.vx, vy = this.vy, x0 = this.x, y0 = this.y; this.vx += this.kx; this.vy += this.ky; if (this.cote > 0) { this.vx += this.px; this.vy += this.py; } this.colle = deplace(this, dt, this.jeu.salle, this.d.vole); this.contourne(dt, vx, vy, Math.hypot(this.x - x0, this.y - y0)); this.vx = this.colle && this.d.rebond ? this.vx : vx; this.vy = this.colle && this.d.rebond ? this.vy : vy; const a = Math.exp(-9 * dt); this.kx *= a; this.ky *= a;
     if (!this.inoffensif && dist(this, lila) < this.r + lila.r - 3) lila.blesse(REG.degats, this); if (this.flash > 0 && (this.flash -= dt) <= 0) this.im.clearTint().setTintMode(Phaser.TintModes.MULTIPLY); this.place();
   }

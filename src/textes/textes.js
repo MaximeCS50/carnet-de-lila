@@ -32,15 +32,21 @@ export const TEXTES = {
     3: { entree: [`On devait juste acheter une lampe.`, `Attention derrière toi, mon cœur.`], vide: [`Place nette !`, `T'es trop forte.`, `Livraison effectuée.`, `Allez, on continue la balade.`, `Prochaine visite ?`],
       champ: [`La tour Eiffel ! Et presque personne devant.`], canal: [`Le canal. Après, on s'assoit au bord ?`], marche: [`Deux euros les trois… trois quoi ?`], passage: [`J'adore ces passages. On ne sait jamais où ça sort.`], toits: [`Ne regarde pas en bas. Regarde-moi.`], musee: [`Chut. Ici, même les tableaux te regardent.`], magasin: [`On vient pour une lampe. UNE lampe.`], puces: [`Rien d'utile ici. J'adore. Prends-le !`], fromagerie: [`Respire par la bouche. Oh, un cadeau !`], grenier: [`Une cachette sous les toits !`],
       boss: [`Regarde les feux avant de traverser !`], vulnerable: [`Il prend sa pause, vas-y !`, `Maintenant, mon cœur !`], victoire: [`Un RER à l'heure. C'est historique.`] },
-    // Étage 4 : une phrase par lieu, puis les phrases générales
-    4: { entree: [`C'était sur la carte, ça ?`, `Je te suis. Mon téléphone est à plat.`, `Souris, je filme !`, `Derrière toi, mon cœur !`], vide: [`T'es trop forte.`, `On mange quoi, maintenant ?`, `J'ai tout filmé. À l'envers.`, `Allez, encore un petit quartier.`, `Je note : ne plus énerver le quartier.`],
+    // Étage 4 : la Thaïlande, une phrase par lieu, puis les phrases générales
+    4: { entree: [`On devait juste acheter de l'eau.`, `Il fait 38. À l'ombre. Il n'y a pas d'ombre.`, `Je te suis. Enfin, je fonds derrière toi.`, `Derrière toi, mon cœur !`], vide: [`T'es trop forte.`, `On l'a bien mérité, notre kra pao.`, `Je propose une pause. Avec clim.`, `Trois semaines comme ça ? Je signe.`, `Allez, encore une petite rue.`],
+      soi: [`On traverse ? Regarde des deux côtés. Deux fois.`], passerelle: [`Un scooter. Sur la passerelle. Évidemment.`], plantes: [`Non, elle ne rentre pas dans la valise. Quoique…`], animaux: [`Ne regarde pas les lapins. NE REGARDE PAS LES…`], arun: [`Cache tes lunettes, il y a des singes.`], palais: [`La statue a bougé. Je te jure qu'elle a bougé.`], yaowarat: [`Ça sent tellement bon que j'ai faim des yeux.`], cuisine: [`On prend un de chaque ? Un de CHAQUE ?`],
+      kraprao: [`Devine ce qu'on mange ce soir.`], superette: [`On entre juste pour la clim. Cinq minutes.`], 'jardin-varan': [`Chut… un dragon. Un petit. Enfin, un moyen.`],
+      boss: [`Les ventilateurs ! Va les allumer !`], vulnerable: [`Il est planté, vas-y !`, `Maintenant, mon cœur !`], ventilo: [`De l'air, vite !`, `Le ventilateur, là-bas !`, `Respire par la bouche !`], victoire: [`On a goûté un roi. Il était délicieux.`] },
+    // Étage 5 : la Chine, une phrase par lieu, puis les phrases générales
+    5: { entree: [`C'était sur la carte, ça ?`, `Je te suis. Mon téléphone est à plat.`, `Souris, je filme !`, `Derrière toi, mon cœur !`], vide: [`T'es trop forte.`, `On mange quoi, maintenant ?`, `J'ai tout filmé. À l'envers.`, `Allez, encore un petit quartier.`, `Je note : ne plus énerver le quartier.`],
       ruelle: [`Ça sent la brioche. Et les ennuis.`], baie: [`Quand le tramway sonne, on s'écarte !`], tours: [`Lève la tête : les drones écrivent ton nom !`], ecrans: [`Tiens, on passe à la télé.`], riviere: [`On dirait une peinture. Avec des moustiques.`], rizieres: [`Le buffle nous regarde. Non : il TE regarde.`], escaliers: [`Quatre cents marches. Et un seul Max.`], fondue: [`Un métro qui traverse un immeuble. Normal.`],
       'maison-the': [`On s'assoit cinq minutes ?`], 'marche-nuit': [`Choisis ! Enfin… choisis vite, j'ai faim.`], grotte: [`Une grotte arc-en-ciel ! Fais un vœu.`],
       boss: [`Vise quand il souffle !`], vulnerable: [`Il manque d'air, vas-y !`, `Maintenant, mon cœur !`], lait: [`Un verre de lait, là-bas !`, `Du lait ! Vite !`, `Du lait ! Ça éteint tout !`], victoire: [`Tu as calmé un poulet en feu. Avec du lait.`] },
   },
 
-  // Les quatre villes de Chine : le numéro du sceau, le nom, puis la petite phrase
-  villes: { hk: [0, `Hong Kong`, `Le port aux parfums`], sz: [1, `Shenzhen`, `La ville du futur`], gl: [2, `Guilin`, `La rivière et la brume`], cq: [3, `Chongqing`, `La ville qui monte, qui monte`] },
+  // Les quartiers de Bangkok et les villes de Chine : le numéro de l'image, le nom, la petite phrase (et « plaque » pour les plaques de rue)
+  villes: { sk: [0, `Sukhumvit`, `La rue de notre hôtel`, 'plaque'], ck: [1, `Chatuchak`, `Le marché où l'on se perd exprès`, 'plaque'], pn: [2, `Phra Nakhon`, `Le vieux Bangkok, tout en or`, 'plaque'], yw: [3, `Yaowarat`, `Chinatown, quand la nuit tombe`, 'plaque'],
+    hk: [0, `Hong Kong`, `Le port aux parfums`], sz: [1, `Shenzhen`, `La ville du futur`], gl: [2, `Guilin`, `La rivière et la brume`], cq: [3, `Chongqing`, `La ville qui monte, qui monte`] },
 
   // Pour chaque objet : le nom, le souvenir, puis ce qu'il change dans le jeu.
   objets: {
@@ -69,7 +75,16 @@ export const TEXTES = {
     plante: [`La plante confidente`, `Elle sait tout sur tout le monde. Arrose-la bien.`, `Tes cœurs tournent vers leur cible.`],
     lunettes: [`Les lunettes de psy`, `Surtout utiles pour regarder par-dessus.`, `Tes cœurs traversent les ennemis.`],
     plaque: [`Ta plaque dorée`, `« Lila, psychologue. » Ça en jette.`, `Un cœur de vie en plus, et des cœurs plus forts.`],
-    billets: [`Deux billets pour la Chine`, `Le hublot pour toi, les biscuits pour lui.`, `Tu cours plus vite, et te voilà en pleine forme.`],
+    billets: [`Deux billets pour Bangkok`, `Le hublot pour toi, les biscuits pour lui.`, `Tu cours plus vite, et te voilà en pleine forme.`],
+    pantalon: [`Le pantalon à éléphants`, `Tout le monde a le même. On l'a acheté quand même.`, `Tu cours plus vite.`],
+    malai: [`Le collier de jasmin`, `Il sent bon le premier matin.`, `Un cœur de vie en plus.`],
+    thethai: [`Le thé thaï glacé`, `Orange fluo, trois sucres. Un par jour, minimum.`, `Tes cœurs partent plus vite.`],
+    coco: [`La noix de coco`, `Une coco, deux pailles. Et une seule qui boit.`, `Tu lances un cœur de plus.`],
+    baume: [`Le baume qui pique`, `Moustiques, courbatures, chagrins : il soigne tout.`, `Tes cœurs sont plus forts et traversent.`],
+    ventilo: [`Le ventilateur de poche`, `Le troisième en une semaine. Il fait ce qu'il peut.`, `Tes cœurs vont plus vite et plus loin.`],
+    minituktuk: [`Le mini tuk-tuk`, `Fabriqué avec des canettes. Lui aussi connaît un raccourci.`, `Tes cœurs rebondissent sur les murs.`],
+    mongkol: [`Le bandeau du champion`, `Offert par un gecko très bon perdant.`, `Tes cœurs sont plus gros et plus forts.`],
+    sai: [`Le fil blanc du temple`, `Noué à ton poignet, avec un vœu dedans.`, `Un cœur de vie en plus, et te voilà en pleine forme.`],
     perles: [`Le thé aux perles`, `Moitié thé, moitié billes. On ne sait jamais qui gagne.`, `Un cœur de vie en plus.`],
     eventail: [`L'éventail du marché`, `Trois secondes d'air frais, une minute de style.`, `Tu lances un cœur de plus.`],
     baguettes: [`Les baguettes de voyage`, `Toi, tu maîtrises. Max, lui, plante ses raviolis.`, `Tes cœurs traversent les ennemis.`],
@@ -89,6 +104,7 @@ export const TEXTES = {
     'souvenir-carnet': [`Le carnet de liaison`, `« Bavarde en classe. » Signé : tous les profs.`], 'souvenir-casquette': [`La casquette violette`, `La mode de l'époque. On ne juge pas.`], 'souvenir-plume': [`La plume du lac`, `Un cygne l'a laissée le jour du bisou.`],
     'souvenir-photomaton': [`Le photomaton`, `Trois photos, trois grimaces, aucune sérieuse.`], 'souvenir-marque': [`Le marque-page`, `Il est resté page 12 pendant tout un hiver.`], 'souvenir-plan': [`Le plan du métro`, `Tous les chemins mènent à Saint-Michel.`],
     'souvenir-cles': [`Les clés de chez nous`, `Deux trousseaux, une seule porte. Enfin.`], 'souvenir-vinyle': [`Notre premier vinyle`, `Acheté avant la table, avant les chaises, avant tout.`], 'souvenir-raclette': [`La première raclette`, `Par terre, sur un carton. La meilleure de toutes.`],
+    'souvenir-serviette': [`L'éléphant en serviette`, `On n'a jamais osé le déplier.`], 'souvenir-elephant': [`Le petit éléphant en bois`, `Marchandé dix minutes. On a payé plein tarif.`], 'souvenir-ticket': [`Le ticket du taxi-bateau`, `Trois pièces, et tout le fleuve avec.`], 'souvenir-recette': [`La recette du kra pao`, `« Beaucoup de basilic. » C'est tout ce qui est écrit.`],
     'souvenir-voyage': [`Notre carnet de voyage`, `Quatre villes, deux écritures, beaucoup de taches.`], 'souvenir-photo': [`La photo du radeau`, `Floue, décadrée, un cormoran au milieu. Parfaite.`], 'souvenir-lampion': [`Le petit lampion`, `On a mis un vœu dedans. Il s'est déjà réalisé.`], 'souvenir-telepherique': [`Le ticket du téléphérique`, `La ville tout en bas, et ta main dans la mienne.`], 'souvenir-cristal': [`L'éclat de la grotte`, `Il change de couleur quand tu souris. Je crois.`],
   },
 
@@ -96,7 +112,8 @@ export const TEXTES = {
     1: { chapitre: `Chapitre 1`, nom: `L'adolescence`, lieu: `Livry-Gargan`, fin: `Fin du chapitre 1` },
     2: { chapitre: `Chapitre 2`, nom: `Les retrouvailles`, lieu: `Paris, des années plus tard`, fin: `Fin du chapitre 2` },
     3: { chapitre: `Chapitre 3`, nom: `L'emménagement`, lieu: `Paris, chez nous`, fin: `Fin du chapitre 3` },
-    4: { chapitre: `Chapitre 4`, nom: `Notre voyage en Chine`, lieu: `Quelque part au-dessus des nuages`, fin: `Fin du chapitre 4` },
+    4: { chapitre: `Chapitre 4`, nom: `Notre voyage en Thaïlande`, lieu: `Bangkok, trois semaines au soleil`, fin: `Fin du chapitre 4` },
+    5: { chapitre: `Chapitre 5`, nom: `Notre voyage en Chine`, lieu: `Quelque part au-dessus des nuages`, fin: `Fin du chapitre 5` },
   },
   // La rencontre : personne ne parle. Seulement le carnet, au début et à la fin.
   college: {
@@ -137,6 +154,25 @@ export const TEXTES = {
     // Les annonces qui défilent sur le grand panneau
     annonces: [`Retard de 12 min : le train cherche ses clés.`, `Train sans arrêt. Et sans excuse non plus.`, `Le prochain train est déjà parti. Hier.`, `Incident : un pigeon a validé pour tout le monde.`, `Terminus avancé : ici.`, `Retard de 7 min, ou de 7 jours.`, `Trafic normal. C'est une blague.`, `Le conducteur prend son goûter.`, `Ralentissement : feuilles mortes. Très mortes.`, `Train supprimé. Mais avec le sourire.`, `Veuillez patienter pendant que nous patientons.`, `Merci de ne pas tenter de comprendre.`, `Le train de 8 h 02 arrivera à 8 h 02. Demain.`, `Un objet oublié a été retrouvé : la patience.`],
     fini: `Train à l'heure. Ceci n'est pas une erreur.`, fin: [`Pfff… Bon. Exceptionnellement, ce train sera à l'heure.`, `Terminus : l'aéroport. Bon voyage, tous les deux !`], max: `Au fait… regarde ce que j'ai dans ma poche.` },
+  // ---------- Étage 4 : Bangkok ----------
+  // Le hall de l'hôtel : une bulle de Max par chose regardée.
+  hall: {
+    debut: `Bangkok. Trois semaines, deux valises, et l'hôtel aux papillons.`, bienvenue: `On pose les valises. Fais le tour !`, serviette: `Oh ! Quelqu'un nous attendait dans la chambre.`, sortie: `Allez, dehors. Crème solaire !`,
+    fresque: `Un éléphant et mille papillons. On dort dans un tableau.`, reception: `« Sawasdee kha ! » Elle le dit beaucoup mieux que moi.`, ascenseur: `Tout en haut, il y a la piscine. On la garde pour le soir.`, interdit: `« Durian interdit. » C'est quoi, un durian ? Un groupe de rock ?`, gouter: `Le goûter est offert. Tous les jours. Je ne repars plus.`, canape: `Assieds-toi. Voilà. On ne se relèvera jamais.`,
+  },
+  kraprao: { serveuse: `Deux kra pao, œuf au plat, pas trop piquants ?`, max1: `Elle connaît notre commande par cœur.`, lila1: `Max. C'est le quatorzième de la semaine.`, max2: `Et le treizième était déjà parfait.`, lila2: `…Bon. Un quinzième ?`, effet: `En pleine forme !` },
+  superette: { frigos: `Ouvre la porte. Reste devant. Ne bouge plus. Dix minutes.`, chips: `Chips à l'algue, à la crevette, au poulpe. Et… nature ?`, toasts: `Le toast au fromage de trois heures du matin. Un classique.`, caisse: `On venait pour une bouteille d'eau. Bilan : neuf articles.` },
+  varan: { varan: `Il a surtout l'air d'avoir bien déjeuné.`, cygnes: `Encore des cygnes. Ils nous suivent depuis le collège.`, lotus: `Il s'est ouvert quand tu es passée. Si, si.` },
+  fleuve: { indice: `Le petit taxi du fleuve nous attend au ponton…`, debut: `Le Chao Phraya, en fin de journée. Un taxi, mais qui flotte.`, max1: `Mets-toi au bord. C'est la meilleure place.`, lila1: `Max… tu savais que ça éclaboussait ?`, max2: `Je l'avais lu. J'ai préféré te laisser la surprise.`, lila2: `Tu es trempé.`, max3: `Toi aussi. On est assortis.`,
+    vue: `Et puis, derrière les toits…`, lila3: `Oh.`, max4: `Il est immense.`, silence: `On n'a plus rien dit. Même moi.`, fin: `Au temple, on t'a noué un fil blanc au poignet. Avec un vœu.` },
+  ring: { avant: `Mesdames et messieurs ! Ce soir, au Rajadamnern…`, lila: `Max. Pourquoi il y a mon nom sur l'affiche ?`, max: `J'ai coché une case. Je croyais que c'était pour les places.`, manches: [[`Round 1`, `le gecko, et son cousin`], [`Round 2`, `toute la famille`]], ko: `K.-O. !`, tokay: [`To-kay !`, `Kay !`, `Tokay !`], fin: `Championne du ring. Et de mon cœur.` },
+  durian: { nom: `Le Durian royal`, titre: `roi des fruits, interdit partout`, complet: `Le Durian royal`,
+    soir: `Le dernier soir, on a eu la piscine pour nous tout seuls.`, lila0: `On reste jusqu'à quand ?`, max0: `Jusqu'à ce qu'on soit tout fripés.`, lila1: `Trois semaines. C'est passé comme un tuk-tuk.`, max1: `On reviendra. Promis.`, odeur1: `…Max. C'est toi, cette odeur ?`, odeur2: `Non. Enfin… je ne crois pas.`,
+    intro: [`QUI a mis un panneau avec MA TÊTE dessus ?!`, `Interdit à l'hôtel ! Interdit au métro ! Interdit dans les TAXIS !`, `Moi, le ROI des fruits ! Vous allez SENTIR ma colère !`], max: `Techniquement, on la sent déjà.`,
+    piquants: [`Garde royale, FEU !`, `Ça pique ? Tant mieux !`], roule: [`Place au roi !`, `Dégagez la voie royale !`], nuage: [`Respirez un grand coup !`, `Parfum royal !`, `Eau de moi-même !`], saut: [`Le roi s'envole !`, `Attention en bas !`], bombe: [`LA BOMBE !`, `Interdit de plonger ? ENCORE un panneau !`], princes: [`À moi, mes princes !`, `Les enfants ! On attaque !`], fatigue: [`Aïe… je suis planté…`, `Pouf… je suis trop mûr…`, `Mes pauvres piquants…`], plaintes: [`Hé ! Ma moustache !`, `Un peu de respect !`], vent: [`Mon parfum !`, `Qui a allumé ça ?!`, `Brrr ! Ma couronne !`], pique: [`Ça pue !`, `Beurk !`, `Aïe, aïe !`],
+    phase2: `Attention… je commence à mûrir.`, phase3: `Je suis PARFAITEMENT MÛR !`,
+    fin: [`Allez-y. Bouchez-vous le nez. Tout le monde le fait.`, `Vous… vous m'avez GOÛTÉ ?`, `Ils s'arrêtent tous à l'odeur. Personne n'avait jamais goûté.`, `Prenez le toit. Prenez tout le ciel. C'est le roi qui offre.`], lila: `Je peux goûter ?`, max2: `…C'est bon. C'est TRÈS bon.`, lila2: `On dirait une crème brûlée.`, lila3: `Fais un vœu.`, max3: `Déjà fait. Il est juste à côté de moi.`, lila4: `On repart où, la prochaine fois ?`, max4: `La Chine ?` },
+  // ---------- Étage 5 : la Chine ----------
   // Dans l'avion : une bulle de Max par chose regardée.
   avion: {
     debut: `Nous voilà dans les nuages. Toi côté hublot, évidemment.`, bienvenue: `On a des heures devant nous. Fais le tour !`, carnet: `Tiens, un carnet tout neuf. On note tout ?`, sortie: `On descend ! Ça y est, on y est presque.`, turbulence: `Ce n'est rien. Juste un nuage un peu gros.`,

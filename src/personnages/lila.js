@@ -54,6 +54,7 @@ export class Lila {
   }
   maj(dt, c) {
     const s = this.s; if (this.fige) c = { dx: 0, dy: 0, tx: 0, ty: 0 };
+    this.englue = Math.max(0, (this.englue || 0) - dt); if (this.englue > 0) c = { ...c, dx: c.dx * 0.5, dy: c.dy * 0.5 }; // les pieds dans le riz gluant
     const bouge = Math.hypot(c.dx, c.dy) > 0.05, k = 1 - Math.exp(-(bouge ? LILA.elan : LILA.glisse) * dt); this.vx += (c.dx * s.vitesseLila - this.vx) * k; this.vy += (c.dy * s.vitesseLila - this.vy) * k; deplace(this, dt, this.jeu.salle);
     this.inv = Math.max(0, this.inv - dt); this.mal = Math.max(0, (this.mal || 0) - dt); this.recharge -= dt; this.bisou -= dt;
     if ((c.tx || c.ty) && this.recharge <= 0) this.tire(c);
