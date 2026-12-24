@@ -32,6 +32,11 @@ export const CHINE = {
   reliefs: { 'maison-the': [[166, 210, 68, 22]], grotte: [[46, 128, 40, 14], [426, 144, 40, 14], [58, 252, 34, 12], [418, 254, 42, 14]] },
   // Où poser le cadeau d'une salle de halte, quand le milieu est pris.
   places: { 'maison-the': [322, 204] },
+  // Les gens du décor (voir ../gens.js) : [nom, x, y des pieds, options]
+  gens: {
+    avion: [['hotesse', 434, 176, { rayon: 60 }]], 'maison-the': [['maitre_the', 340, 116]], ruelle: [['vendeur_nouilles', 306, 108]], baie: [['touriste', 330, 114]], rizieres: [['fermiere', 116, 120]], fondue: [['chef_piment', 206, 119]],
+    'marche-nuit': [['vendeur_pandas', 101, 98], ['vendeuse_eventails', 162, 98], ['vendeuse_lampions', 370, 98], ['papi_cerfs', 437, 98]].map(([n, x, y]) => [n, x, y, { store: 52, comptoir: 81, rayon: 50 }]),
+  },
   ambiances: AMBIANCES,
   trouvailles: { escaliers: 'souvenir-telepherique' }, souvenirs: [],
   groupe(etape, fond) { let budget = 4.4 + etape * 2.6; const choix = HABITANTS[fond], g = []; let i = (Math.random() * choix.length) | 0, n = 0; while (budget >= 0.7 && g.length < 6 && n++ < 24) { const t = choix[i++ % choix.length]; if (UN_SEUL.includes(t) && g.includes(t)) continue; g.push(t); budget -= COUT[t]; } return g; },

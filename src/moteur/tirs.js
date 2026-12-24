@@ -9,7 +9,7 @@ export class Tirs {
   constructor(jeu) { this.jeu = jeu; this.amis = []; this.ennemis = []; this.reserve = []; }
   prend(planche, image) { const o = this.reserve.pop() || { im: this.jeu.add.image(0, 0, 'tirs'), om: this.jeu.add.image(0, 0, 'ombre').setAlpha(0.3).setDepth(3) }; o.im.setTexture(planche, image).setVisible(true).setAlpha(1).setRotation(0).clearTint(); o.om.setVisible(true); return o; }
   coeur(x, y, dx, dy, s, o = {}) {
-    const t = this.prend('tirs', o.couleur ?? s.couleur), v = s.vitesse;
+    const t = this.prend(this.jeu.tirsAmis, o.couleur ?? s.couleur), v = s.vitesse;
     Object.assign(t, { x, y, z: o.z ?? 22, vx: dx * v + (o.hx || 0), vy: dy * v + (o.hy || 0), reste: o.portee ?? s.portee, degats: o.degats ?? s.degats, taille: o.taille ?? s.taille, courbe: s.courbe, rebonds: s.rebonds, perce: s.perce, touches: new Set(), t: 0, coul: o.couleur ?? s.couleur });
     this.amis.push(t); return t;
   }

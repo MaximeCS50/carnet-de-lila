@@ -29,7 +29,7 @@ export const MODELES = {
   adulte: { nom: 'Max adulte', yeux: 'doux', oreilles: true, adulte: true, crane: [24, 20.8, 15.4, 13], rond: [25, 14, 13.2, 2.1], bas: { sous: [], sur: [] }, cote: { sous: [], sur: [] } },
 };
 
-const V = { K: '#1d1418', W: '#ffffff', D: '#2f6a3c', G: '#57a653', g: '#aee287' };
+const V = { K: '#1d1418', W: '#ffffff', D: '#17402a', G: '#2b683a', g: '#509757' }; // verts foncés, comme sur les stickers
 const YEUX = {
   grand: ['.KKKK.', 'KKKKKK', 'KWWKKK', 'KWWKDK', 'KKDDGK', '.KGgg.'],
   amande: ['.KKKKK', 'KWWDDK', 'KWGKGK', '.WGgg.'],
@@ -50,20 +50,20 @@ function regard(t, m, e, dir) {
   if (e === 'mal') { t.px(xs[0] + 4, s + 1, CH[0]); t.px(xs[1] + 1, s + 1, CH[0]); }
 }
 function sourire(t, e, cx, y, m) {
-  if (e === 'bisou') { t.rect(cx - 1, y - 1, 2, 3, '#d8606c'); t.px(cx + 1, y, '#f08a94'); }
+  if (e === 'bisou') t.texte(cx - 2, y - 1, ['.RR.', 'RKKr', '.rr.'], { R: '#c4505c', r: '#f08a94', K: '#8a2c3e' }); // petite bouche en rond
   else if (e === 'mal') { t.rect(cx - 2, y, 4, 2, '#6a2230'); t.px(cx - 3, y + 1, C.bouche); }
   else if (e === 'joie') { t.rect(cx - 3, y - 1, 7, 1, '#6a2230'); t.rect(cx - 3, y, 6, 1, '#ffffff'); t.rect(cx - 2, y + 1, 4, 1, '#c4505c'); }
   else if (m.adulte) { t.rect(cx - 2, y, 4, 1, '#96404a'); t.px(cx - 3, y - 1, '#96404a'); t.px(cx + 2, y - 1, '#96404a'); t.rect(cx - 1, y + 1, 2, 1, '#dc9486'); } // vrai sourire
   else { t.rect(cx - 2, y, 4, 1, '#a8505a'); t.px(cx + 2, y - 1, '#a8505a'); t.px(cx + 3, y - 1, C.peau[0]); } // petit sourire en coin
 }
 
-// Barbe courte : rousse et fournie au menton, à peine une ombre sur les joues. La moustache est plus brune.
-const ROUX = ['#6b3c27', '#8d5636', '#aa7048'], BRUN = ['#452a1e', '#6a4130'], VOILE = '#cf9b7c';
-function barbe(t, visage, x0, cx, cote) {
-  const [rx, ry] = cote ? [9.8, 7.2] : [11.2, 7.2], bord = t.forme().si((x, y) => visage.a(x, y) && y >= 27 && ((x + 0.5 - x0) / rx) ** 2 + ((y + 0.5 - 28) / ry) ** 2 > 1);
-  t.ombre(bord, ROUX, { bas: 1, droite: 0, haut: 0, gauche: 0 }); t.peint(bord.copie().si((x, y) => y > 30, 0), VOILE);
-  t.peint(bord.copie().si((x, y) => y < 33 || (x * 5 + y * 3) % 8, 0), ROUX[2]);
-  t.texte(cx - 6, 34, ['MB........BM', 'BBB......BBB'], { M: BRUN[1], B: ROUX[1] }); // le bouc relie la moustache au menton
+// Barbe légère (la version des stickers) : un fin liseré châtain clair le long de la mâchoire, une ombre à peine visible sur les joues.
+const POIL = { e: '#87583f', D: '#916341', Z: '#a7714d', c: '#bd8965', R: '#dfae91', M: '#6a4433' };
+function barbe(t, visage, cx, cote) {
+  const bord = (n) => (x, y) => { for (let i = 1; i <= n; i++) if (!visage.a(x - i, y) || !visage.a(x + i, y)) return true; return false; }, b2 = bord(2), b3 = bord(3);
+  t.peint(t.forme().si((x, y) => visage.a(x, y) && y > 26 && y < 33 && (y > 31 ? b3 : b2)(x, y) && (!cote || x < 24 || y > 28)), POIL.R);
+  if (cote) t.texte(17, 33, ['.DZZ..............ZD', '..DZZZ.R.......R.ZD.', '...DDZZRZ......cRZD.', '.....eDZcZZZZZZcDe..', '.......DDcDDDDDD....'], POIL);
+  else t.texte(13, 33, ['DZZ................ZZD', '.DZZZ.R........R.ZZZD.', '..DDZZRZ......cRZZDD..', '....eDZcZZZZZZZcDe....', '......DDcDDDDDDD......'], POIL);
 }
 
 export function teteMax(n, dir = 'bas', e = 'normal') {
@@ -90,7 +90,7 @@ export function teteMax(n, dir = 'bas', e = 'normal') {
   if (m.ras) { t.peint(t.forme().rect(cote ? 18 : 12, 18, 2, 6), RAS[1]); if (!cote) t.peint(t.forme().rect(34, 18, 2, 6), RAS[1]); }
   if (m.adulte) { // cheveux tirés, barbe courte, moustache
     const o = fx - 24, cx = cote ? 30 : 24; t.peint(t.forme().trait(21 + o, 9, 14 + o, 17).trait(27 + o, 9, 34 + o, 16).dans(crane).sauf(visage), CH[0]); t.peint(t.forme().trait(24 + o, 9, 17 + o, 13).trait(29 + o, 9, 33 + o, 13).dans(crane).sauf(visage), CH[2]);
-    barbe(t, visage, cote ? fx + 1 : fx, cx, cote);
+    barbe(t, visage, cx, cote);
   } else if (m.long) { // longue mèche ondulée, balayée depuis la raie
     const o = fx - 24, tr = (c, ...l) => l.forEach(([x, y, x2, y2, w = 1]) => t.peint(t.forme().trait(x + o, y, x2 + o, y2, w).dans(crane).sauf(visage), c));
     tr(CH[0], [30, 9, 21, 14], [21, 14, 13, 22], [31, 9, 35, 15], [26, 9, 15, 14]); tr(CH[2], [28, 8, 19, 12], [29, 11, 20, 16], [20, 16, 14, 23], [34, 10, 37, 17]);
@@ -98,8 +98,8 @@ export function teteMax(n, dir = 'bas', e = 'normal') {
   } else for (const [x, y, r] of k.sur) { t.peint(t.forme().ovale(x + 0.4, y + 1.6, r, r).dans(visage), C.peau[0]); }
   boucles(t, k.sur); if (m.casquette) casquette(t, dir);
   regard(t, m, e, dir); const cx = cote ? 30 : 24;
-  t.px(cx, 30 + bas, C.peau[0]); t.px(cx + 1, 30 + bas, C.peau[0]); t.px(cx + 1, 29 + bas, C.peau[0]); // nez
-  if (m.adulte) t.texte(cx - 6, 31, ['..mmm..mmm..', '.MMMMMMMMMM.', 'MMm......mMM'], { M: BRUN[0], m: BRUN[1] }); // moustache
+  t.px(cx - 1, 30 + bas, '#ecb39a'); t.px(cx, 30 + bas, C.peau[0]); // tout petit nez
+  if (m.adulte) t.texte(cx - 5, 32, ['.DDMMMMDD.', 'DD......DD'], POIL); // moustache fine
   sourire(t, e, cx, 34 + bas, m); if (e === 'joie' || e === 'bisou' || m.adulte) for (const x of cote ? [21, 22, 36] : (m.adulte ? [13, 14, 34, 35] : [15, 16, 32, 33])) t.px(x, 31 + bas, C.joue + 'aa');
   return t.contour(C.trait);
 }

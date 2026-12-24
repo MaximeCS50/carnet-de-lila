@@ -8,11 +8,10 @@ import { TEXTES } from '../../textes/textes.js';
 const T = TEXTES.retrouvailles;
 
 export const saintMichel = {
-  fond: 'saint-michel', sansNord: true, porteY: 206, bornes: { y0: 134 }, solides: [[46, 256, 32, 18], [436, 256, 32, 18], [125, 130, 12, 10], [379, 130, 12, 10]],
+  fond: 'saint-michel', sansNord: true, porteY: 206, bornes: { y0: 134 }, solides: [[46, 256, 32, 18], [436, 256, 32, 18], [125, 130, 12, 10], [379, 130, 12, 10], [404, 156, 62, 12]],
   monte(s, jeu) { if (!s.data.fait) { s.max = new Pantin(jeu, 'max-adulte', s.ox + 257, s.oy + 158); s.max.regarde('haut'); s.max.boite.setDepth(100 + 158); } },
   entre(s, jeu, premiere) { if (!s.data.fait) { musique('tendre'); if (premiere) jeu.ui.dire(T.indice, null, null, 2.6); } },
   maj(s, jeu, dt) {
-    for (const d of [-1, 1]) if (Math.random() < dt * 7) jeu.effets.eclat(s.ox + 257 + d * (30 + Math.random() * 26), s.oy + 114, { n: 1, image: P.rond, teinte: 0xd8f4ff, z: 6, v: 16, haut: 34, vie: 0.6, taille: 0.6, profondeur: 5 });
     if (s.data.fait) return; s.max.anime(dt, 0); if (Math.hypot(jeu.lila.x - s.max.boite.x, jeu.lila.y - s.max.boite.y) < 62) { s.data.fait = true; new Cine(jeu, 'saint-michel').joue((c) => retrouve(c, s, jeu)).then(() => jeu.gagneMaxAvecPanneau(2)); }
   },
   demonte(s) { s.max?.detruit(); },

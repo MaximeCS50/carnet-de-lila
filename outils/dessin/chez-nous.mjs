@@ -2,8 +2,9 @@
 import { S, Toile, hasard, grain, mosaique, lattes, murs, lumiere, vignette, melange, trame, colleBas } from './decor.mjs';
 import { C } from './couleurs.mjs';
 import { centre, largeur } from './police.mjs';
-import { canape, tableBasse, pouf, lampadaireNoir, etagere, lampeBoule, platine, teleDos } from './scenes.mjs';
-import { monstera, palmier, sansevieria, petiteMonstera, suspendue } from './plantes.mjs';
+import { teleDos } from './scenes.mjs';
+import { salon, soleil } from './notre-salon.mjs';
+import { palmier, sansevieria, petiteMonstera } from './plantes.mjs';
 import { valise } from './accessoires-paris.mjs';
 import { JOUR, FER, FEUILLE, BOIS, ciel, arbre } from './jour.mjs';
 const { L, H, x0, x1, y1 } = S, l = x1 - x0, K = C.trait, T = (a, b) => new Toile(a, b), neuve = () => T(L, H);
@@ -23,26 +24,10 @@ export function teleManette() { const t = teleDos(); t.ombre(t.forme().ovale(132
 
 const chevrons = (t, x, y, a, b, [s, m, c], { w = 22, e = 7, graine = 3 } = {}) => { const al = hasard(graine), tons = Array.from({ length: 997 }, () => al()); for (let j = 0; j < b; j++) for (let i = 0; i < a; i++) { const col = Math.floor(i / w), u = i % w, v = j + (col % 2 ? u : w - u) * 0.8 + 100, n = Math.floor(v / e), r = tons[(col * 97 + n * 31) % 997], k = v - n * e; let p = melange(m, r < 0.5 ? s : c, Math.abs(r - 0.5) * 0.62); if (k < 1) p = melange(p, s, 0.7); else if (k < 2) p = melange(p, c, 0.35); if (u === 0) p = melange(p, s, 0.8); t.px(x + i, y + j, p); } };
 export { chevrons };
-// Le soleil dessine la fenêtre sur le sol : n carreaux penchés.
-export function soleil(t, x, y, w, h, n, pente = -0.42, c = '#fff2c0', force = 0.34) { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const q = i % (w / n); if (q < 4 || Math.abs(j - h * 0.48) < 2) continue; const X = Math.round(x + i + j * pente), Y = y + j; if (X < x0 || X >= x1 || trame(X, Y) > 1.25 - (j / h) * 0.75) continue; const p = t.lit(X, Y); if (p[3]) t.px(X, Y, melange(p, c, force)); } }
+export { soleil };
 
-// ---------- L'appartement ----------
-function cour(t, X, y, w, h) { const v = t.forme().rect(X, y, w, h), al = hasard(51); ciel(t, X, y, w, h, ['#7cc4ec', '#a0daf4', '#c8ecf8', '#eaf8f4']); t.rect(X, y + 15, 100, h - 15, '#f2e4c8'); t.rect(X, y + 12, 101, 4, '#c8785a'); t.rect(X, y + 12, 101, 1, '#f0a884'); t.rect(X + 99, y + 16, 2, h - 16, '#d0bc98');
-  for (const [a, b] of [[10, 23], [36, 23], [62, 23], [10, 43], [36, 43], [62, 43]]) { t.rect(X + a - 1, y + b - 1, 14, 14, '#ffffff'); t.rect(X + a, y + b, 12, 12, '#6aa4c4'); t.peint(t.forme().poly([[X + a, y + b], [X + a + 7, y + b], [X + a, y + b + 8]]), '#c0e4f2'); t.rect(X + a + 6, y + b, 1, 12, '#ffffff'); }
-  for (let i = 0; i < 230; i++) { const a = al(), X2 = X + 76 + a * 28 | 0, Y2 = y + 16 + Math.pow(al(), 0.6) * (h - 18) | 0; if ((X2 - X - 74) * 1.6 + (Y2 - y) < 38) continue; t.rect(X2, Y2, 3, 2, ['#2c6a44', '#4a9450', '#8cc85c'][al() * 3 | 0]); } for (let i = 0; i < 90; i++) t.rect(X + al() * (w - 4) | 0, y + h - 7 + al() * 6 | 0, 4, 2, ['#2c6a44', '#4a9450', '#8cc85c'][al() * 3 | 0]);
-  arbre(t, X + w - 38, y + h, 25, { g: ['#8c2238', '#cc4450', '#ff9482'], tronc: 9, dans: v, trait: '#5a1626', al: hasard(15) }); }
-export function appartement() { const y0 = 88, t = neuve(), sol = t.forme().rect(x0, y0, l, y1 - y0), al = hasard(77), z = { ...S, y0 }; mosaique(t, x0, y0, l, y1 - y0, ['#7a4426', '#a8683c', '#c88a54'], 28);
-  murs(t, { dessus: JOUR, plinthe: ['#8a5a38', '#f4f0e8', '#ffffff'], cote: [PETROLE[0], PETROLE[1]], face: (t, x, y, a, b) => { t.rect(x, y, a, b, '#e8e2d6'); grain(t, x, y, a, b, ['#dcd4c6', '#f4f0e8'], 700); t.rect(x, y, a, 3, '#ffffff'); t.rect(x, y + 3, a, 1, '#c8c0b4'); } }, z);
-  const X = 172, w = 176; t.rect(X - 5, 9, w + 10, 70, '#c8c0b4'); t.rect(X - 4, 10, w + 8, 68, '#ffffff'); cour(t, X, 13, w, 60); for (const q of [1 / 3, 2 / 3]) { t.rect(X + w * q - 2 | 0, 11, 4, 64, '#ffffff'); t.rect(X + w * q + 2 | 0, 11, 1, 64, '#d0c8bc'); } t.rect(X, 13, w, 8, '#dcd4c8'); for (let y = 14; y < 21; y += 3) t.rect(X, y, w, 1, '#b0a898'); t.rect(X - 6, 74, w + 12, 4, '#fbf8f2'); t.rect(X - 6, 78, w + 12, 1, '#a89c8c');
-  for (const x of [163, 342]) { t.ombre(t.forme().rect(x, 11, 15, 74), ['#cfc6bc', '#f8f4ee', '#ffffff'], { bas: 0, droite: 3 }); for (const i of [4, 9]) t.rect(x + i, 15, 1, 70, '#dcd4cc'); } t.rect(156, 8, 208, 2, FER[1]); for (const x of [154, 362]) t.ombre(t.forme().ovale(x + 1, 9, 3, 3), FER, { bas: 1, droite: 1 });
-  // l'affiche aux cent petites images, le portant, l'étagère grise
-  t.rect(48, 13, 56, 66, '#00000022'); t.rect(46, 11, 56, 66, '#141a34'); t.rect(47, 12, 54, 64, '#26305a'); t.rect(53, 16, 28, 3, '#e0b860'); t.rect(53, 21, 18, 1, '#8a94c0'); for (let i = 0; i < 56; i++) { const c = ['#f0803a', '#e86a9a', '#6aa8d8', '#7ab86a', '#f0c84a', '#d84a4a', '#b088d8', '#3e4a78'][al() * 8 | 0], a = 51 + (i % 8) * 6, b = 25 + (i / 8 | 0) * 7; t.rect(a, b, 4, 5, c); if (al() < 0.5) t.rect(a + 1, b + 1, 2, 2, melange(c, '#ffffff', 0.55)); }
-  const ombre = (x, y, a, b) => t.peint(t.forme().ovale(x, y, a, b, 3).dans(sol), '#1a102855');
-  soleil(t, 196, 176, 178, 86, 3); ombre(254, 166, 106, 9); ombre(80, 142, 33, 5); ombre(392, 160, 26, 6); ombre(448, 172, 27, 6);
-  colleBas(t, portant(), 384, 108, false); t.colle(platine(), 48, 72); colleBas(t, lampadaireNoir(), 131, 130); colleBas(t, canape(), 254, 172, false); colleBas(t, monstera(), 394, 162, false); colleBas(t, etagere(), 449, 172, false);
-  lumiere(t, 374, 180, 50, 30, '#ff9a4a', 0.3); colleBas(t, lampeBoule(), 372, 190); lumiere(t, 146, 226, 104, 34, '#58b8ff', 0.4, 5); // le reflet bleu de la télé
-  for (let i = 0; i < 16; i++) { const X2 = x0 + 10 + al() * (l - 20) | 0, Y2 = 200 + al() * 76 | 0; t.rect(X2, Y2, 3, 1, '#f4ead8'); if (al() < 0.4) t.rect(X2 + 1, Y2 + 1, 3, 1, '#e4d4b8'); } // un peu de papier bulle échappé
-  vignette(t, '#0e2a44', 0.5); return t; }
+// ---------- L'appartement : la pièce est dessinée dans notre-salon.mjs ----------
+export const appartement = () => salon({ portant: portant() });
 
 // ---------- Le cabinet de Lila, psychologue ----------
 const VELOURS = ['#a8641c', '#e09a34', '#ffc868'], SAUGE = ['#5f8a78', '#8ab4a0', '#b4d8c4'];
@@ -77,4 +62,4 @@ export function grenier() { const y0 = 84, t = neuve(), al = hasard(14), z = { .
   colleBas(t, malle(), 84, 142); colleBas(t, mannequin(), 446, 160); colleBas(t, grosCarton(46, 30, 'NOËL', true), 440, 266); for (let i = 0; i < 7; i++) t.rect(420 + i * 6, 224 - (i % 3) * 3, 4, 4, ['#f0506a', '#ffd24a', '#5ac08a', '#6ac0ff'][i % 4]); colleBas(t, grosCarton(38, 26, 'PHOTOS'), 76, 270); for (const [x, y, w2, h2, c] of [[44, 176, 30, 40, '#4a7a90'], [58, 190, 26, 30, '#c87a50']]) { t.ombre(t.forme().rect(x, y, w2, h2), OR, { bas: 2, droite: 2 }); t.rect(x + 3, y + 3, w2 - 6, h2 - 6, c); t.peint(t.forme().poly([[x + 3, y + h2 - 3], [x + w2 / 2, y + h2 / 2], [x + w2 - 3, y + h2 - 3]]), melange(c, '#ffffff', 0.3)); }
   t.peint(t.forme().ovale(257, 190, 92, 44), '#3a2c5444'); t.peint(t.forme().ovale(257, 186, 92, 44), (x, y) => { const d = Math.hypot((x + 0.5 - 257) / 92, (y + 0.5 - 186) / 44); return d > 0.93 ? '#f0d8a0' : d > 0.84 ? '#3a4a80' : d > 0.8 ? '#f0d8a0' : (Math.floor(d * 14) % 2 ? '#5468a8' : '#6478b8'); }); grain(t, x0, y0, l, y1 - y0, ['#fff0d033', '#2c181233'], 1500, al); vignette(t, '#140a10', 0.6); return t; }
 export const CHEZ_NOUS = { appartement, cabinet, grenier };
-export const MEUBLES = { 'carton-livres': () => grosCarton(48, 30, 'LIVRES'), 'carton-cuisine': () => grosCarton(54, 32, 'CUISINE', true), 'pile-cartons': pileCartons, raclette, 'valise-affiche': valiseAffiche, tele: teleManette, divan, fauteuil, 'gueridon-psy': gueridonPsy };
+export const MEUBLES = { 'carton-livres': () => grosCarton(48, 30, 'LIVRES'), 'carton-cuisine': () => grosCarton(54, 32, 'CUISINE', true), 'pile-cartons': pileCartons, raclette, 'valise-affiche': valiseAffiche, tele: teleManette, 'plante-salon': petiteMonstera, divan, fauteuil, 'gueridon-psy': gueridonPsy };

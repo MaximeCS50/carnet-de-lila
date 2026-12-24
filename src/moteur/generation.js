@@ -3,7 +3,10 @@ export const SENS = { haut: [0, -1], bas: [0, 1], gauche: [-1, 0], droite: [1, 0
 export const INVERSE = { haut: 'bas', bas: 'haut', gauche: 'droite', droite: 'gauche' };
 const cle = (x, y) => `${x},${y}`, melange = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-export function genere(etage) { for (let i = 0; i < 3000; i++) { const s = essai(etage); if (s) return s; } throw new Error('étage impossible à générer'); }
+// Beaucoup de lieux refusent une porte en haut ? Le chemin part alors plus souvent sur les côtés.
+const cotes = (e) => { const o = melange(Object.keys(SENS)), debout = (s) => s === 'haut' || s === 'bas'; return e.sansHaut?.length > 3 && Math.random() < 0.6 ? o.sort((a, b) => debout(a) - debout(b)) : o; };
+
+export function genere(etage) { for (let i = 0; i < 20000; i++) { const s = essai(etage); if (s) return s; } throw new Error('étage impossible à générer'); }
 function essai(etage) {
   const salles = [], g = new Map(), sansNord = (t) => etage.lieux[t]?.sansNord;
   const libre = (x, y) => !g.has(cle(x, y)), voisines = (x, y) => Object.values(SENS).filter(([a, b]) => g.has(cle(x + a, y + b))).length;
@@ -14,11 +17,11 @@ function essai(etage) {
   const permis = (a, typeB, sens, fondB) => !interdit(a.type, sens, a.fond) && !interdit(typeB, INVERSE[sens], fondB) && !(etage.lieux[typeB]?.boss && sens !== 'haut'); // on entre toujours chez un boss par le bas
   let cur = pose(0, 0, etage.chemin[0], 0), partie = 0, lieux = 0; cur.partie = 0;
   for (let i = 1; i < etage.chemin.length; i++) {
-    const type = etage.chemin[i], fond = type === 'combat' ? etage.parcours?.[lieux++] : undefined, opt = melange(Object.keys(SENS)).filter((s) => { const x = cur.gx + SENS[s][0], y = cur.gy + SENS[s][1]; return libre(x, y) && voisines(x, y) === 1 && permis(cur, type, s, fond); });
+    const type = etage.chemin[i], fond = type === 'combat' ? etage.parcours?.[lieux++] : undefined, opt = cotes(etage).filter((s) => { const x = cur.gx + SENS[s][0], y = cur.gy + SENS[s][1]; return libre(x, y) && voisines(x, y) === 1 && permis(cur, type, s, fond); });
     if (!opt.length) return null; const n = pose(cur.gx + SENS[opt[0]][0], cur.gy + SENS[opt[0]][1], type, i / (etage.chemin.length - 1)); if (fond) n.fond = fond; relie(cur, n, opt[0], type === 'boss' ? 'boss' : 'normale'); cur = n; if (etage.jalons?.includes(type)) partie++; n.partie = partie;
   }
   for (const type of etage.annexes) {
-    const choix = melange(salles.filter((s) => s.type === 'combat')).flatMap((s) => melange(Object.keys(SENS)).map((d) => [s, d])).find(([s, d]) => { const x = s.gx + SENS[d][0], y = s.gy + SENS[d][1]; return libre(x, y) && voisines(x, y) === 1 && permis(s, type, d); });
+    const choix = melange(salles.filter((s) => s.type === 'combat')).flatMap((s) => cotes(etage).map((d) => [s, d])).find(([s, d]) => { const x = s.gx + SENS[d][0], y = s.gy + SENS[d][1]; return libre(x, y) && voisines(x, y) === 1 && permis(s, type, d); });
     if (!choix) return null; const [s, d] = choix, n = pose(s.gx + SENS[d][0], s.gy + SENS[d][1], type, s.etape); n.annexe = true; n.partie = s.partie; relie(s, n, d, type === 'bonus' ? 'bonus' : 'normale');
   }
   // Passage secret : la case libre qui touche le plus de salles ordinaires. Il ne relie jamais deux moments
@@ -28,7 +31,8 @@ function essai(etage) {
   // Décor, plan et ennemis de chaque salle ordinaire
   const plans = melange(etage.plans), pris = {}; let ip = 0, avant = '';
   if (etage.parcours && !voyage(salles.filter((s) => s.type === 'combat' && !s.annexe), etage)) return null;
-  if (etage.tour && !visite(salles.filter((s) => !etage.lieux[s.type]), etage)) return null;
+  if (etage.dernier) salles.filter((s) => s.type === 'combat' && !s.annexe).at(-1).fond = etage.dernier; // toujours le même lieu juste avant le boss
+  if (etage.tour && !visite(salles.filter((s) => !etage.lieux[s.type] && !s.fond), etage)) return null;
   for (const s of salles) {
     const lieu = etage.lieux[s.type]; if (lieu) { s.fond = Array.isArray(lieu.fond) ? lieu.fond[(pris[s.type] = (pris[s.type] ?? -1) + 1) % lieu.fond.length] : lieu.fond; continue; }
     if (!s.fond) { const f = etage.fonds(s.etape, s.annexe).filter((n, _, t) => n !== avant || t.length === 1); s.fond = avant = f[(Math.random() * f.length) | 0]; } s.plan = plans[ip++ % plans.length]; s.groupe = etage.groupe(s.etape, s.fond, s);
@@ -37,7 +41,8 @@ function essai(etage) {
 }
 // Étages où l'on se promène : chaque salle est un lieu différent. « sansHaut » : lieux dont le paysage serait caché par une porte.
 function visite(salles, etage) {
-  for (let i = 0; i < 60; i++) { const f = melange(etage.tour); if (salles.every((s, k) => f[k] && !(s.portes.haut && etage.sansHaut?.includes(f[k])))) { salles.forEach((s, k) => { s.fond = f[k]; }); return true; } }
+  const sur = etage.toujours || [], autres = etage.tour.filter((n) => !sur.includes(n)); // « toujours » : les lieux qu'on veut voir à chaque partie
+  for (let i = 0; i < 60; i++) { const f = melange([...sur, ...melange(autres)].slice(0, salles.length)); if (salles.every((s, k) => f[k] && !(s.portes.haut && etage.sansHaut?.includes(f[k])))) { salles.forEach((s, k) => { s.fond = f[k]; }); return true; } }
   return false;
 }
 // Étage 4 : les villes se suivent toujours dans le même ordre, le long du chemin.

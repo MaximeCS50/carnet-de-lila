@@ -1,67 +1,14 @@
-// Fonds de salles de l'étage 2 : Paris, les retrouvailles et le master de psychologie.
-import { S, Toile, hasard, lattes, mosaique, grain, murs, lumiere, vignette, colleBas, melange, trame } from './decor.mjs';
-import { ecris, centre } from './police.mjs';
-import { C } from './couleurs.mjs';
+// Étage 2 : les pavés de Paris, la chambre de Lila et la salle de soutenance. Les autres lieux : paris-rue, paris-fontaine, paris-dehors et paris-dedans.
+import { S, Toile, hasard, lattes, mosaique, murs, lumiere, vignette, colleBas, melange, trame } from './decor.mjs';
+import { centre } from './police.mjs';
 import * as A from './accessoires-livry.mjs';
 import { studio } from './chambre.mjs';
-import { LIVRES, platane, boiteLivres } from './accessoires-paris.mjs';
-const { L, H, x0, y0, x1, y1, cx } = S, l = x1 - x0, h = y1 - y0, K = C.trait;
-export const NUIT = ['#141830', '#1e2442', '#303860'], PIERRE = ['#a08c78', '#d8c4a4', '#f0e0c4'], BOIS = ['#4a2a1e', '#7a4a30', '#a87048'], ZINC = ['#4a5470', '#6a7694', '#94a0bc'];
+const { L, H, x0, y0, x1, y1, cx } = S, l = x1 - x0, h = y1 - y0;
+export const NUIT = ['#141830', '#1e2442', '#303860'], PIERRE = ['#a08c78', '#d8c4a4', '#f0e0c4'], BOIS = ['#4a2a1e', '#7a4a30', '#a87048'];
 const neuve = () => new Toile(L, H);
 
 // Petits pavés parisiens posés en arcs
 export const paves = (t, x, y, a, b, [s, m, c], al = hasard(31)) => { t.rect(x, y, a, b, s); for (let j = 0; j < b; j += 8) for (let i = -12; i < a; i += 11) { const X = x + i + ((j / 8) % 2) * 5, Y = y + j + Math.round(Math.sin((X - x) / 27) * 3), v = al(), col = melange(m, v < 0.5 ? s : c, Math.abs(v - 0.5) * 0.6); for (let q = 0; q < 7; q++) for (let p = 0; p < 10; p++) { const PX = X + p, PY = Y + q; if (PX < x || PY < y || PX >= x + a || PY >= y + b || ((p === 0 || p === 9) && (q === 0 || q === 6))) continue; t.px(PX, PY, q === 0 ? melange(col, c, 0.6) : q === 6 ? melange(col, s, 0.5) : col); } } };
-// Façade d'immeuble haussmannien : fenêtres hautes, balcons noirs, toit de zinc
-export const immeuble = (t, x, y, a, b, al = hasard(50)) => { t.rect(x, y, a, b, PIERRE[1]); for (let j = 6; j < b; j += 7) t.rect(x, y + j, a, 1, PIERRE[0] + '66'); for (let i = 8; i + 14 < a; i += 26) for (let j = 5; j + 20 < b + 8; j += 34) { t.rect(x + i - 2, y + j - 2, 18, 25, PIERRE[2]); t.rect(x + i, y + j, 14, 22, '#3a3c5c'); if (al() < 0.55) { t.rect(x + i + 1, y + j + 1, 12, 20, '#ffd888'); t.rect(x + i + 1, y + j + 1, 4, 20, '#ffeec0'); } t.rect(x + i + 6, y + j, 2, 22, '#f0e8dc'); t.rect(x + i, y + j + 10, 14, 1, '#f0e8dc'); t.rect(x + i - 3, y + j + 15, 20, 1, '#22202c'); for (let k = 0; k < 20; k += 2) t.rect(x + i - 3 + k, y + j + 16, 1, 6, '#22202c'); t.rect(x + i - 3, y + j + 22, 20, 1, '#22202c'); } };
-export const reverbere = (t, x, y) => { t.ombre(t.forme().rect(x - 1, y - 74, 4, 72), ['#16301f', '#2a5038', '#4a7a5a'], { bas: 0, droite: 1 }); t.ombre(t.forme().rect(x - 4, y - 8, 10, 8), ['#16301f', '#2a5038', '#4a7a5a']); t.ombre(t.forme().poly([[x - 6, y - 90], [x + 8, y - 90], [x + 5, y - 74], [x - 3, y - 74]]), ['#e0a040', '#ffe098', '#fff8d8']); t.ombre(t.forme().poly([[x - 8, y - 90], [x + 1, y - 98], [x + 10, y - 90]]), ['#16301f', '#2a5038', '#4a7a5a']); };
-
-export function rue() { const t = neuve(); paves(t, x0, y0, l, h, ['#3c3e54', '#646880', '#8a90a6']);
-  t.rect(x0, y0, l, 26, '#8c8890'); grain(t, x0, y0, l, 26, ['#7c7882', '#a09ca2'], 700); t.rect(x0, y0 + 26, l, 3, '#b8b2b4'); t.rect(x0, y0 + 29, l, 2, '#2c2c40'); for (let x = 60; x < 470; x += 37) t.rect(x, y0, 1, 26, '#76727c');
-  murs(t, { dessus: NUIT, plinthe: ['#5a4a48', '#8a7668', '#b8a488'], cote: ['#8a7664', '#b8a080'], face: (t, x, y, a, b) => { t.rect(x, y, a, b, PIERRE[1]);
-    [['#8a2c3e', '#c04a58', 'Boulangerie'], ['#1c4a5a', '#2f7a8a', 'Librairie'], ['#3a5a34', '#5e8a4c', 'Fleurs']].forEach(([s, c, n], i) => { const X = x + 8 + i * 152 + (i > 0 ? 0 : 0), w = i === 1 ? 118 : 130; t.rect(X, y, w, b, s); t.rect(X, y, w, 10, c); centre(t, n, X + w / 2, y + 2, '#fff0d0'); for (let k = 0; k < w; k += 10) { t.rect(X + k, y + 10, Math.min(5, w - k), 6, '#fff4e4'); t.rect(X + k + 5, y + 10, Math.max(0, Math.min(5, w - k - 5)), 6, c); } t.rect(X + 5, y + 17, w - 34, b - 17, '#ffd890'); t.rect(X + w - 24, y + 17, 17, b - 17, '#ffeec0'); t.rect(X + w - 9, y + 26, 1, 3, '#3a2a2c');
-      const al = hasard(60 + i); for (let k = 0; k < (w - 42) / 7; k++) { const X2 = X + 9 + k * 7; if (i === 0) t.ombre(t.forme().ovale(X2 + 2, y + 27 + (k % 2) * 3, 3, 2), ['#a8641c', '#d8903c', '#ffc878']); else if (i === 1) t.rect(X2, y + 22 + (k % 3), 5, 12, LIVRES[al() * 8 | 0]); else { t.rect(X2 + 1, y + 27, 1, 7, '#3c7a4c'); t.rect(X2, y + 23 + (k % 2) * 2, 4, 4, ['#f7a8b8', '#ffe08a', '#c8a8ff', '#ff7a8a'][k % 4]); } } }); } });
-  for (const x of [76, 226, 376]) lumiere(t, x + 20, 58, 74, 46, '#ffd890', 0.36); lumiere(t, cx, 170, 210, 110, '#a8b0e8', 0.16); vignette(t, '#0c0e20'); return t; }
-
-export const ciel = (t, x, y, a, b) => { for (let j = 0; j < b; j++) t.rect(x, y + j, a, 1, melange('#38386c', '#f0a088', j / b)); };
-export function quai() { const t = neuve(); paves(t, x0, y0, l, h, ['#5a5460', '#8a8290', '#b0a8b2'], hasard(9));
-  murs(t, { dessus: NUIT, plinthe: ['#6a6060', '#a89c94', '#d8ccc0'], cote: ['#8a8078', '#b4a89c'], face: (t, x, y, a, b) => { ciel(t, x, y, a, b); const al = hasard(16); // les toits, une cathédrale, la tour au loin
-    for (let i = 0; i < a; i += 20) { const n = 7 + al() * 8 | 0; t.rect(x + i, y + b - 9 - n, Math.min(19, a - i), n + 3, '#3a3458'); t.rect(x + Math.min(i + 4, a - 3), y + b - 12 - n, 3, 3, '#3a3458'); for (let k = 0; k < 4; k++) if (al() < 0.6 && i + 16 < a) t.rect(x + i + 3 + k * 4, y + b - 6 - n + (k % 2) * 3, 2, 2, '#ffd878'); }
-    for (const X of [196, 216]) { t.rect(X, y + 5, 12, b - 10, '#2c2848'); t.rect(X + 3, y + 9, 2, 8, '#ffd878'); t.rect(X + 7, y + 9, 2, 8, '#ffd878'); } t.rect(208, y + 14, 8, b - 20, '#2c2848'); t.peint(t.forme().ovale(212, y + 18, 3, 3), '#ff9a8a'); t.peint(t.forme().poly([[404, y + b - 8], [412, y + 1], [420, y + b - 8]]).sauf(t.forme().ovale(412, y + b - 7, 4, 5)), '#2c2848'); t.rect(406, y + 17, 12, 1, '#ffd878'); t.px(412, y, '#fff3c0');
-    t.rect(x, y + b - 9, a, 9, '#5a6494'); for (let i = 0; i < 40; i++) t.rect(x + al() * a | 0, y + b - 8 + (al() * 4 | 0), 6 + al() * 9 | 0, 1, al() < 0.5 ? '#f0a898' : '#8a90c0'); t.rect(x, y + b - 4, a, 4, '#a89c94'); } });
-  t.rect(x0, y0, l, 5, '#b8aca0'); t.rect(x0, y0, l, 1, '#e8dcd0'); t.rect(x0, y0 + 5, l, 2, '#4a4450'); for (const X of [70, 112, 352, 394, 436]) colleBas(t, boiteLivres(), X, 66); 
-  const al = hasard(3); for (let i = 0; i < 30; i++) { const x = x0 + al() * l | 0, y = y0 + 30 + al() * (h - 34) | 0; t.rect(x, y, 3, 2, ['#c4633c', '#e8a83c', '#a8843c'][al() * 3 | 0]); } lumiere(t, cx, 140, 230, 130, '#ffb090', 0.26); vignette(t, '#141028'); return t; }
-
-export function metro() { const t = neuve(); t.rect(x0, y0, l, h, '#6e6a74'); grain(t, x0, y0, l, h, ['#5e5a66', '#807c86', '#94909a', '#54505c'], 7000); for (let y = y0 + 34; y < y1; y += 34) t.rect(x0, y, l, 1, '#5a5662'); for (let x = x0 + 34; x < x1; x += 34) t.rect(x, y0, 1, h, '#5a5662');
-  t.rect(x0, y1 - 26, l, 7, '#e8c040'); for (let x = x0 + 2; x < x1; x += 5) t.rect(x, y1 - 24, 2, 3, '#b08a1c'); t.rect(x0, y1 - 12, l, 2, '#fff4dc');
-  const carreaux = (t, x, y, a, b) => { t.rect(x, y, a, b, '#c8d0d4'); for (let j = 0; j < b; j += 6) for (let i = -((j / 6) % 2) * 6; i < a; i += 12) { const X = Math.max(x, x + i), w = Math.min(x + a, x + i + 11) - X; t.rect(X, y + j, w, 5, '#f4f4ee'); t.rect(X, y + j, w, 1, '#ffffff'); t.rect(X, y + j + 4, w, 1, '#d8dcdc'); } };
-  murs(t, { dessus: ['#1a1826', '#262438', '#38364e'], plinthe: ['#2a4a58', '#3f7082', '#6aa0b0'], cote: ['#c0c8cc', '#e8eae6'], face: (t, x, y, a, b) => { carreaux(t, x, y, a, b); for (const [X, w, s] of [[160, 66, 'SORTIE'], [286, 56, 'MÉTRO']]) { t.rect(X, y + 5, w, 18, '#ffffff'); t.rect(X + 2, y + 7, w - 4, 14, '#1c3a7a'); centre(t, s, X + w / 2, y + 10, '#ffffff'); }
-    [[52, '#e86a5a', 'EXPO'], [104, '#3a8a9a', 'CIRQUE'], [350, '#e0a03c', 'THÉÂTRE'], [414, '#7a4a9a', 'JAZZ']].forEach(([X, c, s]) => { t.rect(X, y + 2, 46, 29, '#8a5a34'); t.rect(X + 2, y + 4, 42, 25, c); t.peint(t.forme().ovale(X + 23, y + 20, 11, 7), '#ffffff44'); centre(t, s, X + 23, y + 7, '#fff8ee'); }); } });
-  for (const x of [110, 257, 404]) { t.rect(x - 26, 6, 52, 3, '#fffbe8'); lumiere(t, x, 66, 110, 90, '#fff4d0', 0.28); } vignette(t, '#0a0a16', 0.7); return t; }
-
-export function cafe() { const t = neuve(); for (let y = 0; y < h; y += 17) for (let x = 0; x < l; x += 17) { const n = ((x + y) / 17) % 2, c = n ? ['#443e4c', '#5a5262', '#6e6578'] : ['#b4a898', '#d8cbb8', '#ece2d2']; for (let j = 0; j < 17; j++) for (let i = 0; i < 17; i++) if (x + i < l && y + j < h) t.px(x0 + x + i, y0 + y + j, j === 16 || i === 16 ? c[0] : j === 0 || i === 0 ? c[2] : c[1]); }
-  murs(t, { dessus: ['#1e1218', '#301c26', '#4a2c3a'], plinthe: ['#4a2418', '#7e4228', '#b06a40'], cote: ['#5a2c24', '#84443a'], face: (t, x, y, a, b) => { t.rect(x, y, a, b, '#7a3a34'); for (let X = 46; X < 460; X += 72) { if (X > 100 && X < 230) continue; t.rect(X, y + 1, 58, 18, '#c89a4c'); for (let j = 0; j < 14; j++) t.rect(X + 2, y + 3 + j, 54, 1, melange('#8aa0b8', '#e0d0b8', j / 14)); t.peint(t.forme().trait(X + 8, y + 15, X + 18, y + 4).trait(X + 12, y + 15, X + 22, y + 4), '#ffffff99'); }
-    t.rect(124, y, 98, 30, '#1c1a20'); t.rect(124, y, 98, 1, '#c89a4c'); t.rect(124, y + 29, 98, 1, '#c89a4c'); ecris(t, 'Café', 132, y + 4, '#fff4e0'); ecris(t, 'Café crème', 132, y + 12, '#fff4e0'); ecris(t, 'Tarte du jour', 132, y + 20, '#ffd0a0'); t.texte(208, y + 5, ['..W...', '...W..', '..W...', 'WWWWW.', 'WWWWWW', 'WWWWWW', '.WWW..'], { W: '#ffe0a0' }); t.rect(x, y + 21, 86, 12, '#a82c3a'); t.rect(x + a - 170, y + 21, 170, 12, '#a82c3a'); for (let i = 0; i < 170; i += 17) for (const X of [x, x + a - 170]) { if (X === x && i > 80) continue; t.rect(X + i, y + 21, 1, 12, '#741c2a'); t.rect(X + i + 1, y + 21, 15, 1, '#dc5a64'); t.px(X + i + 8, y + 27, '#ffd878'); } } });
-  for (const x of [110, 257, 404]) { t.ombre(t.forme().ovale(x, 8, 9, 6), ['#e0a040', '#ffe098', '#fff8d8']); lumiere(t, x, 70, 110, 100, '#ffd080', 0.34); } vignette(t, '#1a0c14'); return t; }
-
-// La place : la grande fontaine dans son arc, les immeubles autour, le soir qui tombe.
-export function saintMichel() { const t = neuve(); paves(t, x0, y0, l, h, ['#4c4860', '#7a7690', '#a4a0b8'], hasard(13));
-  murs(t, { dessus: NUIT, plinthe: ['#6a6060', '#a89c94', '#d8ccc0'], cote: ['#8a7664', '#b8a080'], face: (t, x, y, a, b) => ciel(t, x, y, a, b) });
-  for (let y = 9; y < 60; y++) t.rect(x0, y, l, 1, melange('#38386c', '#f0a088', (y - 9) / 50));
-  for (const [X, w] of [[x0, 132], [x1 - 132, 132]]) { t.peint(t.forme().poly([[X, 34], [X + 6, 18], [X + w - 6, 18], [X + w, 34]]), ZINC[1]); for (let i = 10; i < w; i += 10) t.rect(X + i, 20, 1, 14, ZINC[0]); for (const i of [22, 62, 102]) { t.rect(X + i - 5, 22, 12, 12, PIERRE[1]); t.rect(X + i - 3, 24, 8, 9, '#ffd888'); } t.rect(X, 33, w, 2, PIERRE[2]); immeuble(t, X, 35, w, 66, hasard(X)); t.rect(X, 98, w, 4, '#5a4a48'); }
-  t.rect(x0, 102, l, 6, '#160c2044');
-  // l'arc de triomphe de pierre
-  const a0 = 172, w = 170; t.ombre(t.forme().rect(a0, 18, w, 92), PIERRE, { bas: 0, droite: 4, haut: 2, gauche: 2 }); t.ombre(t.forme().rect(a0 - 5, 16, w + 10, 5), PIERRE, { bas: 1 }); t.ombre(t.forme().poly([[a0 + 16, 16], [a0 + w - 16, 16], [a0 + w - 40, 5], [a0 + 40, 5]]), PIERRE, { bas: 0, droite: 2 }); t.peint(t.forme().ovale(cx, 11, 13, 4), PIERRE[0]); for (const y of [30, 92]) { t.rect(a0, y, w, 2, PIERRE[2]); t.rect(a0, y + 2, w, 1, PIERRE[0]); }
-  for (const X of [180, 200, 304, 324]) { t.ombre(t.forme().rect(X, 38, 11, 54), ['#8a4a44', '#c47a68', '#eaa890'], { bas: 0, droite: 3 }); t.ombre(t.forme().rect(X - 2, 34, 15, 5), PIERRE); t.ombre(t.forme().rect(X - 2, 88, 15, 5), PIERRE); t.ombre(t.forme().ovale(X + 5.5, 26, 3.5, 5), ['#3c5a50', '#5a8070', '#8ab0a0']); }
-  const niche = t.forme().rect(220, 48, 74, 54).ovale(257, 50, 37, 26); t.peint(niche, '#5a4a5c'); t.peint(niche.copie().sauf(t.forme().rect(224, 48, 66, 60).ovale(257, 51, 33, 23)), PIERRE[2]);
-  const br = ['#2c4a44', '#4a7a6c', '#86b8a4']; t.ombre(t.forme().poly([[232, 88], [282, 88], [276, 76], [264, 72], [248, 74]]), ['#6a5e64', '#948890', '#bcb0b4'], { bas: 2, droite: 2 }); // le rocher et la statue de bronze
-  t.ombre(t.forme().ovale(246, 75, 11, 4).trait(238, 74, 232, 80, 3), ['#24383a', '#3c5a58', '#5c8078']); t.ombre(t.forme().poly([[250, 46], [234, 34], [238, 54], [250, 58]]).poly([[262, 46], [278, 34], [274, 54], [262, 58]]), br, { bas: 1, droite: 2 }); t.ombre(t.forme().trait(253, 60, 250, 73, 4).trait(259, 60, 263, 72, 4).rect(251, 46, 11, 16), br, { bas: 1, droite: 2 }); t.ombre(t.forme().ovale(256.5, 41, 4.5, 5), br); t.peint(t.forme().trait(262, 48, 270, 38, 2), br[1]); t.peint(t.forme().trait(270, 40, 266, 26), '#f0e8c0');
-  // les bassins et l'eau
-  const eau = ['#3a6a94', '#6aa8cc', '#d8f4ff']; for (const [y, r] of [[92, 34], [101, 48], [111, 64]]) { t.ombre(t.forme().ovale(cx, y, r + 4, 7, 3), PIERRE, { bas: 3, droite: 2 }); t.peint(t.forme().ovale(cx, y - 1, r, 4.4, 3), eau[1]); for (let i = -r + 6; i < r - 4; i += 7) { t.rect(cx + i, y - 1 + (i & 1), 4, 1, eau[2]); if (y < 110) t.rect(cx + i, y + 3, 2, 6, '#c8ecffcc'); } }
-  for (const s of [-1, 1]) { const X = cx + s * 66; t.ombre(t.forme().ovale(X, 112, 13, 5, 3), PIERRE); t.ombre(t.forme().ovale(X, 103, 9, 6).ovale(X - s * 7, 97, 5, 4), br, { bas: 2, droite: 2 }); t.ombre(t.forme().poly([[X + s * 2, 100], [X + s * 13, 88], [X + s * 10, 104]]), br); t.px(X - s * 8, 96, '#ffe08a'); for (let i = 0; i < 12; i++) t.rect(X - s * (12 + i), 98 + (i * i) / 14 | 0, 1, 2, '#d8f4ff'); }
-  t.ombre(t.forme().ovale(cx, 119, 90, 8, 4).sauf(t.forme().rect(0, 0, L, 117)), PIERRE, { bas: 3 }); t.peint(t.forme().ovale(cx, 129, 98, 5), '#160c2044');
-  for (const X of [62, 452]) colleBas(t, platane(), X, 272); for (const X of [130, 384]) { reverbere(t, X, 138); } for (const X of [60, 420]) { t.rect(X, 108, 34, 3, '#2a5038'); t.rect(X, 114, 34, 3, '#2a5038'); }
-  for (const X of [130, 384]) lumiere(t, X, 56, 74, 74, '#ffd878', 0.42); lumiere(t, cx, 100, 120, 70, '#a8e0ff', 0.24); lumiere(t, cx, 210, 220, 90, '#ffb890', 0.26); vignette(t, '#100e24', 0.7); return t; }
-
 // La salle de soutenance : boiseries, estrade, grandes fenêtres. Le bureau et le jury sont posés par-dessus.
 export function salleJury() { const t = neuve(); mosaique(t, x0, y0, l, h, ['#4a2a22', '#7a4834', '#9c6648'], 28);
   murs(t, { dessus: ['#1c1216', '#2c1c22', '#46303a'], plinthe: BOIS, cote: ['#4a2c20', '#6a4230'], face: (t, x, y, a, b) => t.rect(x, y, a, b, BOIS[1]) });
@@ -74,5 +21,4 @@ export function salleJury() { const t = neuve(); mosaique(t, x0, y0, l, h, ['#4a
   for (const X of [92, 422]) t.peint(t.forme().poly([[X - 34, 138], [X + 34, 138], [X + 50, 240], [X - 50, 240]]).si((x, y) => trame(x, y) < (y - 138) / 100, 0), '#fff0c855');
   for (const X of [52, 462]) colleBas(t, A.pot(), X, 276); lumiere(t, cx, 110, 190, 80, '#ffe0a0', 0.3); vignette(t, '#12080e', 0.5); return t; }
 
-export const FONDS2 = { rue, quai, metro, cafe, 'saint-michel': saintMichel, studio, jury: salleJury };
-export const FONDS = FONDS2;
+export const FONDS2 = { studio, jury: salleJury };

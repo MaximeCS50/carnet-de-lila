@@ -5,7 +5,7 @@ import { son } from '../../audio/sons.js';
 import { TEXTES } from '../../textes/textes.js';
 import { partie } from '../../moteur/sauvegarde.js';
 import { poseRegards, majRegards } from '../regards.js';
-import { vapeur } from './ambiances.js';
+import { vapeur } from '../vivant.js';
 const TH = TEXTES.maisonThe, TM = TEXTES.marche, TABLE = [200, 240];
 // Les étals : [x, y de l'étincelle, x, y où se placer, distance]
 const ETALS = { pandas: [76, 40, 76, 116, 26], eventails: [162, 44, 162, 116, 26], lampions: [354, 40, 354, 116, 26], cerfsvolants: [438, 40, 438, 116, 26] };

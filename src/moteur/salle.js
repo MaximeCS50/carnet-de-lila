@@ -5,6 +5,8 @@ import { creeEnnemi } from '../ennemis/base.js';
 import { son } from '../audio/sons.js';
 import { apaise, musique } from '../audio/musique.js';
 import { partie } from './sauvegarde.js';
+import { poseGens } from '../etages/gens.js';
+import { poseMosaique } from '../etages/invaders.js';
 const GENRES = { normale: 0, boss: 1, bonus: 2, secrete: 3 };
 const au = (a) => a[(Math.random() * a.length) | 0];
 
@@ -16,13 +18,13 @@ export class Salle {
     const b = { x0: SALLE.x0, y0: this.haut, x1: SALLE.x1, y1: SALLE.y1, ...this.lieu.bornes }; this.bornes = { x0: this.ox + b.x0, x1: this.ox + b.x1, y0: this.oy + b.y0, y1: this.oy + b.y1 }; this.porteY = this.lieu.porteY ? this.oy + this.lieu.porteY : this.cy;
     this.garde(jeu.add.image(this.ox, this.oy, `fond-${data.fond}`).setOrigin(0).setDepth(0));
     [...(this.lieu.solides || []), ...(jeu.etage.reliefs?.[data.fond] || [])].forEach(([x, y, l, h]) => this.solides.push({ x: this.ox + x, y: this.oy + y, l, h }));
-    for (const [s, p] of Object.entries(data.portes)) this.poseporte(s, p); this.posePlan(); this.meuble(); data.ramasse.forEach((r) => this.lache(r.type, r.x, r.y, false)); data.ramasse = [];
+    for (const [s, p] of Object.entries(data.portes)) this.poseporte(s, p); this.posePlan(); this.meuble(); this.gens = poseGens(this, jeu, jeu.etage.gens?.[data.fond]); this.mosaique = poseMosaique(this, jeu); data.ramasse.forEach((r) => this.lache(r.type, r.x, r.y, false)); data.ramasse = [];
     if (data.objet) this.poseObjet(data.objet); this.lieu.monte?.(this, jeu); this.ambiance = jeu.etage.ambiances?.[data.fond]; this.ambiance?.monte?.(this, jeu);
   }
   // Meubles et décors posés à la main dans un lieu : [image, x, y du bas]
   meuble() { for (const [n, x, y] of this.jeu.etage.meubles?.[this.data.fond] || []) this.garde(this.jeu.add.image(this.ox + x, this.oy + y, n).setOrigin(0.5, 1).setDepth(100 + y)); }
   // Ce qui bouge dans le paysage, même pendant les scènes (voir ambiances.js de l'étage).
-  anime(dt) { this.ta = (this.ta || 0) + dt; this.ambiance?.maj?.(this, this.jeu, dt); }
+  anime(dt) { this.ta = (this.ta || 0) + dt; this.ambiance?.maj?.(this, this.jeu, dt); for (const g of this.gens) g.maj(dt); this.mosaique?.maj(dt); }
   garde(o) { this.choses.push(o); return o; }
   // ---- portes ----
   lieuPorte(s) { return { haut: [this.ox + SALLE.cx, this.oy + this.haut + 2], bas: [this.ox + SALLE.cx, this.oy + 280], gauche: [this.ox + 18, this.porteY], droite: [this.ox + 496, this.porteY] }[s]; }
@@ -89,6 +91,6 @@ export class Salle {
     const o = this.objet; if (o) { o.im.y = o.y - 9 + Math.sin(this.t * 3) * 2; if (Math.random() < dt * 5) effets.eclat(o.x, o.y, { n: 1, image: P.etoile, teinte: 0xfff3a8, z: 26, v: 26, haut: 20, grav: 10, taille: 0.67 }); if (Math.hypot(l.x - o.x, l.y - o.y) < 23 && this.jeu.mode === 'jeu') { this.objet = null; this.data.objet = null; this.data.pris = true; o.im.destroy(); this.jeu.prendObjet(o.nom); } }
     this.lieu.maj?.(this, this.jeu, dt);
   }
-  detruit() { this.data.ramasse = this.ramassables.map(({ type, x, y }) => ({ type, x, y })); this.ennemis.forEach((e) => e.detruit()); this.choses.forEach((c) => { this.jeu.tweens.killTweensOf(c); c.destroy(); }); this.lieu.demonte?.(this); }
+  detruit() { this.gens.forEach((g) => g.tait()); this.data.ramasse = this.ramassables.map(({ type, x, y }) => ({ type, x, y })); this.ennemis.forEach((e) => e.detruit()); this.choses.forEach((c) => { this.jeu.tweens.killTweensOf(c); c.destroy(); }); this.lieu.demonte?.(this); }
 }
 export { au as auHasard };

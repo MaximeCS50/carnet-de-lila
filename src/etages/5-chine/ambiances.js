@@ -2,19 +2,9 @@
 // Pour chaque décor : monte(s, jeu) pose les images une fois, maj(s, jeu, dt) les anime.
 import { P } from '../../moteur/effets.js';
 import { son } from '../../audio/sons.js';
+import { G, D, R, au, parfois, pose, lueur, respire, vapeur, passe } from '../vivant.js';
 import { radeau } from './radeau.js';
 import { feuArtifice } from './marmite.js';
-const G = 29, D = 485; // bords de la fenêtre où l'on voit le paysage
-const R = (a, b) => a + Math.random() * (b - a), au = (a) => a[(Math.random() * a.length) | 0], parfois = (dt, parSeconde) => Math.random() < dt * parSeconde;
-const pose = (s, jeu, n, x, y, p = 1, i = 0) => s.garde(jeu.add.image(s.ox + x, s.oy + y, n, i).setDepth(p));
-// Une lampe ou un néon : une lueur qui s'ajoute à l'image.
-export const lueur = (s, jeu, x, y, c, e = 1, a = 0.4, p = 1.4) => { const l = pose(s, jeu, 'lueur', x, y, p).setTint(c).setScale(e).setBlendMode('ADD').setAlpha(a); l.a0 = a; l.k = Math.random() * 6; return l; };
-export const respire = (ls, t, v = 2, force = 0.25) => ls.forEach((l) => l.setAlpha(l.a0 * (1 + Math.sin(t * v + l.k) * force)));
-// Vapeur qui monte derrière les personnages.
-export const vapeur = (s, jeu, x, y, o = {}) => jeu.effets.eclat(s.ox + x + R(-3, 3), s.oy + y, { n: 1, image: P.fumee, teinte: 0xfff4e8, z: 0, v: 5, haut: 15, grav: -6, vie: 1.7, taille: 0.6, alpha: 0.42, profondeur: 1.6, ...o });
-// Fait passer une image devant le paysage, coupée net aux bords de la fenêtre.
-function passe(s, im, x) { const g = x - im.width * im.originX, a = Math.max(0, G - g), b = Math.min(im.width, D - g); im.setVisible(b > a).setX(s.ox + x); if (b > a) im.setCrop(a, 0, b - a, im.height); }
-
 // Les formes dessinées par les drones lumineux de Shenzhen (36 points chacune).
 const N = 36, LETTRES = { L: ['#...', '#...', '#...', '#...', '####'], I: ['#', '#', '#', '#', '#'], A: ['.##.', '#..#', '####', '#..#', '#..#'], M: ['#...#', '##.##', '#.#.#', '#...#', '#...#'], X: ['#..#', '#..#', '.##.', '#..#', '#..#'] };
 function ecrit(mot, pas = 7) { const p = []; let x = 0; for (const c of mot) { const g = LETTRES[c]; g.forEach((l, j) => [...l].forEach((q, i) => { if (q === '#') p.push([x + i * pas, j * pas]); })); x += g[0].length * pas + pas; } const l = x - pas * 2; return p.map(([a, b]) => [a - l / 2, b - pas * 2]); }

@@ -194,6 +194,30 @@ export const TEXTES = {
     fatigue: [`Hum… un verre d'eau.`, `Où est ma page…`, `Une seconde…`], protege: [`D'abord mes collègues.`, `Chacun son tour.`], reponses: [`Bien vu !`, `Répondu !`, `Et toc !`],
     convaincu: [`Bon. C'est excellent, je l'avoue.`, `D'accord, d'accord. Validé !`], notes: [`18/20 !`, `17/20 !`], seul: `Alors, voyons ça entre nous.`,
     fin: [`Le jury s'est mis d'accord.`, `Et ce n'est pas tous les jours.`, `Mention très bien. Félicitations, Lila !`] },
+  // Les mosaïques à flasher au téléphone, dans Paris (étages 2 et 3) : phrases, album et noms.
+  mosaiques: {
+    premiere: `Un petit envahisseur en mosaïque ! Il y en a d'autres, bien cachés dans Paris.`,
+    max: [`Encore un ! T'as un radar.`, `Je ne l'avais même pas vu.`, `On fait tout Paris pour les trouver ?`, `Attends… Ça y est, flashé !`, `Celui-là est presque aussi beau que toi.`],
+    bravo: `Paris est à toi !`, bravo2: `Tu as flashé les seize mosaïques.`, bravo3: `Tes cœurs deviennent des envahisseurs`,
+    album: `Mosaïques de Paris`, points: `points`, reste: (n) => (n > 1 ? `Il t'en reste ${n} à trouver.` : n ? `Plus qu'une à trouver !` : `Tu les as toutes. Reine de Paris !`), retour: `Retour`,
+    noms: { rue: `Le béret`, quai: `La péniche`, metro: `La rame`, montmartre: `Le chat noir`, jardin: `La fleur`, 'saint-michel': `Le cœur`, universite: `La diplômée`, cave: `La chauve-souris`, champ: `La tour`, canal: `Le canard`, marche: `La fraise`, passage: `Le robot`, toits: `La soucoupe`, musee: `L'envahisseuse`, magasin: `La lampe`, grenier: `Nous deux` },
+  },
+  // Les gens qu'on croise : un mot chacun, dit une seule fois quand la salle est calme. { décor: { personne: phrase } }
+  gens: {
+    // Paris, la première fois
+    rue: { garcon: `Un café ? Dans cinq minutes. Ou dix.`, parisienne: `À Paris, regarde bien les murs. Ils ont des secrets.`, monsieur_baguette: `La deuxième, c'est pour la route.` },
+    quai: { bouquiniste: `Celui-ci finit bien. J'ai vérifié.` }, metro: { accordeoniste: `Encore une, et je descends à la prochaine.`, etudiante: `Il arrive dans deux minutes. Depuis dix minutes.` },
+    cafe: { garcon: `Installez-vous. Enfin, si vous trouvez une chaise.` }, bistrot: { chef: `Le secret ? Du beurre. Et après, un peu de beurre.` }, boulangerie: { boulangere: `Bien cuite ou pas trop cuite ?`, boulanger: `Attention, les baguettes sont nerveuses ce matin.` },
+    montmartre: { peintre: `Ne bouge plus… Voilà ! Tu as bougé.` }, jardin: { dame_chien: `Il adore les pigeons. Eux, moins.` }, universite: { etudiante: `Respire. Ça va bien se passer. Je crois.` }, fleuriste: { fleuriste: `Celui-là est pour toi. Je ne dirai pas de qui.` }, 'saint-michel': { accordeoniste: `Ici, tout le monde attend quelqu'un. C'est ma place préférée.` },
+    // Paris, l'emménagement
+    marche: { maraicher: `Les tomates ? Très fraîches. Un peu trop.`, maraichere: `Goûte ! Mais fais attention, elles roulent.`, poissonniere: `Il est frais, mon poisson ! Il m'a pincée, même.` }, puces: { brocanteur: `Tout a une histoire, ici. Même la poussière.` }, fromagerie: { fromager: `Celui qui sent le plus fort est le plus gentil.` },
+    passage: { chapeliere: `Celui-là vous attendait. Depuis 1920.` }, magasin: { vendeur_meubles: `La sortie ? Suivez les flèches. Courage.` }, champ: { dame_chien: `Il veut juste dire bonjour. À tout le monde.` }, canal: { accordeoniste: `Une petite valse, pour les amoureux ?` },
+    // Bangkok
+    kraprao: { cuisinier: `Moyen piquant, c'est déjà beaucoup.` }, superette: { caissier: `Vous revoilà ! Des toasts, comme hier ?` }, plantes: { jardiniere: `Celle-ci ne mord pas. Les autres, si.` }, animaux: { animalier: `Il répète tout. Faites attention à vos secrets.` }, arun: { moine: `Marchez doucement. Le reste vient tout seul.` }, palais: { touriste: `Il fait chaud, non ? Il fait chaud. Non ?` },
+    yaowarat: { mamie_thai: `Vous êtes trop maigres. Mangez.`, cuisinier: `Assis, assis ! C'est prêt.` }, cuisine: { cuisinier: `Kra pao ? Je savais. Je vous reconnais.`, vendeur_brochettes: `Une achetée, une… achetée.`, mamie_thai: `Mangue et riz gluant. Le meilleur dessert du monde.`, vendeuse_jus: `Avec beaucoup de glace. Beaucoup.` },
+    // Chine
+    ruelle: { vendeur_nouilles: `Il pleut des néons, ce soir. Un bol ?` }, baie: { touriste: `Tiens, encore vous !` }, rizieres: { fermiere: `Mille marches. Je les fais avant le petit-déjeuner.` }, fondue: { chef_piment: `Pas piquant ? Ça veut dire quoi, « pas piquant » ?` },
+  },
   jc: { nom: `JC`, titre: `le boss d'Antonin et Pierre Magne`, complet: `JC le boss d'Antonin et Pierre Magne`, cadeau: `Tiens, un cœur avant de commencer.`,
     intro: [`Alors, on vient jouer dans MON salon ?`, `Essuie tes pieds, je viens de laver le carrelage.`], cris: [`Han !`, `Prends ça !`, `Et une droite !`], sol: [`TREMBLEMENT !`, `Et HOP !`], fatigue: [`Pfff… pfff…`, `Deux… secondes…`, `Point de côté…`], colere: `Bon, là, j'enlève les gants !`,
     fin: [`Pfiou… Respect, petite.`, `Bon. Prends soin d'elle, le frisé.`] },
