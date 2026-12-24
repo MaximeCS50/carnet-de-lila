@@ -43,7 +43,7 @@ export class Lila {
     if (this.inv > 0 || this.fige || this.jeu.mode !== 'jeu' || this.vie <= 0) return false; const { effets, ui } = this.jeu;
     if (this.bouclier > 0) { this.bouclier--; son('bouclier'); effets.eclat(this.x, this.y, { n: 12, image: P.etoile, teinte: 0x8ad0f0 }); } else { this.vie -= n; son('aie'); this.jeu.surBlessure(); }
     this.inv = LILA.invincible; this.mal = 0.45; effets.arret(0.09); effets.secousse(3, 180); effets.eclat(this.x, this.y, { n: 8, image: P.coeur, teinte: [0xff6a8a, 0xffc0cc], z: 26 }); ui.coeurs(); ui.rougit();
-    if (source) { const d = Math.hypot(this.x - source.x, this.y - source.y) || 1; this.vx += ((this.x - source.x) / d) * 190; this.vy += ((this.y - source.y) / d) * 190; }
+    if (source && Number.isFinite(source.x + source.y)) { const d = Math.hypot(this.x - source.x, this.y - source.y) || 1; this.vx += ((this.x - source.x) / d) * 190; this.vy += ((this.y - source.y) / d) * 190; }
     if (this.vie <= 0) this.jeu.perdu(); return true;
   }
   tire(c) {
@@ -56,6 +56,7 @@ export class Lila {
     const s = this.s; if (this.fige) c = { dx: 0, dy: 0, tx: 0, ty: 0 };
     this.englue = Math.max(0, (this.englue || 0) - dt); if (this.englue > 0) c = { ...c, dx: c.dx * 0.5, dy: c.dy * 0.5 }; // les pieds dans le riz gluant
     const bouge = Math.hypot(c.dx, c.dy) > 0.05, k = 1 - Math.exp(-(bouge ? LILA.elan : LILA.glisse) * dt); this.vx += (c.dx * s.vitesseLila - this.vx) * k; this.vy += (c.dy * s.vitesseLila - this.vy) * k; deplace(this, dt, this.jeu.salle);
+    if (Number.isFinite(this.x + this.y + this.vx + this.vy)) this.sur = [this.x, this.y]; else { [this.x, this.y] = this.sur || [this.jeu.salle.ox + SALLE.cx, this.jeu.salle.cy]; this.vx = this.vy = 0; } // filet : un calcul faux la remet à sa dernière place
     this.inv = Math.max(0, this.inv - dt); this.mal = Math.max(0, (this.mal || 0) - dt); this.recharge -= dt; this.bisou -= dt;
     if ((c.tx || c.ty) && this.recharge <= 0) this.tire(c);
     const v = Math.hypot(this.vx, this.vy), dc = v < 14 ? 'bas' : Math.abs(this.vx) > Math.abs(this.vy) ? (this.vx > 0 ? 'droite' : 'gauche') : this.vy > 0 ? 'bas' : 'haut', dt2 = c.tx ? (c.tx > 0 ? 'droite' : 'gauche') : c.ty ? (c.ty > 0 ? 'bas' : 'haut') : dc, p = this.pantin;
