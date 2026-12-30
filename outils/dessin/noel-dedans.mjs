@@ -84,7 +84,7 @@ export function atelier() {
   refletsSol(t, y0, [[78, 40, '#7ac4dc', 60], [190, 24, '#ffb060', 60], [257, 30, '#ffe0a0', 80], [322, 24, '#ffb060', 60], [420, 40, '#ff8a7a', 60]], 0.35); for (const X of [92, 257, 420]) lumiere(t, X, 160, 110, 80, '#ffd890', 0.26, 5); return finit(t, y0, { ombre: '#200818', force: 0.6 });
 }
 
-// ---------- La tour du vieux chapeau ----------
+// ---------- La tour du Choixpeau ----------
 export function tour() {
   const t = neuve(), y0 = HAUT_DEDANS.tour, al = hasard(78), P = ['#2c2a5a', '#484684', '#7472b4']; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const u = x - cx, v = (y - 200) * 1.9, d = Math.hypot(u, v), an = d / 30 | 0, n = Math.max(6, an * 8), a = (Math.atan2(v, u) / 6.2832 + 1) * n + an * 0.5, h = Math.sin((a | 0) * 12.9 + an * 78.2) * 43758.5, q = h - Math.floor(h); t.px(x, y, d % 30 < 1.4 || (a % 1) * d * 6.28 / n < 1.6 ? '#1c1a40' : melange('#3e3c74', '#5a5894', q)); }
   // le grand cercle des quatre maisons

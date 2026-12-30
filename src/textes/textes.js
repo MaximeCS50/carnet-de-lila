@@ -232,11 +232,12 @@ export const TEXTES = {
     boule: `La boule qu'on avait choisie ensemble, le jour de l'emménagement.`, lila2: `Un sapin… à accrocher sur le sapin.`, max3: `Je sais. On était très fatigués.`, lila3: `Je l'adore. Porte-moi, c'est trop haut.`,
     lila4: `Elle est de travers.`, max4: `Le sapin aussi. C'est une équipe.`, lila5: `Comme nous.`, fin: `Depuis, c'est toujours elle qu'on accroche en premier.`,
   },
-  // La tour du vieux chapeau
+  // La tour du Choixpeau (vrais noms gardés exprès, à la demande de Maxime)
   chapeau: {
-    chapeau1: `ZZZ… Hein ? Quoi ? Encore des clients ?`, lila1: `Max. Le chapeau parle.`, chapeau2: `Le chapeau RÉPARTIT, mademoiselle. Approchez. Et pas de laque.`,
-    chapeau3: `Hmm… Du courage. De la patience… BEAUCOUP de patience.`, lila2: `C'est à cause de lui.`, chapeau4: `Je vois ça. Aucun doute, ce sera…`, maison: `LA MAISON DU PLAID !`,
-    chapeau5: `Voyons, voyons… C'est vide.`, max1: `Pardon ?!`, chapeau6: `Ah, non. Il y a une chanson, une idée de sandwich…`, chapeau7: `…Et elle. Partout, partout, elle. Bon.`, maison2: `MÊME MAISON ! AU SUIVANT !`, apres: `J'avais aussi une idée de dessert.`,
+    chapeau1: `ZZZ… pas Serpentard… Hein ? Encore des Moldus ?`, lila1: `Max. MAX. C'est le Choixpeau.`,
+    chapeau2: `Hmm… Loyale. Gourmande. Et patiente… TRÈS patiente.`, lila2: `Ça, c'est à cause de lui.`, maison: `POUFSOUFFLE !`, lila3: `La maison à côté des cuisines ? PARFAIT.`,
+    max1: `Pas Serpentard, pas Serpentard, pas Serpentard…`, chapeau3: `Courageux ? Non. Rusé ? Non plus. Studieux ? HA HA HA !`, chapeau4: `Bon. Il faut bien le mettre quelque part…`, maison2: `POUDLARD !`,
+    lila4: `Mais… Poudlard, c'est toute l'école.`, chapeau5: `Voilà. Qu'ils se débrouillent avec.`, apres: `J'ai eu TOUTE l'école. Jalouse ?`,
   },
   // La bataille de boules de neige
   bataille: {

@@ -1,4 +1,4 @@
-// Les haltes de Noël : la tour du vieux chapeau, le jardin aux boules de neige et l'igloo du père Noël (salle secrète).
+// Les haltes de Noël : la tour du Choixpeau, le jardin aux boules de neige et l'igloo du père Noël (salle secrète).
 import { Cine } from '../../moteur/cinematique.js';
 import { P } from '../../moteur/effets.js';
 import { texte } from '../../moteur/images.js';
@@ -7,7 +7,7 @@ import { TEXTES } from '../../textes/textes.js';
 const TC = TEXTES.chapeau, TB = TEXTES.bataille;
 const joueUneFois = (s, jeu, id, rayon, scene, fin) => { if (s.data.fait || jeu.mode !== 'jeu' || Math.hypot(jeu.lila.x - s.rdv.x, (jeu.lila.y - s.rdv.y) * 1.2) > rayon) return; s.data.fait = true; new Cine(jeu, id).joue((c) => scene(c, s, jeu)).then(() => { jeu.cortege.oublie(); s.lache('coeur', s.ox + 160, s.oy + 236); if (fin) jeu.max?.raconte(fin, 3); }); };
 
-// ---------- La tour du vieux chapeau : il dit à chacun quelle est sa maison ----------
+// ---------- La tour du Choixpeau : il envoie chacun dans sa maison ----------
 const TABOURET = [257, 184], POSE = TABOURET[1] - 20;
 export const tour = {
   monte(s, jeu) { const pose = (n, x, y, i = 0) => s.garde(jeu.add.image(s.ox + x, s.oy + y, n, i).setOrigin(0.5, 1).setDepth(100 + TABOURET[1])); pose('meuble-tabouret', ...TABOURET); s.chapeau = pose('meuble-chapeau', TABOURET[0], POSE).setDepth(101 + TABOURET[1]); s.solides.push({ x: s.ox + 236, y: s.oy + 166, l: 42, h: 18 }); if (!s.data.fait) s.rdv = { x: s.ox + 257, y: s.oy + 212 }; },
@@ -16,10 +16,15 @@ export const tour = {
 async function repartit(c, s, jeu) {
   const l = jeu.lila, L = l.pantin, m = jeu.max, M = m?.pantin, h = s.chapeau, f = jeu.effets, X = s.ox, Y = s.oy, va = (p, x, y, t) => c.marche(p, X + x, Y + y, t); let parle = false; c.anims.add(() => { if (parle) h.setFrame(Math.floor(s.ta * 7) % 2 ? 2 : 1); });
   const dit = async (t, apres = 1) => { parle = true; await c.dire(t, 'chapeau'); parle = false; h.setFrame(apres); }, sur = (p) => { h.setDepth(2000); son('souffle'); return c.bouge(h, { x: p.boite.x, y: p.boite.y - 40, scale: 0.8 }, 0.6, 'Back.out'); };
-  const maison = async (t, p) => { h.setFrame(3); son('fanfare'); f.secousse(1.6, 260); f.eclat(p.boite.x, p.boite.y, { n: 34, image: [P.papier, P.etoile], teinte: [0xffd24a, 0xff6a7a, 0x7ad0ff, 0x9aee8a], z: 70, v: 130, haut: 120, vie: 1.3, profondeur: 2100 }); const g = texte(jeu, X + 257, Y + 92, t, { k: 2.4, teinte: 0xffe9a8 }).setDepth(3000), q = g.scaleX; g.setScale(q * 0.3); p.expression('joie'); await c.bouge(g, { scaleX: q, scaleY: q }, 0.35, 'Back.out'); await c.attendre(1.3); await c.bouge(g, { alpha: 0 }, 0.25); g.destroy(); p.expression('normal'); };
-  c.camera(X + 257, Y + 152, 1.55, 0.9); await Promise.all([va(L, 226, 214, 0.6), M && va(M, 290, 214, 0.7)]); L.regarde('haut'); M?.regarde('haut'); await c.attendre(0.4); son('papier'); h.setFrame(1); await c.attendre(0.6); await dit(TC.chapeau1); await c.dire(TC.lila1, 'lila-adulte'); await dit(TC.chapeau2);
-  L.regarde('bas'); await sur(L); h.setFrame(4); son('sort'); await c.attendre(0.5); await dit(TC.chapeau3, 4); await c.dire(TC.lila2, 'lila-adulte'); await dit(TC.chapeau4); await maison(TC.maison, L);
-  if (M) { M.regarde('bas'); await sur(M); h.setFrame(4); son('sort'); await c.attendre(0.7); await dit(TC.chapeau5, 4); M.expression('mal'); await c.dire(TC.max1, 'max-adulte'); M.expression('normal'); await dit(TC.chapeau6, 4); await dit(TC.chapeau7); await maison(TC.maison2, M); }
+  // Il crie le nom : la bannière tombe, l'écharpe s'enroule. n : 0 Poufsouffle, 1 Poudlard ; cote : où tombe la bannière
+  const maison = async (t, p, n, cote) => {
+    const teintes = n ? [0xb8243a, 0xf4c02c, 0x2c4ca8, 0x1f7a4c] : [0xf4c02c, 0xffe88a, 0x28242e]; h.setFrame(3); son('fanfare'); f.secousse(2, 300); f.eclat(p.boite.x, p.boite.y, { n: 36, image: [P.papier, P.etoile], teinte: teintes, z: 70, v: 140, haut: 120, vie: 1.3, profondeur: 2100 });
+    const b = s.garde(jeu.add.image(X + 257 + cote * 112, Y - 40, 'meuble-banniere-maison', n).setOrigin(0.5, 0).setDepth(1990)); c.bouge(b, { y: Y + 60 }, 0.5, 'Bounce.out'); const e = s.garde(jeu.add.image(0, -21, 'meuble-echarpe-maison', n).setScale(1.5, 0.2)); p.boite.addAt(e, 2); c.bouge(e, { scaleX: 1, scaleY: 1 }, 0.3, 'Back.out');
+    const g = texte(jeu, X + 257 - cote * 8, Y + 78, t, { k: 3, teinte: n ? 0xffffff : 0xffd84a }).setDepth(3000), q = g.scaleX; g.setScale(q * 0.3); p.expression(n ? 'mal' : 'joie'); await c.bouge(g, { scaleX: q, scaleY: q }, 0.35, 'Back.out'); await c.attendre(1.4); c.bouge(b, { y: Y - 110 }, 0.4, 'Back.in').then(() => b.setVisible(false)); await c.bouge(g, { alpha: 0 }, 0.25); g.destroy(); h.setFrame(1);
+  };
+  c.camera(X + 257, Y + 148, 1.45, 0.9); await Promise.all([va(L, 226, 214, 0.6), M && va(M, 290, 214, 0.7)]); L.regarde('haut'); M?.regarde('haut'); await c.attendre(0.3); son('zzz'); await dit(TC.chapeau1, 1); await c.dire(TC.lila1, 'lila-adulte');
+  L.regarde('bas'); await sur(L); h.setFrame(4); son('sort'); await c.attendre(0.4); await dit(TC.chapeau2, 4); await c.dire(TC.lila2, 'lila-adulte'); await c.attendre(0.3); await maison(TC.maison, L, 0, 1); await c.dire(TC.lila3, 'lila-adulte'); L.expression('normal');
+  if (M) { M.regarde('bas').expression('cligne'); await sur(M); h.setFrame(4); son('sort'); await c.dire(TC.max1, 'max-adulte'); M.expression('normal'); await dit(TC.chapeau3, 4); await dit(TC.chapeau4, 4); await c.attendre(0.5); await maison(TC.maison2, M, 1, -1); L.regarde('droite'); await c.dire(TC.lila4, 'lila-adulte'); await dit(TC.chapeau5); }
   son('souffle'); await c.bouge(h, { x: X + TABOURET[0], y: Y + POSE, scale: 1 }, 0.6, 'Sine.inOut'); h.setDepth(101 + TABOURET[1]).setFrame(0); L.expression('normal'); M?.expression('normal'); l.x = X + 226; l.y = Y + 214; if (m) { m.x = X + 290; m.y = Y + 214; }
 }
 
