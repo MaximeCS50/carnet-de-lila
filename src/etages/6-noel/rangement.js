@@ -25,7 +25,8 @@ export const rangement = {
   fond: 'rangement', sansNord: true, porteY: 192, solides: [[374, 128, 100, 14], [266, 128, 106, 14], [62, 252, 54, 26], [124, 254, 74, 26], [360, 240, 90, 38]],
   monte(s, jeu) {
     const pose = (n, x, y, d = y, i = 0) => s.garde(jeu.add.image(s.ox + x, s.oy + y, n, i).setOrigin(0.5, 1).setDepth(d ? 100 + d : 1.2)), fait = s.data.fait;
-    pose('meuble-lit-chat', 238, 158, 150); pose('meuble-panier-linge', 88, 276); pose('meuble-coffre-deco', 160, 278); pose('meuble-fauteuil-arriere', ...FAUTEUIL, 240); pose('meuble-fauteuil-avant', ...FAUTEUIL); s.placard = pose('meuble-placard', ...PLACARD, 138, fait ? 3 : 0);
+    pose('meuble-lit-chat', 238, 158, 150); s.caches = [pose('meuble-panier-linge', 88, 276), pose('meuble-coffre-deco', 160, 278), pose('meuble-fauteuil-arriere', ...FAUTEUIL, 240), pose('meuble-fauteuil-avant', ...FAUTEUIL)].map((m) => [m.x - m.width / 2, m.y - m.height, m.x + m.width / 2, m.y]); // les meubles derrière lesquels rien ne doit disparaître
+    s.placard = pose('meuble-placard', ...PLACARD, 138, fait ? 3 : 0);
     s.trucs = CHOSES.map(([nom, px, py, d, vx, vy]) => { const im = pose(`bazar-${nom}`, px, py, d, 1).setVisible(!!fait); return { nom, im, h: im.height, px: s.ox + px, py: s.oy + py, d: d ? 100 + d : 1.3, vx: s.ox + vx, vy: s.oy + vy, x: s.ox + px, y: s.oy + py, range: !!fait }; });
     s.cal = pose('meuble-calendrier', ...CLOU, 0).setDepth(1.4).setVisible(!!fait); s.cases = CASES.map(([x, y]) => s.garde(jeu.add.image(s.ox + x, s.oy + y, 'meuble-case-avent', 1).setOrigin(0).setDepth(1.5).setVisible(!!fait)));
     if (fait) pose('meuble-curry-dort', 238, 154, 152, 1);
@@ -51,6 +52,16 @@ function enBazar(s, jeu) {
   s.placard.setFrame(2).setAngle(0).setScale(1); for (const o of s.trucs) pose(o, o.vx, o.vy); const l = jeu.lila; l.x = s.ox + LILA[0]; l.y = s.oy + LILA[1]; l.vx = l.vy = 0; l.place(); l.pantin.regarde('gauche').expression('normal').pose(null); if (jeu.max) { allonge(s, jeu.max.pantin); jeu.max.pantin.expression('normal'); }
 }
 const pose = (o, x, y) => { o.x = x; o.y = y; o.range = false; o.im.setVisible(true).setFrame(0).setPosition(x, y).setAngle(0).setScale(1).setDepth(100 + y - o.im.scene.salle.oy); };
+
+// La place que prend un objet posé en (x, y), et la part de lui que recouvre une autre boîte (0 à 1)
+const boite = (o, x = o.x, y = o.y) => (o.max ? [x - 66, y - 26, x + 6, y + 12] : [x - o.im.width / 2, y - o.h, x + o.im.width / 2, y]);
+const couvre = (a, b) => (Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]))) / Math.min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]));
+// Où retombe un objet lâché : l'endroit du sol le plus proche où on le voit bien, jamais derrière un meuble, derrière Lila, ni sur un autre objet.
+function placeAuSol(s, jeu, o, x, y) {
+  const l = jeu.lila, M = !o.max && !s.trucs.some((q) => q.max && q.range) && jeu.max?.pantin.boite, murs = [...s.caches, ...s.trucs.filter((q) => q !== o && q.range && q.d > 300).map((q) => boite(q, q.px, q.py)), [l.x - 18, l.y - 66, l.x + 18, l.y]], autres = s.trucs.filter((q) => q !== o && !q.max && !q.range).map((q) => boite(q)); if (M) autres.push(boite({ max: true }, M.x, M.y));
+  let mieux = [x, y], cout = Infinity; for (let py = s.oy + 166; py <= s.oy + 274; py += 6) for (let px = s.ox + 56; px <= s.ox + 458; px += 6) { const b = boite(o, px, py); let c = Math.hypot(px - x, py - y); for (const m of murs) c += couvre(b, m) * 4000; for (const q of autres) c += Math.max(0, couvre(b, q) - 0.12) * 1500; if (c < cout) { cout = c; mieux = [px, py]; } }
+  return mieux;
+}
 
 // ---------- 2. Le rangement ----------
 function joue(s, jeu) {
@@ -81,7 +92,7 @@ function joue(s, jeu) {
     const o = tenu; if (!o) return; tenu = null; idle = 0; const [cx, cy] = milieu(o), bx = o.px, by = o.py - o.h / 2, d = Math.min(Math.hypot(cx - bx, cy - by), doigt ? Math.hypot(doigt.x - bx, doigt.y - by) : 1e9);
     if (d < TOLERANCE + (o.max ? 16 : 0)) return depose(o); if (Math.hypot(doigt.x - o.depart[0], doigt.y - o.depart[1]) < 8) o.montre = 1.6; // une simple touche : on montre où ça va
     // Raté : il retombe là où il est, sur le sol
-    const x = Math.max(s.ox + 56, Math.min(s.ox + 458, o.x)), y = Math.max(s.oy + 166, Math.min(s.oy + 274, o.y + 12)); o.vole = true; if (o.max) M.pose(null); va(o, { x, y }, 180 + Math.abs(y - o.y) * 1.2, 'Bounce.out').then(() => { o.vole = false; o.im.setDepth(100 + y - s.oy); if (o.max) { M.expression('normal'); parle(T.tombe, 1.8); } }); jeu.tweens.add({ targets: o.im, scale: 1, angle: o.max ? -90 : 0, duration: 200 }); son('ploc'); f.eclat(x, y, { n: 4, image: P.fumee, teinte: 0xe8d8c8, taille: 0.5, z: 2, v: 40, haut: 16 });
+    const [x, y] = placeAuSol(s, jeu, o, o.x, o.y + 12); o.vole = true; if (o.max) M.pose(null); va(o, { x, y }, 180 + Math.hypot(x - o.x, y - o.y) * 1.2, 'Bounce.out').then(() => { o.vole = false; o.im.setDepth(100 + y - s.oy); if (o.max) { M.expression('normal'); parle(T.tombe, 1.8); } }); jeu.tweens.add({ targets: o.im, scale: 1, angle: o.max ? -90 : 0, duration: 200 }); son('ploc'); f.eclat(x, y, { n: 4, image: P.fumee, teinte: 0xe8d8c8, taille: 0.5, z: 2, v: 40, haut: 16 });
   }
   function depose(o, vite) {
     o.vole = true; if (o.ghost) o.ghost.setAlpha(0); if (o.max) { M.ombre.setVisible(false); M.pose(null).regarde('bas').expression('normal'); } if (o.chat) o.im.setTexture('meuble-curry-dort', 0);
@@ -99,7 +110,7 @@ function joue(s, jeu) {
   async function curry() {
     const im = s.garde(jeu.add.image(s.ox + 20, s.oy + 200, 'curry').setOrigin(0.5, 1).setDepth(1600)), trotte = jeu.tweens.add({ targets: im, scaleY: { from: 1, to: 0.9 }, yoyo: true, repeat: -1, duration: 90 }), bond = async (x, y, ms, haut = 40) => { const x0 = im.x, y0 = im.y, k = { t: 0 }; im.setFlipX(x < x0); await new Promise((ok) => jeu.tweens.add({ targets: k, t: 1, duration: ms, ease: 'Linear', onUpdate: () => im.setPosition(x0 + (x - x0) * k.t, y0 + (y - y0) * k.t - Math.sin(k.t * Math.PI) * haut), onComplete: ok })); im.setPosition(x, y); };
     son('chat'); im.setFlipX(false); await va(im, { x: s.ox + 120 }, 500, 'Linear'); const o = FRAGILES.map((n) => s.trucs.find((q) => q.nom === n && q.range)).find(Boolean); trotte.stop(); im.setScale(1);
-    if (o) { son('galop'); await bond(o.px - 26, o.py, 420, 46); son('ploc'); im.setFlipX(false); await attends(450); parle(T.chat1, 1.7); await attends(850); for (let i = 0; i < 2; i++) { await va(im, { x: o.px - 20 }, 90); await va(im, { x: o.px - 26 }, 120); o.im.x = o.px + 3 + i * 3; son('coco'); await attends(240); } Object.assign(o, { range: false, vole: true }); compteur(); const x = o.px + (o.px > s.ox + 200 ? 10 : 34), y = s.oy + 190; son('glisse'); jeu.tweens.add({ targets: o.im, angle: 200, duration: 380 }); o.im.setDepth(1500); await va(o, { x, y }, 400, 'Quad.in'); son('casse'); f.secousse(2, 160); pose(o, x, y); o.vole = false; f.eclat(x, y, { n: 8, image: P.fumee, teinte: 0xe8d8c8, z: 4, v: 70 }); parle(T.chat2, 2.2); await attends(500); }
+    if (o) { son('galop'); await bond(o.px - 26, o.py, 420, 46); son('ploc'); im.setFlipX(false); await attends(450); parle(T.chat1, 1.7); await attends(850); for (let i = 0; i < 2; i++) { await va(im, { x: o.px - 20 }, 90); await va(im, { x: o.px - 26 }, 120); o.im.x = o.px + 3 + i * 3; son('coco'); await attends(240); } Object.assign(o, { range: false, vole: true }); compteur(); const [x, y] = placeAuSol(s, jeu, o, o.px + (o.px > s.ox + 200 ? 10 : 34), s.oy + 190); son('glisse'); jeu.tweens.add({ targets: o.im, angle: 200, duration: 380 }); o.im.setDepth(1500); await va(o, { x, y }, 400, 'Quad.in'); son('casse'); f.secousse(2, 160); pose(o, x, y); o.vole = false; f.eclat(x, y, { n: 8, image: P.fumee, teinte: 0xe8d8c8, z: 4, v: 70 }); parle(T.chat2, 2.2); await attends(500); }
     son('galop'); await bond(s.ox + 194, s.oy + 236, 460, 30); son('ploc'); im.setDepth(100 + 236); const q = { nom: 'curry', chat: true, im, h: 30, px: s.ox + 238, py: s.oy + 155, d: 100 + 152, x: im.x, y: im.y }; s.trucs.push(q); chat = q; compteur(); if (range() === s.trucs.length) suite(range());
   }
   // Déjà fait une autre fois : le bouton « Passer » range tout, à toute vitesse
@@ -112,7 +123,7 @@ function joue(s, jeu) {
     ombre.setAlpha(tenu ? 0.25 : 0); if (tenu) ombre.setPosition(tenu.x, Math.max(s.oy + 150, tenu.y + 16));
     for (const o of s.trucs) if (!o.range || o.vole) o.im.setPosition(o.x, o.y);
     // Sans rien faire pendant un moment, une main montre un objet et sa place
-    const seuil = invite ? 1 : 7, reste = restes(); if (tenu || idle < seuil || !reste.length || fini) { prevu = null; main.setVisible(false); } else { if (!prevu || prevu.range || prevu.vole) prevu = reste.find((o) => ['coussin', 'max'].includes(o.nom)) || reste[(Math.random() * reste.length) | 0]; const t = ((idle - seuil) % 2.2) / 2.2, e = Math.max(0, Math.min(1, (t - 0.18) / 0.55)), q = e * e * (3 - 2 * e), [x, y] = milieu(prevu); main.setVisible(true).setAlpha(t < 0.1 ? t * 10 : t > 0.85 ? Math.max(0, (1 - t) / 0.15) : 1).setScale(t > 0.12 && t < 0.76 ? 0.92 : 1.05).setPosition(x + (prevu.px - x) * q, y + (prevu.py - prevu.h / 2 - y) * q); }
+    const reste = restes(), seuil = invite ? 1 : reste.length < 4 ? 3.5 : 7; if (tenu || idle < seuil || !reste.length || fini) { prevu = null; main.setVisible(false); } else { if (!prevu || prevu.range || prevu.vole) prevu = reste.find((o) => ['coussin', 'max'].includes(o.nom)) || reste[(Math.random() * reste.length) | 0]; const t = ((idle - seuil) % 2.2) / 2.2, e = Math.max(0, Math.min(1, (t - 0.18) / 0.55)), q = e * e * (3 - 2 * e), [x, y] = milieu(prevu); main.setVisible(true).setAlpha(t < 0.1 ? t * 10 : t > 0.85 ? Math.max(0, (1 - t) / 0.15) : 1).setScale(t > 0.12 && t < 0.76 ? 0.92 : 1.05).setPosition(x + (prevu.px - x) * q, y + (prevu.py - prevu.h / 2 - y) * q); }
     const bat = 0.5 + Math.sin(s.ta * 7) * 0.22; let vu = null; for (const o of s.trucs) { if (o.montre > 0) o.montre -= dt; const oui = !o.range && !o.vole && (o === tenu || o === prevu || o.montre > 0); if (oui) vu = o; if (oui || o.ghost) silhouette(o).setAlpha(oui ? bat : 0); } rayon.setAlpha(vu ? 0.35 + bat * 0.3 : 0); if (vu) rayon.setPosition(vu.px, vu.py - vu.h / 2);
   };
   const compteurSuit = () => { if (compte.x !== Math.round(vue.l / 2)) place(); };
