@@ -112,6 +112,25 @@ export const PARTITIONS = {
     { son: 'arpege', mesures: [arp('E3', 'G3', 'B3', 'E4'), arp('E3', 'A3', 'C4', 'E4'), arp('G3', 'B3', 'D4', 'G4'), arp('F#3', 'B3', 'D#4', 'B3'), arp('E3', 'G3', 'B3', 'G4'), arp('A3', 'C4', 'E4', 'A4'), arp('G3', 'A#3', 'C#4', 'E4'), arp('F#3', 'B3', 'D#4', 'F#4')] },
     { son: 'chant', mesures: ['E5 . E5 . G5 . E5 . D5 - B4 - - - D5 -', 'E5 . E5 . G5 . A5 . A#5 - A5 - G5 - E5 -', 'D5 - - G5 - - B5 - A5 - G5 - E5 - D5 -', 'B4 - - D#5 - - F#5 - B5 - - - . . . .', 'G5 . G5 . B5 . G5 . A5 - E5 - - - G5 -', 'A5 . A5 . B5 . A5 . G5 - E5 - D5 - E5 -', 'B5 - A#5 - A5 - G5 - E5 - G5 - A5 - A#5 -', 'B5 - - - F#5 - - - D#5 - - - B4 - D#5 -'] },
     { son: 'tambour', mesures: [...R('g h g h c h . g g h g h c h c h', 7), 'g h c h g h c h c . c . c c c c'] } ] },
+  // Étage 6 : le village dans la boule à neige, au son des grelots (ré majeur)
+  noel: { tempo: 124, balance: 0.14, pistes: [
+    { son: 'basse', mesures: [pompe('D2', 'A2'), pompe('B1', 'F#2'), pompe('G2', 'D3'), pompe('A2', 'E2'), pompe('D2', 'A2'), pompe('G2', 'D3'), pompe('A2', 'C#3'), pompe('D2', 'A2')] },
+    { son: 'arpege', mesures: [contre('F#3', 'A3', 'D4'), contre('F#3', 'B3', 'D4'), contre('G3', 'B3', 'D4'), contre('G3', 'A3', 'C#4'), contre('F#3', 'A3', 'D4'), contre('G3', 'B3', 'E4'), contre('G3', 'C#4', 'E4'), contre('F#3', 'A3', 'D4')] },
+    { son: 'clochette', mesures: ['F#5 . F#5 G5 A5 . . . D5 . E5 . F#5 . . .', 'D5 . D5 E5 F#5 . . . B4 . . . . . . .', 'G5 . G5 A5 B5 . . . G5 . F#5 . E5 . . .', 'E5 . F#5 . E5 . C#5 . A4 . . . . . . .', 'F#5 . F#5 G5 A5 . . . D6 . . . A5 . . .', 'B5 . A5 . G5 . F#5 . E5 . G5 . B5 . . .', 'A5 . G5 . E5 . C#5 . E5 . F#5 . G5 . . .', 'F#5 . E5 . D5 . . . D5 . . . . . . .'] },
+    { son: 'tambour', mesures: [...R('g . s . c . s . g . s . c . s s', 7), 'g . s . c . s . c . s . c c s s'] } ] },
+  // La forêt, le lac et le château des sorciers : une boîte à musique sous les étoiles (la mineur)
+  feerie: { tempo: 94, balance: 0.08, pistes: [
+    { son: 'nappe', mesures: [tenu('A3'), tenu('A3'), tenu('G3'), tenu('G3'), tenu('A3'), tenu('A3'), tenu('G#3'), tenu('A3')] },
+    { son: 'bassedouce', mesures: [tenu('A2'), tenu('F2'), tenu('C3'), tenu('G2'), tenu('A2'), tenu('D2'), tenu('E2'), tenu('A2')] },
+    { son: 'arpege', mesures: [arp('A3', 'E4', 'C4', 'E4'), arp('A3', 'F4', 'C4', 'F4'), arp('G3', 'E4', 'C4', 'E4'), arp('G3', 'D4', 'B3', 'D4'), arp('A3', 'E4', 'C4', 'A4'), arp('A3', 'F4', 'D4', 'F4'), arp('G#3', 'E4', 'B3', 'E4'), arp('A3', 'E4', 'C4', 'E4')] },
+    { son: 'clochette', mesures: ['E5 . . . A5 . . . G5 . E5 . C5 . . .', 'F5 . . . A5 . . . C6 . . . A5 . . .', 'G5 . . . E5 . . . C5 . D5 . E5 . . .', 'D5 . . . B4 . . . . . . . . . . .', 'C5 . . . E5 . . . A5 . . . B5 . C6 .', 'A5 . . . F5 . . . D5 . E5 . F5 . . .', 'E5 . . . G#5 . . . B5 . . . G#5 . . .', 'A5 . . . . . . . . . . . . . . .'] },
+    { son: 'tambour', mesures: R('g . . . s . . . c . . . s . . .', 8) } ] },
+  // Le Grand Paquet : le traîneau s'emballe (ré mineur)
+  paquet: { tempo: 150, balance: 0, pistes: [
+    { son: 'basse', mesures: [galop('D2', 'A2'), galop('D2', 'F2'), galop('A#1', 'F2'), galop('A1', 'E2'), galop('G2', 'D3'), galop('F2', 'C3'), galop('A1', 'C#2'), galop('A1', 'E2')] },
+    { son: 'arpege', mesures: [arp('A3', 'D4', 'F4', 'D4'), arp('A3', 'D4', 'F4', 'A4'), arp('A#3', 'D4', 'F4', 'D4'), arp('A3', 'C#4', 'E4', 'C#4'), arp('A#3', 'D4', 'G4', 'D4'), arp('A3', 'C4', 'F4', 'C4'), arp('A3', 'C#4', 'E4', 'G4'), arp('A3', 'C#4', 'E4', 'C#4')] },
+    { son: 'chant', mesures: ['D5 . D5 . F5 . D5 . A5 - - - G5 - F5 -', 'D5 . D5 . F5 . A5 . D6 - - - C6 - A5 -', 'A#5 - - A5 - - F5 - D5 - - - F5 - A5 -', 'C#5 - - - E5 - - - G5 - E5 - C#5 - - -', 'G5 . G5 . A#5 . G5 . D5 - - - A#4 - D5 -', 'A5 . A5 . C6 . A5 . F5 - - - C5 - F5 -', 'E5 - G5 - A5 - - - C#6 - - - A5 - G5 -', 'A5 - - - E5 - C#5 - A4 - - - . . . .'] },
+    { son: 'tambour', mesures: [...R('g s h s c s h s g s g s c s h s', 7), 'g s h s c s h s c . c s c c c c'] } ] },
   // Moments tendres (do majeur, boîte à musique)
   tendre: { tempo: 74, balance: 0, pistes: [
     { son: 'nappe', mesures: [tenu('C4'), tenu('B3'), tenu('A3'), tenu('A3'), tenu('G3'), tenu('A3'), tenu('A3'), tenu('B3')] }, { son: 'nappe', mesures: [tenu('E4'), tenu('D4'), tenu('C4'), tenu('C4'), tenu('E4'), tenu('C4'), tenu('D4'), tenu('F4')] },

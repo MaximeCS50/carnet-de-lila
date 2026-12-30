@@ -42,6 +42,11 @@ export const TEXTES = {
       ruelle: [`Ça sent la brioche. Et les ennuis.`], baie: [`Quand le tramway sonne, on s'écarte !`], tours: [`Lève la tête : les drones écrivent ton nom !`], ecrans: [`Tiens, on passe à la télé.`], riviere: [`On dirait une peinture. Avec des moustiques.`], rizieres: [`Le buffle nous regarde. Non : il TE regarde.`], escaliers: [`Quatre cents marches. Et un seul Max.`], fondue: [`Un métro qui traverse un immeuble. Normal.`],
       'maison-the': [`On s'assoit cinq minutes ?`], 'marche-nuit': [`Choisis ! Enfin… choisis vite, j'ai faim.`], grotte: [`Une grotte arc-en-ciel ! Fais un vœu.`],
       boss: [`Vise quand il souffle !`], vulnerable: [`Il manque d'air, vas-y !`, `Maintenant, mon cœur !`], lait: [`Un verre de lait, là-bas !`, `Du lait ! Vite !`, `Du lait ! Ça éteint tout !`], victoire: [`Tu as calmé un poulet en feu. Avec du lait.`] },
+    // Étage 6 : dans la boule à neige, une phrase par lieu, puis les phrases générales
+    6: { entree: [`Tout est mignon, ici. Et tout nous attaque.`, `Je n'ai plus d'orteils. Mais je te suis !`, `Derrière toi, mon cœur !`, `C'est la magie de Noël, il paraît.`], vide: [`T'es trop forte.`, `On rentre au chaud, après ? Tous les deux ?`, `Meilleur Noël du monde.`, `Tu as de la neige sur le nez. Bouge pas.`, `Un de moins sur la liste du père Noël.`],
+      village: [`On est DANS la boule à neige ?!`], foret: [`Une aurore ! Fais un vœu. Ou c'est pour les étoiles ?`], 'lac-gele': [`Je sais très bien patiner. Regarde pas.`], 'grande-salle': [`Alohom… Non, rien. Ça ne marche jamais.`], atelier: [`Alors c'est ici que tout se fabrique !`],
+      chocolat: [`Du feu, un tapis, du chocolat. Je ne bouge plus.`], avent: [`Un calendrier géant ! Longe le mur, pour voir.`], igloo: [`Attends… c'est LUI ?`],
+      boss: [`Vise quand son nœud se défait !`], vulnerable: [`Il est épuisé, vas-y !`, `Maintenant, mon cœur !`], victoire: [`Le plus beau cadeau, c'était un plaid. Et toi.`] },
   },
 
   // Les quartiers de Bangkok et les villes de Chine : le numéro de l'image, le nom, la petite phrase (et « plaque » pour les plaques de rue)
@@ -94,6 +99,17 @@ export const TEXTES = {
     chapeau: [`Le chapeau de paille pointu`, `Contre la pluie, le soleil et les mauvaises coiffures.`, `Tes cœurs rebondissent sur les murs.`],
     noeud: [`Le nœud porte-bonheur`, `Un seul fil, sans début ni fin. Comme nous.`, `Tes cœurs partent plus vite.`],
     photo: [`La photo du radeau`, `Floue, décadrée, un cormoran au milieu. Parfaite.`, `Un cœur de vie en plus, et des cœurs plus forts.`],
+    'bonnet-noel': [`Le bonnet de Noël`, `Le pompon ne sert à rien. C'est le plus important.`, `Tes cœurs partent plus vite et plus fort.`],
+    pull: [`Le pull moche`, `Affreux. Magnifique. Il gratte un peu.`, `Un cœur de vie en plus.`],
+    'chocolats-chauds': [`Les deux chocolats chauds`, `Un pour toi, un pour moi. Bon, un et demi pour toi.`, `Tes cœurs partent beaucoup plus vite.`],
+    'sucre-orge': [`Le sucre d'orge`, `Tout tordu, tout collant, parfait.`, `Tes cœurs tournent vers leur cible.`],
+    'guirlande-lumineuse': [`La guirlande lumineuse`, `Démêlée en un temps record : toute une soirée.`, `Un cœur de plus, et toutes les couleurs.`],
+    epice: [`Le biscuit de pain d'épices`, `Il sourit. On n'ose plus le manger.`, `Des cœurs plus gros et bien plus forts.`],
+    baguette: [`La baguette de sorcier`, `C'est la baguette qui choisit. Elle t'a choisie.`, `Tes cœurs traversent les ennemis.`],
+    grelot: [`Le grelot du traîneau`, `On t'entend arriver de loin. Ils ont peur.`, `Tes cœurs volent plus loin et plus vite.`],
+    patins: [`Les patins à glace`, `Main dans la main. Surtout pour moi.`, `Tu cours plus vite.`],
+    'flocon-porte': [`Le flocon en cristal`, `Il n'y en a pas deux pareils. Je connais ça.`, `Tu lances un cœur de plus.`],
+    'boule-sapin': [`Notre première boule de Noël`, `Un sapin… pour le sapin. Choisi à deux.`, `Un cœur de vie en plus, et des cœurs plus forts.`],
     minette: [`Minette`, `Petite, grise, tout en poils. Elle décide de tout.`, `Elle attrape les tirs qui t'approchent.`],
     curry: [`Curry`, `Gros, roux, et persuadé d'être léger.`, `Il bondit sur les ennemis.`],
     diplome: [`Ton master de psychologie`, `Mention très bien. Bravo, Lila.`, `Des cœurs de toutes les couleurs, bien plus forts.`],
@@ -105,6 +121,7 @@ export const TEXTES = {
     'souvenir-photomaton': [`Le photomaton`, `Trois photos, trois grimaces, aucune sérieuse.`], 'souvenir-marque': [`Le marque-page`, `Il est resté page 12 pendant tout un hiver.`], 'souvenir-plan': [`Le plan du métro`, `Tous les chemins mènent à Saint-Michel.`],
     'souvenir-cles': [`Les clés de chez nous`, `Deux trousseaux, une seule porte. Enfin.`], 'souvenir-vinyle': [`Notre premier vinyle`, `Acheté avant la table, avant les chaises, avant tout.`], 'souvenir-raclette': [`La première raclette`, `Par terre, sur un carton. La meilleure de toutes.`],
     'souvenir-serviette': [`L'éléphant en serviette`, `On n'a jamais osé le déplier.`], 'souvenir-elephant': [`Le petit éléphant en bois`, `Marchandé dix minutes. On a payé plein tarif.`], 'souvenir-ticket': [`Le ticket du taxi-bateau`, `Trois pièces, et tout le fleuve avec.`], 'souvenir-recette': [`La recette du kra pao`, `« Beaucoup de basilic. » C'est tout ce qui est écrit.`],
+    'souvenir-avent': [`Le calendrier de l'avent`, `Vingt-quatre cases. Ouvertes ensemble, une par une.`], 'souvenir-boule': [`Notre première boule`, `La toute première qu'on accroche, chaque année.`], 'souvenir-feu': [`Le feu d'artifice du 31`, `Le même quai, le même froid, la même main.`], 'souvenir-paquet': [`Le nœud du Grand Paquet`, `Il nous l'a donné lui-même. Il en était très fier.`],
     'souvenir-voyage': [`Notre carnet de voyage`, `Quatre villes, deux écritures, beaucoup de taches.`], 'souvenir-photo': [`La photo du radeau`, `Floue, décadrée, un cormoran au milieu. Parfaite.`], 'souvenir-lampion': [`Le petit lampion`, `On a mis un vœu dedans. Il s'est déjà réalisé.`], 'souvenir-telepherique': [`Le ticket du téléphérique`, `La ville tout en bas, et ta main dans la mienne.`], 'souvenir-cristal': [`L'éclat de la grotte`, `Il change de couleur quand tu souris. Je crois.`],
   },
 
@@ -114,6 +131,7 @@ export const TEXTES = {
     3: { chapitre: `Chapitre 3`, nom: `L'emménagement`, lieu: `Paris, chez nous`, fin: `Fin du chapitre 3` },
     4: { chapitre: `Chapitre 4`, nom: `Notre voyage en Thaïlande`, lieu: `Bangkok, trois semaines au soleil`, fin: `Fin du chapitre 4` },
     5: { chapitre: `Chapitre 5`, nom: `Notre voyage en Chine`, lieu: `Quelque part au-dessus des nuages`, fin: `Fin du chapitre 5` },
+    6: { chapitre: `Dernier chapitre`, nom: `Notre Noël`, lieu: `Chez nous, un soir de décembre`, fin: `Fin du carnet` },
   },
   // La rencontre : personne ne parle. Seulement le carnet, au début et à la fin.
   college: {
@@ -194,6 +212,34 @@ export const TEXTES = {
     fatigue: [`Hum… un verre d'eau.`, `Où est ma page…`, `Une seconde…`], protege: [`D'abord mes collègues.`, `Chacun son tour.`], reponses: [`Bien vu !`, `Répondu !`, `Et toc !`],
     convaincu: [`Bon. C'est excellent, je l'avoue.`, `D'accord, d'accord. Validé !`], notes: [`18/20 !`, `17/20 !`], seul: `Alors, voyons ça entre nous.`,
     fin: [`Le jury s'est mis d'accord.`, `Et ce n'est pas tous les jours.`, `Mention très bien. Félicitations, Lila !`] },
+  // ---------- Étage 6 : Noël ----------
+  noel: {
+    debut: `Décembre. On avait sorti les guirlandes, et le grand plaid.`, bienvenue: `J'ai tout décoré ! Fais le tour, dis-moi.`,
+    tele: `Un épisode. Un seul. On a dit ça hier aussi.`, calendrier: `Tu as déjà ouvert la case de demain ? …Moi aussi.`, chocolats: `Ils sont pour toi. J'en ai goûté un. Ou deux.`, sapin: `Il penche un peu. C'est son charme.`, plaid: `Le plaid, on se le garde pour la fin.`,
+    boule1: `Tiens, je ne connais pas cette boule à neige.`, boule2: `Il y a un village, dedans. Tout petit.`, boule3: `Secoue-la, pour voir ?`, boule4: `Euh… Max ? Il neige. Dans le salon.`, boule5: `Donne-moi la main !`, dehors: `Et toute la neige du monde s'est mise à tourner.`,
+  },
+  // Notre première boule de Noël, accrochée ensemble
+  sapin: {
+    indice: `Au milieu de la neige, une porte. Et derrière… chez nous.`, debut: `Notre premier Noël dans notre appartement. Il ne manquait qu'une chose.`,
+    max1: `Ferme les yeux. Tends les mains.`, lila1: `C'est petit. C'est lourd. Ça ne fait aucun bruit.`, max2: `C'est fragile, surtout. Vas-y, ouvre.`,
+    boule: `Celle qu'on avait choisie tous les deux.`, lila2: `Un sapin… pour le sapin !`, max3: `Notre toute première boule. À nous deux.`, lila3: `On l'accroche ensemble ?`,
+    lila4: `Elle est un peu de travers.`, max4: `Le sapin aussi. Et moi aussi.`, lila5: `Alors c'est parfait.`, fin: `Et chaque année, c'est elle qu'on accrochera en premier.`,
+  },
+  chocolat: { max1: `Deux chocolats. Avec beaucoup trop de chamallows.`, lila1: `Ça n'existe pas, « trop de chamallows ».`, max2: `J'ai un truc sur la moustache ?`, lila2: `Non, non. Rien du tout.`, effet: `Bien au chaud !` },
+  avent: { indice: `Longe le mur : les cases s'ouvrent sur ton passage.`, fini: `Les vingt-quatre ! Et tu n'as triché qu'une fois.` },
+  igloo: { indice: `Chut. Ne le réveille pas trop.` },
+  // Le 31 décembre, sur les quais de Grenelle
+  quai31: {
+    debut: `Et puis il y a le trente et un. Notre rituel à nous.`, max1: `Quais de Grenelle. Même endroit, même froid, même nous.`, lila1: `Tu m'avais dit : « on ne marche pas longtemps ».`, max2: `J'ai menti. Mais regarde…`, compte: [`3`, `2`, `1`], annee: `Bonne année !`,
+    lila2: `Bonne année, mon amour.`, max3: `Fais un vœu.`, lila3: `Pas besoin. Il me tient la main.`, fin: `On reviendra. Tous les trente et un.`,
+  },
+  paquet: { nom: `Le Grand Paquet`, titre: `refuse absolument d'être ouvert`, complet: `Le Grand Paquet`, avant: `Oh. Un dernier cadeau. Un TRÈS gros cadeau.`,
+    intro: [`N'approchez pas ! Je vois bien que vous regardez mon ruban.`, `Tout le monde veut tirer sur mon ruban !`, `Personne. N'ouvrira. CE PAQUET !`], max: `Mais… sur l'étiquette, il y a écrit « Lila ».`,
+    rubans: [`Pas touche au ruban !`, `Bas les pattes !`, `Et un tour de nœud !`], bond: [`FRAGILE ! C'est écrit !`, `Haut ! Bas ! HOP !`], pluie: [`Prenez ceux-là, à la place !`, `J'en ai plein d'autres !`], plaintes: [`Mon papier !`, `Ça se froisse !`, `Pas le scotch !`],
+    deborde: [`Non ! Pas le couvercle !`, `Oups. Ça déborde encore…`, `Mais qui pousse, là-dedans ?!`, `Ça sent bizarre, tout d'un coup…`, `C'est chaud ! C'EST CHAUD !`],
+    surprises: { jc: `Surprise, minus ! Ho ! Ho ! Ho !`, jury: `Cette lettre au père Noël manque de sources.`, conducteur: `Terminus Pôle Nord ! Tout le monde descend !`, durian: `J'ai mis un bonnet. Je sens toujours aussi fort.`, poulet: `COT ?! Qui a parlé de DINDE ?` },
+    fatigue: [`Ouf… mon nœud se défait…`, `Attendez… je me recolle…`, `Une seconde… un bout de scotch…`], dernier: `Bon. Il ne reste plus que moi.`,
+    fin: [`D'accord. Je suis fatigué d'être fermé.`, `Mais si on m'ouvre… c'est fini, non ? Il n'y a plus de surprise.`], lila: `Mais non. C'est là que ça commence.`, fin2: `…C'est vrai ? Alors vas-y. Tire. Doucement.`, fin3: `Oh ! Mais… ça ne fait pas mal du tout !`, max2: `Un plaid. Assez grand pour deux.`, lila2: `Alors on rentre à la maison.`, fin4: `Joyeux Noël, Lila. C'était toi, sur l'étiquette.` },
   // Les mosaïques à flasher au téléphone, dans Paris (étages 2 et 3) : phrases, album et noms.
   mosaiques: {
     premiere: `Un petit envahisseur en mosaïque ! Il y en a d'autres, bien cachés dans Paris.`,
@@ -204,6 +250,8 @@ export const TEXTES = {
   },
   // Les gens qu'on croise : un mot chacun, dit une seule fois quand la salle est calme. { décor: { personne: phrase } }
   gens: {
+    // Dans la boule à neige
+    village: { marchande_noel: `Un vin chaud ? Sans vin, alors. Juste chaud.` }, chocolat: { chocolatiere: `Chez moi, la petite taille n'existe pas.` }, igloo: { pere_noel: `Chut ! Je suis en pause. Vous ne m'avez pas vu.` },
     // Paris, la première fois
     rue: { garcon: `Un café ? Dans cinq minutes. Ou dix.`, parisienne: `À Paris, regarde bien les murs. Ils ont des secrets.`, monsieur_baguette: `La deuxième, c'est pour la route.` },
     quai: { bouquiniste: `Celui-ci finit bien. J'ai vérifié.` },

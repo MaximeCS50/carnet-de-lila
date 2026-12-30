@@ -13,7 +13,7 @@ const JOUE = {
   clochette: (f, t, d, s) => { note({ f, t, d: 0.9, v: 0.1, onde: 'sine', sortie: s }); note({ f: f * 3, t, d: 0.22, v: 0.02, onde: 'sine', sortie: s }); note({ f, t: t + 0.3, d: 0.7, v: 0.03, onde: 'sine', sortie: s }); },
   nappe: (f, t, d, s) => { note({ f, t, d, v: 0.032, onde: 'sawtooth', attaque: 0.5, tenu: true, filtre: 720, sortie: s }); note({ f: f * 1.004, t, d, v: 0.03, onde: 'sawtooth', attaque: 0.6, tenu: true, filtre: 620, sortie: s }); },
 };
-const FRAPPE = { g: (t, s) => note({ f: 135, f2: 42, t, d: 0.15, v: 0.42, onde: 'sine', sortie: s }), c: (t, s) => { souffle({ f: 1900, t, d: 0.11, v: 0.16, q: 0.7, sortie: s }); note({ f: 210, f2: 120, t, d: 0.07, v: 0.12, onde: 'triangle', sortie: s }); }, h: (t, s) => souffle({ f: 8000, t, d: 0.03, v: 0.05, type: 'highpass', sortie: s }) };
+const FRAPPE = { g: (t, s) => note({ f: 135, f2: 42, t, d: 0.15, v: 0.42, onde: 'sine', sortie: s }), c: (t, s) => { souffle({ f: 1900, t, d: 0.11, v: 0.16, q: 0.7, sortie: s }); note({ f: 210, f2: 120, t, d: 0.07, v: 0.12, onde: 'triangle', sortie: s }); }, h: (t, s) => souffle({ f: 8000, t, d: 0.03, v: 0.05, type: 'highpass', sortie: s }), s: (t, s) => { for (const [f, v] of [[4100, 0.022], [5300, 0.016], [6700, 0.01]]) note({ f, t, d: 0.07, v, onde: 'sine', sortie: s }); souffle({ f: 9000, t, d: 0.05, v: 0.03, type: 'highpass', sortie: s }); } }; // s : les grelots du traîneau
 
 function prepare(nom) { // transforme les chaînes en une liste d'événements par pas
   const p = PARTITIONS[nom]; if (p.pas) return p; p.n = Math.max(...p.pistes.map((x) => x.mesures.length)) * 16; p.pas = Array.from({ length: p.n }, () => []);

@@ -9,13 +9,14 @@ import { PARIS } from './paris.js';
 import { EMMENAGEMENT } from './emmenagement.js';
 import { THAILANDE } from './thailande.js';
 import { CHINE } from './chine.js';
-const TOUS = { ...LIVRY, ...PARIS, ...EMMENAGEMENT, ...THAILANDE, ...CHINE };
+import { NOEL } from './noel.js';
+const TOUS = { ...LIVRY, ...PARIS, ...EMMENAGEMENT, ...THAILANDE, ...CHINE, ...NOEL };
 export const creeEnnemi = (jeu, type, x, y, attente) => new Ennemi(jeu, type, x, y, attente);
 
 export class Ennemi {
   constructor(jeu, type, x, y, attente = 0.7) {
     const d = TOUS[type]; Object.assign(this, { jeu, type, d, x, y, vx: 0, vy: 0, kx: 0, ky: 0, z: d.z || 0, r: d.r, pv: d.pv * (jeu.etage.vigueur?.(jeu.lila.s) ?? 1), lourd: d.lourd, t: Math.random() * 2, attente, actif: false, mort: false, image: 0, ex: 1, ey: 1, face: 1 });
-    this.om = jeu.add.image(x, y, 'ombre').setDepth(3).setAlpha(0); this.im = jeu.add.image(x, y, `en-${type}`).setOrigin(0.5, 1).setScale(0); d.init?.(this); jeu.effets.eclat(x, y, { n: 7, image: P.fumee, teinte: 0xc8b8d0, taille: 0.7, v: 40, z: 6 });
+    this.om = jeu.add.image(x, y, 'ombre').setDepth(3).setAlpha(0); this.im = jeu.add.image(x, y, `en-${d.image || type}`).setOrigin(0.5, 1).setScale(0); d.init?.(this); jeu.effets.eclat(x, y, { n: 7, image: P.fumee, teinte: 0xc8b8d0, taille: 0.7, v: 40, z: 6 });
   }
   maj(dt, lila) {
     if (this.mort) return; this.t += dt; if (!this.actif) { this.attente -= dt; const k = Math.min(1, Math.max(0, 1 - this.attente / 0.6)); this.ex = this.ey = k < 1 ? k * (1 + Math.sin(k * 9) * 0.12) : 1; if (this.attente <= 0) this.actif = true; this.place(); return; }
@@ -29,7 +30,7 @@ export class Ennemi {
     const o = this.jeu.salle.solides.map((q) => [q, Math.hypot(this.x - q.x - q.l / 2, this.y - q.y - q.h / 2)]).sort((a, b) => a[1] - b[1])[0]?.[0]; if (!o) return; const s = (o.x + o.l / 2 - this.x) * vy - (o.y + o.h / 2 - this.y) * vx >= 0 ? 1 : -1;
     Object.assign(this, { bloque: 0, demiTour: false, cote: 0.45, px: (-vy / v) * s * 95, py: (vx / v) * s * 95 });
   }
-  place() { const { im, om, jeu } = this; im.setFrame(this.image).setPosition(this.x + (this.tremble ? (Math.random() - 0.5) * 3 : 0), this.y - this.z + 3).setScale(this.ex, this.ey).setFlipX(this.face < 0).setDepth(100 + this.y - jeu.salle.oy); om.setPosition(this.x, this.y).setScale((this.r / 18) * (1 - this.z / 140)).setAlpha(this.actif ? 0.32 : 0.15); }
+  place() { const { im, om, jeu } = this; im.setFrame(this.image).setPosition(this.x + (this.tremble ? (Math.random() - 0.5) * 3 : 0), this.y - this.z + 3).setScale(this.ex * (this.d.taille || 1), this.ey * (this.d.taille || 1)).setFlipX(this.face < 0).setDepth(100 + this.y - jeu.salle.oy); om.setPosition(this.x, this.y).setScale((this.r / 18) * (1 - this.z / 140)).setAlpha(this.actif ? 0.32 : 0.15); }
   touche(degats, dx, dy, recul) {
     this.pv -= degats; this.flash = 0.08; this.im.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL); if (!this.lourd) { this.kx += dx * recul * (this.d.masse || 1); this.ky += dy * recul * (this.d.masse || 1); } const f = this.jeu.effets; f.eclat(this.x, this.y, { n: 4, z: 14 + this.z, teinte: this.d.sang, v: 80, vie: 0.35 }); son('touche'); this.d.touche?.(this); if (this.pv <= 0) this.meurt();
   }

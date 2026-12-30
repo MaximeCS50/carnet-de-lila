@@ -45,6 +45,17 @@ export const OBJETS = {
   piment: { etage: 5, effet: (s) => { s.degats *= 1.35; s.taille += 0.2; s.couleur = 1; } },
   chapeau: { etage: 5, porte: 'chapeau', effet: (s) => { s.rebonds += 1; s.degats *= 1.15; } },
   noeud: { etage: 5, effet: (s) => { s.cadence *= 0.8; } },
+  // Étage 6 : les trouvailles de Noël
+  'bonnet-noel': { etage: 6, porte: 'bonnet', effet: (s) => { s.cadence *= 0.87; s.degats *= 1.12; } },
+  pull: { etage: 6, porte: 'pull', effet: (s) => { s.vieMax += 2; }, soin: 4 },
+  'chocolats-chauds': { etage: 6, effet: (s) => { s.cadence *= 0.78; } },
+  'sucre-orge': { etage: 6, effet: (s) => { s.courbe += 6; s.degats *= 1.12; s.couleur = 1; } },
+  'guirlande-lumineuse': { etage: 6, effet: (s) => { s.double += 1; s.degats *= 0.92; s.arcenciel = true; } },
+  epice: { etage: 6, effet: (s) => { s.degats *= 1.3; s.taille += 0.25; } },
+  baguette: { etage: 6, effet: (s) => { s.perce += 1; s.degats *= 1.18; } },
+  grelot: { etage: 6, effet: (s) => { s.portee *= 1.3; s.vitesse *= 1.2; s.cadence *= 0.94; } },
+  patins: { etage: 6, effet: (s) => { s.vitesseLila *= 1.15; s.paillettes = true; } },
+  'flocon-porte': { etage: 6, effet: (s) => { s.double += 1; s.degats *= 0.9; } },
   // Hors tirage : donnés par l'histoire. « compagnon » : ne quitte pas l'étage.
   minette: { special: true, compagnon: true },
   curry: { special: true, compagnon: true },
@@ -53,6 +64,7 @@ export const OBJETS = {
   billets: { special: true, effet: (s) => { s.vitesseLila *= 1.1; }, soin: 20 },
   mongkol: { special: true, porte: 'mongkol', effet: (s) => { s.degats *= 1.2; s.taille += 0.2; } },
   sai: { special: true, porte: 'sai', effet: (s) => { s.vieMax += 2; }, soin: 20 },
+  'boule-sapin': { special: true, effet: (s) => { s.vieMax += 2; s.degats *= 1.15; }, soin: 20 },
   photo: { special: true, effet: (s) => { s.vieMax += 2; s.degats *= 1.15; }, soin: 20 },
 };
 // Force de tir de Lila, par seconde : la vie des deux derniers boss s'adapte aux objets ramassés, le combat garde la même durée.

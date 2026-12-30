@@ -33,6 +33,8 @@ const COUPES = {
 const frange = (D, c, y) => { D.ombre(D.f().si((x, b) => { const u = x - DX, v = b - DY; return Math.abs(u + 0.5 - 24) < 12.6 && v > y - 7 && v < y + 1.4 + [0, 1, 0, 0, 1][u % 5]; }), c, { bas: 1, droite: 1, haut: 0 }); for (const x of [15, 20, 26, 31]) D.peint(D.tr(x, y - 6, x - 1, y), c[0]); D.peint(D.tr(17, y - 6, 16, y - 2).plus(D.tr(23, y - 7, 22, y - 3)), c[2]); };
 
 const CHAPEAUX = {
+  // le bonnet de Noël
+  noel: (D, c) => { D.ombre(D.po([[11, 12], [14, 3], [23, -6], [36, -4], [43, 6], [36, 6], [38, 12]]), c, { bas: 2, droite: 3, haut: 1 }); D.ombre(D.ov(43, 8, 3.6, 3.6), nue('#fff8f4', 0.2), { bas: 1, droite: 1 }); D.ombre(D.ov(24.5, 13, 16, 3.6, 3), nue('#fff8f4', 0.2), { bas: 1, droite: 1 }); },
   // le calot de l'hôtesse, posé de travers
   calot: (D, c) => { D.ombre(D.po([[15, 9], [18, 0], [35, 2], [36, 10], [26, 8]]), c, { bas: 2, droite: 2, haut: 1 }); D.peint(D.tr(16, 8, 35, 9), c[0]); D.ombre(D.ov(26, 4.6, 2.6, 2), ['#b87a14', '#ffd24a', '#fff3b0'], { bas: 1, droite: 1 }); },
   conique: (D, c) => { D.ombre(D.po([[24, -8], [47, 13], [45, 16], [24, 19], [3, 16], [1, 13]]), c, { bas: 2, droite: 4, haut: 1 }); for (let i = 0; i < 4; i++) D.peint(D.tr(24 - (i + 1) * 4.6, -4 + (i + 1) * 4, 24 + (i + 1) * 4.6, -4 + (i + 1) * 4).si((x, y) => (x + y) % 3 === 0, 0), c[0]); D.peint(D.tr(24, -7, 14, 14).plus(D.tr(24, -7, 34, 14)), c[0]); D.peint(D.tr(20, -3, 8, 11), c[2]); },
@@ -157,6 +159,11 @@ export { nue };
 // ---------- Tout le monde ----------
 const JEAN = nue('#4d72a3'), MARINE = nue('#2c3358'), NOIRC = nue('#2c2836'), BLANCC = nue('#fbf6ee', 0.2), CUIR = nue('#6a4030');
 export const QUI_EST_LA = {
+  // L'étage de Noël
+  pere_noel: { peau: 'rose', cheveux: 'blanc', coupe: 'court', yeux: 'rieur', barbe: 'longue', moustache: 'grosse', nez: 'rond', rides: true, visage: [13.6, 12], chapeau: ['noel', nue('#d62a3c')], tenue: 'simple', haut: nue('#d62a3c'), bas: nue('#b82236'), soulier: NOIRC, boutons: '#ffe08a', long: true, geste: 'salut' },
+  marchande_noel: { peau: 'rose', cheveux: 'blond', coupe: 'tresses', yeux: 'vif', cils: true, fins: true, iris: ['#2c6a9a', '#7ac0e8'], chapeau: ['noel', nue('#2f8a5a')], tenue: 'simple', haut: nue('#2f8a5a'), bas: NOIRC, soulier: CUIR, tablier: nue('#fff4ec', 0.2), motif: 'coeur', long: true, geste: 'salut' },
+  chocolatiere: { peau: 'brune', cheveux: 'noir', coupe: 'boucles', yeux: 'vif', cils: true, fins: true, levres: '#c83a54', chapeau: ['noel', nue('#d62a3c')], tenue: 'simple', haut: nue('#fff0d8', 0.24), bas: NOIRC, soulier: CUIR, tablier: nue('#8a4a2c'), motif: 'coeur', long: true, geste: 'salut' },
+  marchand_epices: { peau: 'claire', cheveux: 'roux', coupe: 'court', yeux: 'rieur', barbe: 'pleine', chapeau: ['noel', nue('#d62a3c')], tenue: 'simple', haut: nue('#8a5a3c'), bas: NOIRC, soulier: CUIR, tablier: nue('#fff4ec', 0.2), long: true, geste: 'salut' },
   // Bangkok
   receptionniste: { peau: 'miel', cheveux: 'noir', coupe: 'chignon', yeux: 'amande', cils: true, fins: true, fard: '#e0a03c', levres: '#c83a54', tenue: 'sabai', haut: nue('#1f8a86'), bas: nue('#1f6a7a'), echarpe: nue('#f4b83c', 0.34), manches: PEAUX.miel, geste: 'wai', plus: (D, fleur) => { fleur(D, 29, 3, '#ffffff', '#ffd24a'); fleur(D, 33, 7, '#ffd8e8', '#ffb02c'); D.peint(D.re(18, 7, 12, 2), '#ffd24a'); D.peint(D.re(18, 9, 12, 1), '#c08a24'); for (const x of [9, 38]) { D.peint(D.re(x, 30, 2, 2), '#ffd24a'); D.peint(D.re(x, 32, 1, 2), '#fff0a0'); } } },
   serveuse: { peau: 'miel', cheveux: 'noir', coupe: 'couettes', yeux: 'vif', cils: true, fins: true, tenue: 'simple', haut: nue('#ffc83c', 0.36), bas: JEAN, soulier: nue('#fff4ee', 0.2), tablier: BLANCC, motif: 'coeur', d: [42, 44], tient: { d: 'assiette' }, geste: 'wai', plus: (D, fleur) => fleur(D, 30, 6, '#ff7ab4') },

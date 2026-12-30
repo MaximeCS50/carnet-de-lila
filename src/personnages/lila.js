@@ -5,7 +5,7 @@ import { partie } from '../moteur/sauvegarde.js';
 import { deplace } from '../moteur/physique.js';
 import { P } from '../moteur/effets.js';
 import { son } from '../audio/sons.js';
-const SUR_TETE = ['ecouteurs', 'lunettes', 'chapeau'];
+const SUR_TETE = ['ecouteurs', 'lunettes', 'chapeau', 'bonnet'];
 const DIR = { bas: 0, cote: 1, haut: 2 }, EX = { normal: 0, bisou: 1, mal: 2, joie: 3, cligne: 4 };
 
 // Un personnage dessiné en deux morceaux (corps + tête), utilisé aussi pour Max et les cinématiques.
@@ -36,7 +36,7 @@ export class Lila {
     this.jeu = jeu; Object.assign(this, { x, y, vx: 0, vy: 0, r: LILA.rayon, recharge: 0, inv: 0, bisou: 0, cote: 1, fige: false });
     this.pantin = new Pantin(jeu, ado ? 'lila-ado' : 'lila-adulte', x, y); this.objets = [...partie.objets]; this.recalcule(); this.vie = this.s.vieMax; this.bouclier = 0;
   }
-  recalcule() { this.s = statistiques(this.objets); this.pantin.accessoires([...new Set(this.objets.map((o) => OBJETS[o]?.porte).filter(Boolean))]); }
+  recalcule() { this.s = statistiques(this.objets); const p = [...new Set(this.objets.map((o) => OBJETS[o]?.porte).filter(Boolean))]; this.pantin.accessoires(p.filter((n) => !((n === 'chapeau' && p.includes('bonnet')) || (n === 'sweat' && p.includes('pull'))))); } // un seul couvre-chef, un seul pull
   prend(nom) { this.objets.push(nom); this.recalcule(); this.soigne(OBJETS[nom].soin || 0); }
   soigne(n) { const a = this.vie; this.vie = Math.min(this.s.vieMax, this.vie + n); this.jeu.ui.coeurs(); return this.vie > a; }
   blesse(n, source) {
@@ -55,7 +55,7 @@ export class Lila {
   maj(dt, c) {
     const s = this.s; if (this.fige) c = { dx: 0, dy: 0, tx: 0, ty: 0 };
     this.englue = Math.max(0, (this.englue || 0) - dt); if (this.englue > 0) c = { ...c, dx: c.dx * 0.5, dy: c.dy * 0.5 }; // les pieds dans le riz gluant
-    const bouge = Math.hypot(c.dx, c.dy) > 0.05, k = 1 - Math.exp(-(bouge ? LILA.elan : LILA.glisse) * dt); this.vx += (c.dx * s.vitesseLila - this.vx) * k; this.vy += (c.dy * s.vitesseLila - this.vy) * k; deplace(this, dt, this.jeu.salle);
+    const bouge = Math.hypot(c.dx, c.dy) > 0.05, k = 1 - Math.exp(-(bouge ? LILA.elan : LILA.glisse) * (this.jeu.salle.glisse ?? 1) * dt); this.vx += (c.dx * s.vitesseLila - this.vx) * k; this.vy += (c.dy * s.vitesseLila - this.vy) * k; deplace(this, dt, this.jeu.salle);
     if (Number.isFinite(this.x + this.y + this.vx + this.vy)) this.sur = [this.x, this.y]; else { [this.x, this.y] = this.sur || [this.jeu.salle.ox + SALLE.cx, this.jeu.salle.cy]; this.vx = this.vy = 0; } // filet : un calcul faux la remet à sa dernière place
     this.inv = Math.max(0, this.inv - dt); this.mal = Math.max(0, (this.mal || 0) - dt); this.recharge -= dt; this.bisou -= dt;
     if ((c.tx || c.ty) && this.recharge <= 0) this.tire(c);

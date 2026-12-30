@@ -70,6 +70,18 @@ const SONS = {
   gong: () => { for (const [f, d, v] of [[98, 2.6, 0.22], [147, 2, 0.12], [233, 1.5, 0.09], [311, 1, 0.06], [523, 0.5, 0.04]]) note({ f, f2: f * 0.985, d, v, onde: 'sine', vibre: true }); souffle({ f: 900, f2: 200, d: 0.4, v: 0.16, type: 'lowpass' }); },
   souvenir: () => { const f = [523, 587, 659, 784, 880, 1047, 1175][(Math.random() * 7) | 0]; note({ f, d: 0.7, v: 0.07, onde: 'sine' }); note({ f: f * 3, d: 0.16, v: 0.014, onde: 'sine' }); },
   fusee: () => note({ f: 420, f2: 1900, d: 0.7, v: 0.028, onde: 'sine', vibre: true }), petard: () => { souffle({ f: 900, f2: 160, d: 0.4, v: 0.13, type: 'lowpass' }); note({ f: 150, f2: 45, d: 0.2, v: 0.11, onde: 'triangle' }); for (let i = 0; i < 7; i++) souffle({ f: 5000, t: 0.12 + Math.random() * 0.45, d: 0.02, v: 0.06, type: 'highpass' }); },
+  // Étage 6 : Noël
+  neige: () => { for (let i = 0; i < 3; i++) souffle({ f: 2600 - i * 500, f2: 900, t: i * 0.045, d: 0.06, v: 0.11, q: 0.8 }); },
+  papier: () => { for (let i = 0; i < 6; i++) souffle({ f: 2400 + Math.random() * 3200, t: i * 0.04 + Math.random() * 0.02, d: 0.035, v: 0.13, q: 1.4 }); },
+  verre: () => { suite([2637, 3136, 2349, 3520, 2794], 0.035, { v: 0.045, onde: 'sine', d: 0.22 }); souffle({ f: 6200, f2: 3000, d: 0.2, v: 0.1, type: 'highpass' }); },
+  casseNoix: () => { for (const t of [0, 0.12, 0.3]) { note({ f: 980 * h(), t, d: 0.035, v: 0.14, onde: 'triangle' }); note({ f: 460, t, d: 0.05, v: 0.1, onde: 'square', filtre: 1500 }); } },
+  glisse: () => { souffle({ f: 900, f2: 3200, d: 0.5, v: 0.1, q: 2 }); note({ f: 300, f2: 760, d: 0.3, v: 0.06, onde: 'sine' }); },
+  sort: () => { suite([1175, 1568, 2093], 0.035, { v: 0.05, onde: 'triangle' }); note({ f: 500, f2: 1500, d: 0.14, v: 0.05, onde: 'sine' }); },
+  grelots: () => { for (let i = 0; i < 6; i++) for (const f of [3300, 4180, 5270]) note({ f: f * h(), t: i * 0.13, d: 0.09, v: 0.022, onde: 'sine' }); },
+  ressort: () => { note({ f: 160, f2: 720, d: 0.16, v: 0.2, onde: 'triangle' }); for (let i = 0; i < 5; i++) note({ f: 620 - i * 60, f2: 420 - i * 40, t: 0.15 + i * 0.07, d: 0.07, v: 0.11 - i * 0.018, onde: 'triangle' }); },
+  decompte: () => { note({ f: 784, d: 0.3, v: 0.12, onde: 'sine' }); note({ f: 1568, d: 0.2, v: 0.04, onde: 'sine' }); }, minuit: () => { for (const [f, t] of [[523, 0], [659, 0.05], [784, 0.1], [1047, 0.15]]) note({ f, t, d: 1.8, v: 0.09, onde: 'sine' }); },
+  fouet: () => { souffle({ f: 900, f2: 4200, d: 0.12, v: 0.22, q: 1.2 }); note({ f: 520, f2: 180, t: 0.08, d: 0.06, v: 0.14, onde: 'triangle' }); },
+  textePaquet: () => { const k = h(); note({ f: 260 * k, f2: 330 * k, d: 0.045, v: 0.07, onde: 'square', filtre: 1300 }); },
   perdu: () => suite([494, 440, 392, 330], 0.2, { v: 0.13, onde: 'triangle' }),
 };
 const dernier = {}; let muetJusqua = 0;
