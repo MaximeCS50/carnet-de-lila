@@ -1,0 +1,16 @@
+// Étage 6 : les portes de Noël. Même forme et mêmes images que les portes ordinaires (objets.mjs), avec un cadre rouge, une guirlande, un nœud, de la neige, et une lumière chaude derrière.
+import { Toile, hasard } from './decor.mjs';
+import { K, W, ROUGE, OR, NEIGE } from './noel.mjs';
+import { branche, ruban, VERT, VIOLET } from './noel-nuit.mjs';
+const o1 = { bas: 1, droite: 1 }, CADRE = { normale: ROUGE, boss: VIOLET, bonus: OR, secrete: ['#2a3a7a', '#4a62b8', '#9ab4ff'] }, NOEUD = { normale: OR, boss: ROUGE, bonus: ROUGE, secrete: OR };
+// La lumière qui sort d'une porte ouverte, du brun au doré
+const chaud = (t, x, y, l, h, sens) => { const C = ['#3a1620', '#5c2420', '#8a3e24', '#c06a30', '#eea04a', '#ffd68a']; for (let j = 0; j < h; j++) for (let i = 0; i < l; i++) { const k = (sens === 'haut' ? j / h : sens === 'bas' ? 1 - j / h : i / l) * 5.6 + ((i + j) % 2) * 0.5 - 0.3; t.px(x + i, y + j, C[Math.max(0, Math.min(5, k | 0))]); } };
+const guirlande = (t, pts, noeud) => branche(t, pts, { ep: 4, al: hasard(7), boules: [ROUGE, OR], pas: 13, lampes: 900, givre: 0.12 }) || noeud;
+// Un cadre rayé comme un sucre d'orge
+const rayures = (t, [x, y, l, h], c) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + l; i++) if (((i + j) % 10) < 4) t.px(i, j, (i - x) % l > l - 2 ? c : W); };
+export function porteNoel(genre, sens, ouverte) {
+  const g = CADRE[genre], n = NOEUD[genre], c2 = '#d8c4d0';
+  if (sens === 'haut') { const t = new Toile(56, 48); t.ombre(t.forme().rect(4, 6, 48, 41), g, { droite: 2, haut: 1, gauche: 1 }); if (genre === 'normale') for (const x of [5, 47]) rayures(t, [x, 12, 4, 35], c2); if (ouverte) chaud(t, 10, 12, 36, 35, 'haut'); else { t.rect(10, 12, 36, 35, K); for (const x of [11, 28]) { t.ombre(t.forme().rect(x, 13, 17, 34), VERT, o1); t.rect(x + 3, 17, 11, 10, VERT[0]); t.rect(x + 3, 31, 11, 12, VERT[0]); t.rect(x === 11 ? 24 : 30, 28, 2, 3, OR[1]); } } t.contour(K); t.ombre(t.forme().ovale(16, 5, 13, 3.4).ovale(40, 5, 13, 3.4).rect(8, 4, 40, 4), NEIGE, o1); guirlande(t, [[3, 12], [16, 14], [28, 11], [40, 14], [53, 12]]); ruban(t, 28, 10, 0.62, n); return t; }
+  if (sens === 'bas') { const t = new Toile(56, 36); t.ombre(t.forme().rect(4, 2, 48, 32), g, { bas: 2, droite: 2 }); if (genre === 'normale') for (const x of [5, 47]) rayures(t, [x, 3, 4, 30], c2); if (ouverte) chaud(t, 10, 2, 36, 28, 'bas'); else { t.rect(10, 2, 36, 28, K); for (const x of [11, 28]) t.ombre(t.forme().rect(x, 3, 17, 14), VERT, o1); t.rect(25, 9, 2, 3, OR[1]); t.rect(29, 9, 2, 3, OR[1]); } t.contour(K); guirlande(t, [[3, 29], [16, 31], [28, 29], [40, 31], [53, 29]]); ruban(t, 28, 26, 0.55, n); return t; }
+  const t = new Toile(38, 62); t.ombre(t.forme().rect(2, 6, 34, 52), g, { bas: 3, droite: 2, haut: 1 }); if (genre === 'normale') { rayures(t, [2, 51, 33, 4], c2); } if (ouverte) chaud(t, 1, 14, 36, 36, 'cote'); else { t.rect(1, 14, 36, 36, K); for (const y of [15, 32]) { t.ombre(t.forme().rect(18, y, 18, 17), VERT, o1); t.rect(22, y + 4, 10, 9, VERT[0]); } t.rect(30, 28, 3, 2, OR[1]); t.rect(30, 34, 3, 2, OR[1]); } t.contour(K); t.ombre(t.forme().ovale(19, 5, 16, 3.2), NEIGE, o1); guirlande(t, [[2, 12], [19, 14], [36, 12]]); ruban(t, 19, 11, 0.55, n); return t;
+}

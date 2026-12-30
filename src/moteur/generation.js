@@ -3,8 +3,8 @@ export const SENS = { haut: [0, -1], bas: [0, 1], gauche: [-1, 0], droite: [1, 0
 export const INVERSE = { haut: 'bas', bas: 'haut', gauche: 'droite', droite: 'gauche' };
 const cle = (x, y) => `${x},${y}`, melange = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-// Beaucoup de lieux refusent une porte en haut ? Le chemin part alors plus souvent sur les côtés.
-const cotes = (e) => { const o = melange(Object.keys(SENS)), debout = (s) => s === 'haut' || s === 'bas'; return e.sansHaut?.length > 3 && Math.random() < 0.6 ? o.sort((a, b) => debout(a) - debout(b)) : o; };
+// Beaucoup de lieux refusent une porte en haut ? Le chemin part alors plus souvent sur les côtés. « zigzag » : au contraire, il monte et descend dès qu'il peut (étage long, la carte reste compacte).
+const cotes = (e) => { const o = melange(Object.keys(SENS)), debout = (s) => s === 'haut' || s === 'bas'; if (e.zigzag) return Math.random() < 0.8 ? o.sort((a, b) => debout(b) - debout(a)) : o; return e.sansHaut?.length > 3 && Math.random() < 0.6 ? o.sort((a, b) => debout(a) - debout(b)) : o; };
 
 export function genere(etage) { for (let i = 0; i < 20000; i++) { const s = essai(etage); if (s) return s; } throw new Error('étage impossible à générer'); }
 function essai(etage) {
@@ -21,8 +21,9 @@ function essai(etage) {
     if (!opt.length) return null; const n = pose(cur.gx + SENS[opt[0]][0], cur.gy + SENS[opt[0]][1], type, i / (etage.chemin.length - 1)); if (fond) n.fond = fond; relie(cur, n, opt[0], type === 'boss' ? 'boss' : 'normale'); cur = n; if (etage.jalons?.includes(type)) partie++; n.partie = partie;
   }
   for (const type of etage.annexes) {
-    const choix = melange(salles.filter((s) => s.type === 'combat')).flatMap((s) => cotes(etage).map((d) => [s, d])).find(([s, d]) => { const x = s.gx + SENS[d][0], y = s.gy + SENS[d][1]; return libre(x, y) && voisines(x, y) === 1 && permis(s, type, d); });
-    if (!choix) return null; const [s, d] = choix, n = pose(s.gx + SENS[d][0], s.gy + SENS[d][1], type, s.etape); n.annexe = true; n.partie = s.partie; relie(s, n, d, type === 'bonus' ? 'bonus' : 'normale');
+    const lieu = type === 'combat' ? etage.fondAnnexe : undefined;
+    const choix = melange(salles.filter((s) => s.type === 'combat')).flatMap((s) => cotes(etage).map((d) => [s, d])).find(([s, d]) => { const x = s.gx + SENS[d][0], y = s.gy + SENS[d][1]; return libre(x, y) && voisines(x, y) === 1 && permis(s, type, d, lieu); });
+    if (!choix) return null; const [s, d] = choix, n = pose(s.gx + SENS[d][0], s.gy + SENS[d][1], type, s.etape); n.annexe = true; if (lieu) n.fond = lieu; n.partie = s.partie; relie(s, n, d, type === 'bonus' ? 'bonus' : 'normale');
   }
   // Passage secret : la case libre qui touche le plus de salles ordinaires. Il ne relie jamais deux moments
   // de l'histoire : impossible d'atteindre le lac sans passer par le collège.

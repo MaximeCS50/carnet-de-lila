@@ -1,39 +1,47 @@
-// Les haltes de Noël : la cabane à chocolat, le calendrier de l'avent géant et l'igloo du père Noël (salle secrète).
+// Les haltes de Noël : la tour du vieux chapeau, le jardin aux boules de neige et l'igloo du père Noël (salle secrète).
 import { Cine } from '../../moteur/cinematique.js';
 import { P } from '../../moteur/effets.js';
+import { texte } from '../../moteur/images.js';
 import { son } from '../../audio/sons.js';
 import { TEXTES } from '../../textes/textes.js';
-import { partie } from '../../moteur/sauvegarde.js';
-import { vapeur } from '../vivant.js';
-const TC = TEXTES.chocolat, TA = TEXTES.avent, TAPIS = [150, 214];
+const TC = TEXTES.chapeau, TB = TEXTES.bataille;
+const joueUneFois = (s, jeu, id, rayon, scene, fin) => { if (s.data.fait || jeu.mode !== 'jeu' || Math.hypot(jeu.lila.x - s.rdv.x, (jeu.lila.y - s.rdv.y) * 1.2) > rayon) return; s.data.fait = true; new Cine(jeu, id).joue((c) => scene(c, s, jeu)).then(() => { jeu.cortege.oublie(); s.lache('coeur', s.ox + 160, s.oy + 236); if (fin) jeu.max?.raconte(fin, 3); }); };
 
-// Assis devant le feu, deux chocolats chauds. Beaucoup de chamallows.
-export const chocolat = {
-  monte(s) { if (!s.data.fait) s.rdv = { x: s.ox + TAPIS[0], y: s.oy + TAPIS[1] }; },
-  maj(s, jeu) { if (s.data.fait || jeu.mode !== 'jeu' || Math.hypot(jeu.lila.x - s.rdv.x, (jeu.lila.y - s.rdv.y) * 1.3) > 50) return; s.data.fait = true; new Cine(jeu, 'chocolat').joue((c) => goute(c, s, jeu)).then(() => { const l = jeu.lila; l.soigne(20); son('ramasse'); jeu.effets.eclat(l.x, l.y, { n: 12, image: P.coeur, teinte: 0xff9aa8, z: 26 }); jeu.effets.mot(l.x, l.y - 66, TC.effet, 0xff9aa8); }); },
+// ---------- La tour du vieux chapeau : il dit à chacun quelle est sa maison ----------
+const TABOURET = [257, 184], POSE = TABOURET[1] - 20;
+export const tour = {
+  monte(s, jeu) { const pose = (n, x, y, i = 0) => s.garde(jeu.add.image(s.ox + x, s.oy + y, n, i).setOrigin(0.5, 1).setDepth(100 + TABOURET[1])); pose('meuble-tabouret', ...TABOURET); s.chapeau = pose('meuble-chapeau', TABOURET[0], POSE).setDepth(101 + TABOURET[1]); s.solides.push({ x: s.ox + 236, y: s.oy + 166, l: 42, h: 18 }); if (!s.data.fait) s.rdv = { x: s.ox + 257, y: s.oy + 212 }; },
+  maj(s, jeu, dt) { if (jeu.mode === 'jeu' && Math.random() < dt * 1.2) jeu.effets.eclat(s.chapeau.x + 14, s.chapeau.y, { n: 1, image: P.note, teinte: 0xc0b0ff, z: 50, v: 8, haut: 20, grav: 0, vie: 1.6, taille: 0.5, profondeur: 900 }); joueUneFois(s, jeu, 'chapeau', 34, repartit, TC.apres); },
 };
-async function goute(c, s, jeu) {
-  const l = jeu.lila, L = l.pantin, m = jeu.max, M = m?.pantin, X = s.ox + TAPIS[0], Y = s.oy + TAPIS[1], f = jeu.effets, G = X - 24, D = X + 24; c.camera(X + 10, Y - 40, 1.6, 0.9); await Promise.all([c.marche(L, G, Y, 0.6), M && c.marche(M, D, Y, 0.7)]); L.regarde('droite'); M?.regarde('gauche'); if (!M) { son('gorgee'); await c.attendre(0.8); l.x = G; l.y = Y; return; }
-  const t = s.garde(jeu.add.image(X, Y - 10, 'objet-chocolats-chauds').setOrigin(0.5, 1).setDepth(400).setScale(0)); son('cadeau'); await c.bouge(t, { scale: 1 }, 0.3, 'Back.out'); const fume = (dt) => { if (Math.random() < dt * 5) vapeur(s, jeu, TAPIS[0], TAPIS[1] - 38, { profondeur: 410, taille: 0.45 }); }; c.anims.add(fume); await c.dire(TC.max1, 'max-adulte'); await c.dire(TC.lila1, 'lila-adulte'); for (let i = 0; i < 2; i++) { son('gorgee'); await c.attendre(0.65); }
-  // Il ne sait pas qu'il a de la crème partout
-  const creme = [-4, 0, 4].map((dx) => jeu.add.image(dx - 3, -27, 'particules', P.rond).setScale(0.6)); M.boite.add(creme); M.regarde('bas'); creme.forEach((q, i) => q.setX([-5, 0, 5][i])); son('ploc'); await c.attendre(0.5); L.expression('joie'); await c.dire(TC.max2, 'max-adulte'); await c.dire(TC.lila2, 'lila-adulte'); f.eclat(X, Y, { n: 8, image: P.coeur, teinte: [0xff9aa8, 0xffc0cc], z: 60, v: 30, haut: 36, grav: 6, vie: 1.4, profondeur: 900 }); await c.attendre(0.9); creme.forEach((q) => q.destroy()); L.expression('normal'); c.anims.delete(fume); await c.bouge(t, { scale: 0 }, 0.2); l.x = G; l.y = Y; m.x = D; m.y = Y; jeu.cortege.oublie();
+async function repartit(c, s, jeu) {
+  const l = jeu.lila, L = l.pantin, m = jeu.max, M = m?.pantin, h = s.chapeau, f = jeu.effets, X = s.ox, Y = s.oy, va = (p, x, y, t) => c.marche(p, X + x, Y + y, t); let parle = false; c.anims.add(() => { if (parle) h.setFrame(Math.floor(s.ta * 7) % 2 ? 2 : 1); });
+  const dit = async (t, apres = 1) => { parle = true; await c.dire(t, 'chapeau'); parle = false; h.setFrame(apres); }, sur = (p) => { h.setDepth(2000); son('souffle'); return c.bouge(h, { x: p.boite.x, y: p.boite.y - 40, scale: 0.8 }, 0.6, 'Back.out'); };
+  const maison = async (t, p) => { h.setFrame(3); son('fanfare'); f.secousse(1.6, 260); f.eclat(p.boite.x, p.boite.y, { n: 34, image: [P.papier, P.etoile], teinte: [0xffd24a, 0xff6a7a, 0x7ad0ff, 0x9aee8a], z: 70, v: 130, haut: 120, vie: 1.3, profondeur: 2100 }); const g = texte(jeu, X + 257, Y + 92, t, { k: 2.4, teinte: 0xffe9a8 }).setDepth(3000), q = g.scaleX; g.setScale(q * 0.3); p.expression('joie'); await c.bouge(g, { scaleX: q, scaleY: q }, 0.35, 'Back.out'); await c.attendre(1.3); await c.bouge(g, { alpha: 0 }, 0.25); g.destroy(); p.expression('normal'); };
+  c.camera(X + 257, Y + 152, 1.55, 0.9); await Promise.all([va(L, 226, 214, 0.6), M && va(M, 290, 214, 0.7)]); L.regarde('haut'); M?.regarde('haut'); await c.attendre(0.4); son('papier'); h.setFrame(1); await c.attendre(0.6); await dit(TC.chapeau1); await c.dire(TC.lila1, 'lila-adulte'); await dit(TC.chapeau2);
+  L.regarde('bas'); await sur(L); h.setFrame(4); son('sort'); await c.attendre(0.5); await dit(TC.chapeau3, 4); await c.dire(TC.lila2, 'lila-adulte'); await dit(TC.chapeau4); await maison(TC.maison, L);
+  if (M) { M.regarde('bas'); await sur(M); h.setFrame(4); son('sort'); await c.attendre(0.7); await dit(TC.chapeau5, 4); M.expression('mal'); await c.dire(TC.max1, 'max-adulte'); M.expression('normal'); await dit(TC.chapeau6, 4); await dit(TC.chapeau7); await maison(TC.maison2, M); }
+  son('souffle'); await c.bouge(h, { x: X + TABOURET[0], y: Y + POSE, scale: 1 }, 0.6, 'Sine.inOut'); h.setDepth(101 + TABOURET[1]).setFrame(0); L.expression('normal'); M?.expression('normal'); l.x = X + 226; l.y = Y + 214; if (m) { m.x = X + 290; m.y = Y + 214; }
 }
 
-// Le calendrier : les cases s'ouvrent une à une quand on longe le mur.
-const CASES = Array.from({ length: 24 }, (_, i) => [82 + (i % 8) * 50, 34 + ((i / 8) | 0) * 30]);
-export const avent = {
-  monte(s, jeu) {
-    s.data.cases ??= []; s.portillons = CASES.map(([x, y], i) => { const a = (n, k) => s.garde(jeu.add.image(s.ox + x - 14, s.oy + y - 2, n, k).setOrigin(0).setDepth(1.2)), o = s.data.cases.includes(i), c = a('meuble-chocolats-avent', (i * 7 + ((i / 8) | 0)) % 4).setVisible(o), p = a('meuble-portes-avent', i).setDepth(1.3).setVisible(!o); return { c, p }; }); s.patiente = 0;
-  },
-  entre(s, jeu, premiere) { if (premiere) jeu.time.delayedCall(3600, () => { if (jeu.salle === s && jeu.mode === 'jeu' && s.data.cases.length < 4) jeu.ui.dire(TA.indice, null, null, 3.4); }); },
-  maj(s, jeu, dt) {
-    s.patiente -= dt; const l = jeu.lila; if (s.patiente > 0 || jeu.mode !== 'jeu' || l.y - s.oy > 186 || s.data.cases.length === 24) return; const col = Math.round((l.x - s.ox - 82) / 50); if (Math.abs(l.x - s.ox - 82 - col * 50) > 24) return; const i = [2, 1, 0].map((r) => r * 8 + col).find((q) => CASES[q] && col >= 0 && col < 8 && !s.data.cases.includes(q)); if (i === undefined) return;
-    s.patiente = 0.13; s.data.cases.push(i); const { c, p } = s.portillons[i], x = c.x + 14, y = c.y + 10; son('papier'); son('souvenir'); jeu.tweens.add({ targets: p, scaleX: 0, duration: 160, ease: 'Quad.in', onComplete: () => p.setVisible(false) }); c.setVisible(true); jeu.effets.eclat(x, y, { n: 6, image: [P.etoile, P.coeur], teinte: [0xffe08a, 0xff9aa8, 0xffffff], z: 0, v: 44, haut: 26, vie: 0.7, profondeur: 3 });
-    if (s.data.cases.length === 24) jeu.time.delayedCall(500, () => { if (jeu.salle !== s) return; son('minuit'); jeu.max?.raconte(TA.fini, 3.4); s.lache(partie.souvenirs.includes('souvenir-avent') ? 'coeur' : 'souvenir-avent', s.ox + 200, s.oy + 214); s.lache('doudou', s.ox + 314, s.oy + 214); });
-  },
+// ---------- Le jardin : la bataille de boules de neige ----------
+export const jardin = {
+  monte(s) { if (!s.data.fait) s.rdv = { x: s.ox + 257, y: s.oy + 206 }; },
+  maj(s, jeu) { if (jeu.max) joueUneFois(s, jeu, 'bataille', 60, bataille); },
 };
+async function bataille(c, s, jeu) {
+  const l = jeu.lila, L = l.pantin, m = jeu.max, M = m.pantin, f = jeu.effets, X = s.ox, Y = s.oy + 204, G = X + 172, D = X + 342;
+  // Une boule vole en cloche de a vers b
+  const lance = async (de, vers, { taille = 1, rate = 0, duree = 0.42 } = {}) => { const b = s.garde(jeu.add.image(de, Y - 34, 'meuble-boule-de-neige').setDepth(2000).setScale(taille)), k = { t: 0 }, but = vers + rate, vol = () => b.setPosition(de + (but - de) * k.t, Y - 34 - Math.sin(k.t * Math.PI) * 34 + (rate ? k.t * 30 : 0)).setAngle(k.t * 500); c.anims.add(vol); son('glisse'); await c.bouge(k, { t: 1 }, duree, 'Linear'); c.anims.delete(vol); b.setVisible(false); son('neige'); f.eclat(but, Y, { n: 10 * taille, image: [P.rond, P.fumee], teinte: [0xffffff, 0xcfe0ff], z: rate ? 4 : 34, v: 80 * Math.min(2, taille), haut: 50, vie: 0.6, profondeur: 2100 }); };
+  c.camera(X + 257, s.oy + 164, 1.2, 0.8); await Promise.all([c.marche(L, G, Y, 0.8), c.marche(M, D, Y, 0.8)]); L.regarde('droite'); M.regarde('gauche'); await c.dire(TB.max1, 'max-adulte'); await c.dire(TB.lila1, 'lila-adulte'); L.pose(4); await c.attendre(0.25); L.pose(null); await lance(G, D); M.expression('mal'); M.boite.setAngle(8); await c.attendre(0.45); M.boite.setAngle(0); M.expression('normal'); await c.dire(TB.max2, 'max-adulte');
+  // Il vise très mal
+  for (const [r, d] of [[-90, -14], [70, 12], [-40, -12]]) { M.pose(4); await c.attendre(0.12); M.pose(null); const v = lance(D, G, { rate: r }); await c.attendre(0.14); son('rebond'); await c.bouge(L.boite, { y: Y + d }, 0.14, 'Quad.out'); await v; await c.bouge(L.boite, { y: Y }, 0.12); } L.expression('joie'); await c.dire(TB.lila2, 'lila-adulte');
+  // Et elle, elle en prépare une énorme
+  L.expression('normal').pose(4); const g = s.garde(jeu.add.image(G, Y - 62, 'meuble-boule-de-neige').setOrigin(0.5, 1).setDepth(2000).setScale(0.6)); for (let i = 1; i < 6; i++) { son('neige'); f.eclat(G, Y - 60, { n: 5, image: P.rond, teinte: 0xffffff, z: 20 + i * 6, v: 60, vie: 0.4, profondeur: 2100 }); await c.bouge(g, { scale: 0.6 + i * 0.95, angle: i * 40 }, 0.2, 'Back.out'); } await c.dire(TB.max3, 'max-adulte'); await c.dire(TB.lila3, 'lila-adulte'); g.setVisible(false); L.pose(null); await lance(G, D, { taille: 5, duree: 0.55 }); son('impact'); f.secousse(5, 420);
+  const n = s.garde(jeu.add.image(D, Y + 3, 'meuble-max-neige', 0).setOrigin(0.5, 1).setDepth(100 + Y - s.oy)); M.boite.setVisible(false); c.camera(X + 300, s.oy + 170, 1.6, 0.7); await c.attendre(1); await c.dire(TB.lila4, 'lila-adulte'); n.setFrame(1); son('ploc'); await c.attendre(0.25); n.setFrame(0); await c.dire(TB.max4, 'max-adulte'); L.expression('joie'); await c.dire(TB.lila5, 'lila-adulte'); n.setFrame(1); for (let i = 0; i < 5; i++) await c.bouge(n, { angle: i % 2 ? -4 : 4 }, 0.08); n.setAngle(0).setFrame(2); son('souffle'); await c.attendre(0.18); son('neige'); n.setVisible(false); M.boite.setVisible(true); M.expression('mal'); f.secousse(3, 260); f.eclat(D, Y, { n: 40, image: [P.rond, P.fumee], teinte: [0xffffff, 0xcfe0ff], z: 30, v: 170, haut: 100, vie: 0.9, profondeur: 2100 }); await c.attendre(0.6); M.expression('normal'); await c.dire(TB.max5, 'max-adulte'); await c.dire(TB.lila6, 'lila-adulte');
+  L.expression('normal').pose(null); M.expression('normal').pose(null); n.setVisible(false); g.setVisible(false); M.boite.setVisible(true).setAngle(0); l.x = G; l.y = Y; m.x = D; m.y = Y;
+}
 
-// L'igloo : le père Noël fait sa pause, et laisse traîner ses cadeaux.
+// ---------- L'igloo : le père Noël fait sa pause, et laisse traîner ses cadeaux ----------
 export const igloo = {
   fond: 'igloo',
   monte(s) { if (s.data.rempli) return; s.data.rempli = true; for (const [t, x, y] of [['doudou', 200, 220], ['coeur', 257, 232], ['doudou', 314, 220]]) s.lache(t, s.ox + x, s.oy + y, false); },
