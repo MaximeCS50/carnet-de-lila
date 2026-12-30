@@ -78,10 +78,10 @@ export const AMBIANCES = {
       if (parfois(dt, 1.2)) jeu.effets.eclat(s.ox + R(270, 400), s.oy + 60, { n: 1, image: P.note, teinte: 0xffe0b0, z: 0, v: 10, haut: 22, grav: 0, vie: 1.6, taille: 0.5, profondeur: 1.7 });
     },
   },
-  // ---------- Chez nous, le mur du calendrier ----------
-  avent: {
-    monte(s, jeu) { s.lampes = [lueur(s, jeu, 72, 118, 0xffb04a, 1, 0.4), ...lampions(s, jeu, Array.from({ length: 13 }, (_, i) => [118 + i * 23, 24 + (i % 2) * 3]))]; },
-    maj(s, jeu, dt) { respire(s.lampes, s.ta, 3, 0.6); if (parfois(dt, 5)) jeu.effets.eclat(s.ox + R(50, 90), s.oy + 32, { n: 1, image: P.carre, teinte: 0xffffff, z: 0, v: 3, haut: -16, grav: 3, vie: 1.9, taille: 0.3, profondeur: 1.15 }); },
+  // ---------- Chez nous, le grand rangement ----------
+  rangement: {
+    monte(s, jeu) { s.lampes = [lueur(s, jeu, 185, 64, 0xffb04a, 0.8, 0.4), ...lampions(s, jeu, Array.from({ length: 9 }, (_, i) => [48 + i * 19, 20 + (i % 2) * 3]))]; },
+    maj(s, jeu, dt) { respire(s.lampes, s.ta, 3, 0.6); if (parfois(dt, 5)) jeu.effets.eclat(s.ox + R(218, 258), s.oy + 34, { n: 1, image: P.carre, teinte: 0xffffff, z: 0, v: 3, haut: -14, grav: 3, vie: 1.8, taille: 0.3, profondeur: 1.1 }); },
   },
   tour: {
     monte(s, jeu) { s.lampes = [lueur(s, jeu, 70, 84, 0xffb84a, 1.2, 0.5), lueur(s, jeu, 444, 84, 0xffb84a, 1.2, 0.5), lueur(s, jeu, 257, 52, 0x7a9aff, 2, 0.2)]; s.cercle = lueur(s, jeu, 257, 200, 0xa08aff, 5, 0.16, 2); },

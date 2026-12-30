@@ -70,7 +70,8 @@ const SONS = {
   gong: () => { for (const [f, d, v] of [[98, 2.6, 0.22], [147, 2, 0.12], [233, 1.5, 0.09], [311, 1, 0.06], [523, 0.5, 0.04]]) note({ f, f2: f * 0.985, d, v, onde: 'sine', vibre: true }); souffle({ f: 900, f2: 200, d: 0.4, v: 0.16, type: 'lowpass' }); },
   souvenir: () => { const f = [523, 587, 659, 784, 880, 1047, 1175][(Math.random() * 7) | 0]; note({ f, d: 0.7, v: 0.07, onde: 'sine' }); note({ f: f * 3, d: 0.16, v: 0.014, onde: 'sine' }); },
   fusee: () => note({ f: 420, f2: 1900, d: 0.7, v: 0.028, onde: 'sine', vibre: true }), petard: () => { souffle({ f: 900, f2: 160, d: 0.4, v: 0.13, type: 'lowpass' }); note({ f: 150, f2: 45, d: 0.2, v: 0.11, onde: 'triangle' }); for (let i = 0; i < 7; i++) souffle({ f: 5000, t: 0.12 + Math.random() * 0.45, d: 0.02, v: 0.06, type: 'highpass' }); },
-  // Étage 6 : Noël
+  // Étage 6 : Noël. « range » : une note plus haute à chaque objet rangé
+  range: (n = 0) => { const f = 392 * 2 ** ([0, 2, 4, 7, 9][n % 5] / 12 + Math.floor(n / 5)); note({ f, d: 0.22, v: 0.13, onde: 'triangle' }); note({ f: f * 2, t: 0.05, d: 0.4, v: 0.05, onde: 'sine' }); souffle({ f: 900, f2: 400, d: 0.05, v: 0.1 }); }, prend: () => note({ f: 420 * h(), f2: 640, d: 0.06, v: 0.08, onde: 'triangle' }),
   neige: () => { for (let i = 0; i < 3; i++) souffle({ f: 2600 - i * 500, f2: 900, t: i * 0.045, d: 0.06, v: 0.11, q: 0.8 }); },
   papier: () => { for (let i = 0; i < 6; i++) souffle({ f: 2400 + Math.random() * 3200, t: i * 0.04 + Math.random() * 0.02, d: 0.035, v: 0.13, q: 1.4 }); },
   verre: () => { suite([2637, 3136, 2349, 3520, 2794], 0.035, { v: 0.045, onde: 'sine', d: 0.22 }); souffle({ f: 6200, f2: 3000, d: 0.2, v: 0.1, type: 'highpass' }); },
@@ -87,4 +88,4 @@ const SONS = {
 const dernier = {}; let muetJusqua = 0;
 // Coupe les bruitages un instant : quand on passe une scène, ils ne partent pas tous à la fois.
 export function silence(s) { if (au.c) muetJusqua = au.c.currentTime + s; }
-export function son(nom) { if (!au.c || au.c.state !== 'running') return; const t = au.c.currentTime; if (t < muetJusqua || t - (dernier[nom] ?? -1) < 0.03) return; dernier[nom] = t; SONS[nom]?.(); }
+export function son(nom, o) { if (!au.c || au.c.state !== 'running') return; const t = au.c.currentTime; if (t < muetJusqua || t - (dernier[nom] ?? -1) < 0.03) return; dernier[nom] = t; SONS[nom]?.(o); }

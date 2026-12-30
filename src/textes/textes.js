@@ -121,7 +121,7 @@ export const TEXTES = {
     'souvenir-photomaton': [`Le photomaton`, `Trois photos, trois grimaces, aucune sérieuse.`], 'souvenir-marque': [`Le marque-page`, `Il est resté page 12 pendant tout un hiver.`], 'souvenir-plan': [`Le plan du métro`, `Tous les chemins mènent à Saint-Michel.`],
     'souvenir-cles': [`Les clés de chez nous`, `Deux trousseaux, une seule porte. Enfin.`], 'souvenir-vinyle': [`Notre premier vinyle`, `Acheté avant la table, avant les chaises, avant tout.`], 'souvenir-raclette': [`La première raclette`, `Par terre, sur un carton. La meilleure de toutes.`],
     'souvenir-serviette': [`L'éléphant en serviette`, `On n'a jamais osé le déplier.`], 'souvenir-elephant': [`Le petit éléphant en bois`, `Marchandé dix minutes. On a payé plein tarif.`], 'souvenir-ticket': [`Le ticket du taxi-bateau`, `Trois pièces, et tout le fleuve avec.`], 'souvenir-recette': [`La recette du kra pao`, `« Beaucoup de basilic. » C'est tout ce qui est écrit.`],
-    'souvenir-avent': [`Le calendrier de l'avent`, `Vingt-quatre cases. Dont une avec tes empreintes. Enfin, les miennes.`], 'souvenir-boule': [`Notre première boule`, `Toujours accrochée en premier. Toujours de travers.`], 'souvenir-feu': [`Le feu d'artifice du 31`, `Le même quai, le même froid, la même main.`], 'souvenir-paquet': [`La photo de famille`, `Cinq boss, un paquet vide, et Max qui cligne des yeux.`],
+    'souvenir-avent': [`Le calendrier de l'avent`, `Vingt-quatre cases, vidées le premier décembre. Je ne dirai pas par qui.`], 'souvenir-boule': [`Notre première boule`, `Toujours accrochée en premier. Toujours de travers.`], 'souvenir-feu': [`Le feu d'artifice du 31`, `Le même quai, le même froid, la même main.`], 'souvenir-paquet': [`La photo de famille`, `Cinq boss, un paquet vide, et Max qui cligne des yeux.`],
     'souvenir-voyage': [`Notre carnet de voyage`, `Quatre villes, deux écritures, beaucoup de taches.`], 'souvenir-photo': [`La photo du radeau`, `Floue, décadrée, un cormoran au milieu. Parfaite.`], 'souvenir-lampion': [`Le petit lampion`, `On a mis un vœu dedans. Il s'est déjà réalisé.`], 'souvenir-telepherique': [`Le ticket du téléphérique`, `La ville tout en bas, et ta main dans la mienne.`], 'souvenir-cristal': [`L'éclat de la grotte`, `Il change de couleur quand tu souris. Je crois.`],
   },
 
@@ -215,16 +215,15 @@ export const TEXTES = {
   // ---------- Étage 6 : Noël ----------
   noel: {
     debut: `Décembre. On avait dit « juste deux ou trois guirlandes ».`, bienvenue: `J'ai un peu décoré. Un peu beaucoup. Fais le tour !`,
-    tele: `La nouvelle série des sorciers. « Un épisode et au lit. » Menteurs.`, calendrier: `Tu as déjà ouvert la case de demain ? …Moi aussi.`, chocolats: `Ils sont pour toi. J'en ai goûté un. Ou six.`, sapin: `Il n'est pas de travers. C'est l'appartement qui penche.`, plaid: `Le plaid ! Un par couple. C'est là que ça se complique.`,
+    tele: `La nouvelle série des sorciers. « Un épisode et au lit. » Menteurs.`, films: `L'affiche des cent films. On en est à quatre. On progresse.`, chocolats: `Ils sont pour toi. J'en ai goûté un. Ou six.`, sapin: `Il n'est pas de travers. C'est l'appartement qui penche.`, plaid: `Le plaid ! Un par couple. C'est là que ça se complique.`,
     boule1: `Elle est à toi, cette boule à neige ?`, boule2: `Je croyais qu'elle était à toi.`, boule3: `…Bon. Secoue-la, pour voir ?`, boule4: `Euh… Lila ? Il neige. Dans le salon.`, boule5: `Donne-moi la main !`, dehors: `C'est comme ça qu'on a raté le dîner.`,
   },
-  // Le mois de décembre : le calendrier, le voleur de chocolats, et la vraie boîte
-  avent: { indice: `Chez nous ? Au milieu de la neige ? Et ce calendrier…`, jour: (n) => (n === 1 ? `1er décembre` : `${n} décembre`), nuit: `Trois heures du matin`, effet: `Le plein de chocolat !`,
-    debut: `Tout le mois de décembre, on a eu notre rituel.`, max1: `Une case par jour. Chacun son tour. C'est la règle.`, lila1: `Une par jour. Toi. Tu vas tenir ?`, max2: `Je suis un adulte, Lila.`,
-    nuit1: `Max. Il est trois heures du matin.`, nuit2: `Je vérifiais la date.`, nuit3: `Avec la bouche ?`, nuit4: `…Elle a l'air bonne, la date.`,
-    vide1: `Elle est vide.`, vide2: `Ah bon ? Les usines, de nos jours…`, vide3: `Tu en as sur le menton.`, vide4: `C'est ma barbe.`,
-    boite1: `Bon. J'avais prévu le coup.`, boite2: `Une boîte entière. Rien que pour toi. Personne d'autre n'y touche.`, boite3: `Toute la boîte ? Pour moi toute seule ?`, boite4: `Toute seule. Je ne regarde même pas.`, boite5: `Allez. Un. Parce que c'est Noël.`, boite6: `J'ai dit UN.`, boite7: `Le deuxième, c'était pour vérifier le premier.`,
-    mot1: `« La suite est sous le sapin »… C'est toi, M ?`, mot2: `Aucune idée. Mais il a une belle écriture.`,
+  // Le grand rangement : le placard qui explose, puis le calendrier gagné. « dit » : ce que Max marmonne sous le tas quand on prend cet objet.
+  rangement: { titre: `Range tout !`, aide: `Fais glisser chaque chose à sa place`, compte: (n, total) => `${n} / ${total}`, gagne: `Nickel !`, gagne2: `Même Max est à sa place.`, effet: `Le plein de chocolat !`,
+    debut1: `Tiens. C'est propre, ici.`, debut2: `J'ai tout rangé. Tout seul. Ne me remercie pas.`, debut3: `Tout ? Et où ça ?`, debut4: `…N'ouvre pas le placard.`, debut5: `Il respire, ou c'est moi ?`, debut6: `…Je gère.`,
+    dit: { manteau: `Ah. On respire mieux.`, guirlande: `Doucement, je crois que je suis branché.`, coussin: `Non ! Pas le coussin, j'étais bien.`, chaussette: `Elle était propre. Presque.`, livres: `Celui-là, je l'ai presque lu.`, cadre: `Nous, bien au milieu.`, tasse: `Il reste du chocolat, dedans ?`, plante: `Elle est vivante ? …Moi aussi, merci.`, pull: `Celui avec le renne. Le meilleur.` },
+    touche: [`Eh ! Ça chatouille.`, `Moi, je supervise.`, `Les chaussettes d'abord.`], chat1: `Curry. Non. Curry…`, chat2: `Cette fois, ce n'est PAS moi !`, dernier: `Je ne suis pas un objet.`, porte: `Repose-moi ! …Non, continue, c'est bien.`, tombe: `Aïe. Le fauteuil, c'est là-bas.`,
+    fin1: `Bravo ! Tu as gagné… le calendrier de l'avent.`, fin2: `Une case par jour, chacun son tour. Promis ?`, fin3: `Promis.`, plus: `Cinq minutes plus tard`, fin4: `Lila. On est le PREMIER décembre.`, fin5: `J'ai pris de l'avance.`, fin6: `Et moi, j'ai quoi ?`, fin7: `Toi, tu as la joie d'offrir.`,
   },
   // Notre première boule de Noël, accrochée ensemble
   sapin: {

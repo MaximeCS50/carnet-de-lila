@@ -1,4 +1,4 @@
-// Étage 6, à l'intérieur : le mur du calendrier et le coin du sapin (chez nous), la grande salle du château des sorciers, l'atelier des cadeaux et l'igloo.
+// Étage 6, à l'intérieur : le coin du sapin (chez nous), la grande salle du château des sorciers, l'atelier des cadeaux et l'igloo.
 import { grain, mosaique, lattes, briques, colleBas } from './decor.mjs';
 import { ecris, largeur } from './police.mjs';
 import { paquet, guirlande, bonhommeEpice, KRAFT, PAPIER } from './noel.mjs';
@@ -6,7 +6,7 @@ import { K, W, NEIGE, NEIGEN, SAPIN, ROUGE, OR, BOIS, EPICE, VERT, BLEU, NACRE, 
 import { sapinFete, collines } from './noel-dehors.mjs';
 import { neige } from './noel.mjs';
 import { monstera } from './plantes.mjs';
-export const HAUT_DEDANS = { 'coin-sapin': 128, avent: 130, 'grande-salle': 118, atelier: 110, tour: 112, igloo: 100 };
+export const HAUT_DEDANS = { 'coin-sapin': 128, 'grande-salle': 118, atelier: 110, tour: 112, igloo: 100 };
 const PETROLE = ['#0e3c4c', '#165a6c', '#2a7c8c'], GRIS = ['#5a6a80', '#8296ac', '#b0c0d0'], CHENE = ['#a87c4c', '#d8ac74', '#f4d4a4'], DEDANS = { m: ['#0a2230', '#103442', '#1e5262'], plinthe: ['#8a5a38', '#f0ece4', W], cote: [PETROLE[0], PETROLE[1]] };
 // Un parquet en chevrons, chaud et ciré
 const chevrons = (t, y0, c = ['#5a3020', '#8a5232', '#b87c4c']) => { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const k = (x - x0) / 26 | 0, u = (x - x0) % 26, v = y + (k % 2 ? u : 26 - u) * 0.7, j = Math.floor(v / 9), h = Math.sin(j * 12.9 + k * 78.2) * 43758.5, q = h - Math.floor(h); t.px(x, y, u === 0 || v - j * 9 < 1 ? c[0] : v - j * 9 < 2 ? melange(c[1], c[2], 0.6) : melange(melange(c[0], c[1], 0.7), c[2], q * 0.45)); } };
@@ -29,26 +29,6 @@ export function coinSapin() {
   for (const [X, c] of [[m + 6, VERT], [m + 120, ROUGE]]) { t.ombre(t.forme().rect(X, y0 - 27, 6, 10), c, { bas: 0, droite: 1 }); t.rect(X + 2, y0 - 31, 1, 4, '#fff0c0'); lumiere(t, X + 3, y0 - 32, 13, 13, '#ffc860', 0.7, 4); t.rect(X + 2, y0 - 34, 2, 3, '#ffe088'); }
   colleBas(t, monstera(), 92, y0 + 34); tapis(t, cx - 20, y0 + 82, 100, 42, ['#7a1c2c', '#b03444', '#dc5c64'], '#ffe4c8');
   refletsSol(t, y0 + 14, [[398, 60, '#6a9aff', 50], [90, 40, '#8a9ae0', 40]], 0.35); lumiere(t, 232, y0 + 6, 130, 92, '#ffd890', 0.5, 6); lumiere(t, cx, 210, 200, 90, '#ffc888', 0.24); return finit(t, y0, { ombre: '#08182c', force: 0.6 });
-}
-
-// ---------- Le mur du calendrier ----------
-// Chez nous, en décembre : la grande maison de bois aux vingt-quatre portes, sa banquette, le portemanteau. Les portes et le ciel de la fenêtre sont posés dans le jeu.
-export const CASES = Array.from({ length: 24 }, (_, i) => [145 + (i % 8) * 32, 47 + ((i / 8) | 0) * 24]);
-export function avent() {
-  const t = neuve(), y0 = HAUT_DEDANS.avent, al = hasard(75); chevrons(t, y0, ['#54301e', '#8a5636', '#bc8450']);
-  murs(t, ...cadreNuit((_, x, y, a, b) => {
-    t.rect(x, y, a, b, '#7a2234'); for (let i = 0; i < a; i++) if (i % 14 < 7) t.rect(x + i, y, 1, 88, '#862a3c'); for (let j = 0; j < 6; j++) for (let i = 0; i < 34; i++) t.texte(x + 1 + i * 14, y + 4 + j * 15 + (i % 2) * 7, ['..J..', '..J..', 'JJJJJ', '.JJJ.', '.J.J.'], { J: '#a04a54' }); t.rect(x, y + 88, a, 3, '#f4e8d8'); t.rect(x, y + 91, a, y0 - y - 91, '#ecdcc8'); for (let i = 0; i < a; i += 30) { t.rect(x + i, y + 94, 1, y0 - y - 94, '#c8b49c'); const w = Math.min(22, a - i - 6); t.rect(x + i + 4, y + 96, w, 18, '#f8ecdc'); t.rect(x + i + 4, y + 96, w, 1, '#d8c4ac'); }
-    fenetre(t, 44, 28, 52, 52, al); { const p = []; for (let i = 0; i <= 12; i++) p.push([38 + i * 5.4, 24 - Math.sin(i / 12 * 3.14) * 4]); branche(t, p, { ep: 4, pas: 16, lampes: 9 }); }
-    // la maison du calendrier
-    lumiere(t, 257, 66, 170, 74, '#ffd890', 0.5, 6); t.ombre(t.forme().rect(122, 32, 270, 80), ['#5a2c1c', '#a86a3c', '#e0a468'], { bas: 3, droite: 4 }); for (let j = 36; j < 110; j += 8) t.rect(123, j, 264, 1, '#8c5430'); t.ombre(t.forme().poly([[110, 36], [150, 12], [364, 12], [404, 36]]), ['#7a1428', '#b82c40', '#e86a6a'], { bas: 0, droite: 4 }); for (let j = 16; j < 36; j += 5) for (let i = 0; i < 40; i++) { const X = 112 + i * 7.4 + (j % 2) * 3, m = 40 - (j - 12) * 1.66; if (X > 112 + m && X < 398 - m) t.rect(X | 0, j, 6, 1, '#8e1c30'); } t.ombre(t.forme().poly([[106, 36], [148, 9], [366, 9], [408, 36], [400, 40], [362, 16], [152, 16], [114, 40]]), NEIGE, { bas: 3, droite: 3 }); for (let i = 150; i < 364; i += 5) t.rect(i, 16, 1, 2 + (i * 7) % 5, i % 2 ? NEIGE[2] : NEIGE[1]); t.rect(112, 36, 290, 3, '#f4e8d8'); guirlande(t, 112, 38, 402, 38, 2, 9, { lueur: 0.6 }); t.ombre(t.forme().rect(330, 2, 14, 16), ['#7a3a3a', '#b05a4c', '#e08a70'], o1); bourrelet(t, 328, 346, 4, 3);
-    CASES.forEach(([X, Y]) => { t.rect(X - 16, Y - 12, 32, 25, '#5a2c1c'); t.rect(X - 15, Y - 11, 30, 23, '#f4dcb8'); t.rect(X - 14, Y - 10, 28, 21, '#3a1a18'); }); { const E = 'DÉCEMBRE', w = E.length * 6 + 20; t.ombre(t.forme().rect(257 - w / 2, 19, w, 13), ['#8a5a18', '#e8b040', '#ffe8a0'], o1); centre(t, E, 257, 22, '#6a1020'); } for (const X of [116, 398]) sucre(t, X, 112, 40, X < 200 ? -1 : 1);
-    // le portemanteau : deux manteaux, deux écharpes, un bonnet
-    t.ombre(t.forme().rect(414, 34, 62, 6), CHENE, o1); [[422, ['#3c2a5a', '#6a4a94', '#a080cc'], 40], [442, ['#1c2c44', '#34506e', '#6a8cac'], 46], [462, ROUGE, 26]].forEach(([X, c, h], i) => { t.rect(X, 40, 2, 4, OR[1]); if (i < 2) { t.ombre(t.forme().poly([[X - 3, 43], [X + 5, 43], [X + 10, 52], [X + 9, 44 + h], [X - 7, 44 + h], [X - 8, 52]]), c, o2); t.rect(X + 1, 48, 1, h - 6, c[0]); for (let j = 54; j < 40 + h; j += 9) t.px(X + 3, j, OR[1]); } else { t.ombre(t.forme().rect(X - 2, 43, 5, h + 8).rect(X + 3, 43, 4, h), c, o1); for (let j = 48; j < 72; j += 6) t.rect(X - 2, j, 9, 2, W); } }); guirlande(t, 408, 24, 486, 20, 6, 11, { d: 2, lueur: 0.6 });
-  }, y0, { m: ['#3a0c1c', '#521626', '#7a2c3c'], plinthe: ['#8a5a38', '#f0ece4', W], cote: ['#5a1828', '#7a2234'] }));
-  // sous le calendrier, la banquette et ses coussins ; la console et ses bougies sous la fenêtre
-  t.peint(t.forme().ovale(257, y0 + 16, 134, 7), '#1a101866'); t.ombre(t.forme().rect(136, y0 - 6, 242, 18), CHENE, { bas: 3, droite: 3 }); for (let i = 0; i < 4; i++) { t.rect(142 + i * 60, y0 - 2, 52, 11, '#c0905c'); t.rect(142 + i * 60, y0 - 2, 52, 1, CHENE[0]); t.rect(166 + i * 60, y0 + 1, 5, 2, OR[0]); } t.ombre(t.forme().rect(134, y0 - 11, 246, 8), VERT, { bas: 3, droite: 2 }); for (const [X, c, k] of [[148, ROUGE, 0], [172, NACRE, 1], [342, VIOLET, 1], [366, ROUGE, 0]]) { t.ombre(t.forme().ovale(X, y0 - 15, 11, 8, 3.4), c, o2); if (k) t.texte(X - 3, y0 - 18, ['.R.R.R.', 'RRRRRRR', 'RRRRRRR', '.RRRRR.', '..RRR..', '...R...'], { R: c === NACRE ? ROUGE[1] : '#e8d0ff' }); else for (const d of [-5, 0, 5]) t.rect(X + d, y0 - 21, 1, 12, '#ffb0a8'); }
-  t.ombre(t.forme().rect(44, y0 - 24, 56, 5), CHENE, o1); for (const X of [48, 92]) t.rect(X, y0 - 19, 4, 24, CHENE[0]); t.ombre(t.forme().rect(46, y0 - 4, 52, 4), CHENE, o1); for (const [X, h] of [[54, 12], [62, 8], [84, 10]]) { t.ombre(t.forme().rect(X, y0 - 24 - h, 5, h), PAPIER, o1); t.rect(X + 2, y0 - 29 - h, 2, 4, '#ffd24a'); lumiere(t, X + 3, y0 - 28 - h, 14, 14, '#ffc860', 0.7, 4); } paquet(t, 50, y0 - 16, 18, 12, ROUGE, OR); paquet(t, 74, y0 - 14, 14, 10, BLEU, NACRE); for (const [X, c] of [[424, ['#3c2024', '#6a4034', '#a06a50']], [446, ['#2c2a44', '#4a4868', '#8280a0']]]) for (const d of [0, 9]) t.ombre(t.forme().rect(X + d, y0 - 14, 6, 12).rect(X + d, y0 - 6, 8, 5), c, o1);
-  tapis(t, cx, 220, 128, 44, ['#1c4a3c', '#2a7056', '#4a9a78'], '#ffe4c8'); lumiere(t, cx, y0 + 20, 170, 60, '#ffd890', 0.45, 6); lumiere(t, cx, 214, 210, 90, '#ffc888', 0.24); return finit(t, y0, { ombre: '#280c18', force: 0.6, cadre: { boules: [ROUGE, OR, NACRE] } });
 }
 
 // ---------- La grande salle du château des sorciers ----------
@@ -81,11 +61,6 @@ const C1 = ['#dc9c84', '#ffd0b8', '#ffe8dc'];
 
 export const bougie = (i) => { const t = new Toile(12, 30); t.ombre(t.forme().rect(4, 11, 5, 16), ['#c8b498', '#fff4dc', W], { bas: 1, droite: 1 }); t.rect(3, 13, 2, 5 + i, '#fff4dc'); t.rect(6, 8, 1, 3, K); t.ombre(t.forme().ovale(6.5 + (i - 1) * 0.6, 5.5, 2.4, 4).poly([[6.5 + (i - 1), 0], [9, 5], [4, 5]]), ['#ff9a2c', '#ffd84a', '#fff8d0'], { bas: 1, droite: 1 }); return t; };
 
-// Une petite porte : fermée (la case de chaque numéro), puis ouverte sur son chocolat.
-const COUL_PORTES = [['#1c5a42', '#2f8a5a', '#8ad8a0'], ['#a8741c', '#e8b040', '#ffe8a0'], ['#c0b4c0', '#fff4ec', W], ['#1c3a8a', '#3a62c8', '#8ab0ff']];
-export const portesAvent = () => Array.from({ length: 24 }, (_, i) => { const t = new Toile(28, 21), c = COUL_PORTES[(i * 5 + (i / 8 | 0)) % 4], n = String([7, 16, 3, 21, 12, 1, 18, 9, 14, 5, 22, 10, 19, 2, 24, 13, 4, 17, 8, 20, 11, 23, 6, 15][i]); t.ombre(t.forme().rect(0, 0, 28, 21), c, { bas: 2, droite: 2 }); t.rect(24, 10, 2, 2, c === COUL_PORTES[1] ? ROUGE[1] : OR[1]); const w = largeur(n); ecris(t, n, Math.round(13 - w / 2), 7, c === COUL_PORTES[2] || c === COUL_PORTES[1] ? ROUGE[0] : W); return t; });
-// 0 à 3 : les chocolats ; 4 : la case vide, trois miettes ; 5 : la case 24, avec son petit mot
-export const chocolatsAvent = () => [0, 1, 2, 3, 4, 5].map((i) => { const t = new Toile(28, 21), c = ['#4a2418', '#7c4228', '#b4744c']; if (i === 4) { t.rect(0, 0, 28, 21, '#8a2434'); t.rect(0, 0, 28, 3, '#5a1420'); t.rect(0, 0, 3, 21, '#6a1a28'); t.texte(9, 5, ['.RR...RR.', 'RRRR.RRRR', 'RRRRRRRRR', '.RRRRRRR.', '..RRRRR..', '...RRR...', '....R....'], { R: '#c84a5a' }); for (const [x, y] of [[8, 17], [13, 18], [19, 16], [17, 18]]) t.rect(x, y, 2, 1, c[2]); return t; } if (i === 5) { lumiere(t, 14, 10, 16, 12, '#ffe0a0', 0.8); t.rect(6, 5, 16, 11, '#fff8ea'); ligne(t, 6, 5, 14, 11, '#d8b8a0'); ligne(t, 21, 5, 14, 11, '#d8b8a0'); t.rect(12, 9, 4, 4, ROUGE[1]); return t; } lumiere(t, 14, 10, 14, 10, '#ffe0a0', 0.5); if (i === 0) t.ombre(t.forme().ovale(11.5, 8.5, 4.2, 4).ovale(16.5, 8.5, 4.2, 4).poly([[7.4, 10], [20.6, 10], [14, 18]]), c, { bas: 1, droite: 1 }); else if (i === 1) t.texte(7, 3, ['......C......', '.....CDC.....', '....CDDDC....', 'CCCCDDDDDCCCC', '.CDDDDDDDDDC.', '..CDDDDDDDC..', '...CDDDDDC...', '..CDDDCDDDC..', '..CDDC.CDDC..', '..CC.....CC..'], { C: c[1], D: c[2] }); else if (i === 2) t.ombre(t.forme().poly([[14, 2], [19, 8], [17, 8], [21, 14], [16, 14], [16, 18], [12, 18], [12, 14], [7, 14], [11, 8], [9, 8]]), c, { bas: 1, droite: 1 }); else { t.ombre(t.forme().rect(8, 5, 12, 11), c, { bas: 2, droite: 2 }); t.rect(13, 5, 2, 11, c[2]); t.rect(8, 9, 12, 2, c[2]); } return t; });
 
 
 // ---------- L'atelier des cadeaux ----------
@@ -140,4 +115,4 @@ export function igloo() {
   // la montagne de courrier, la lampe, les cadeaux en vrac
   for (let i = 0; i < 46; i++) { const X = 60 + al() * 62 | 0, Y = 160 - al() * (30 - Math.abs(X - 90) * 0.7) | 0; t.rect(X, Y, 12, 8, i % 5 ? '#fff4e4' : '#ffe0e4'); ligne(t, X, Y, X + 6, Y + 4, '#c8b0a8'); ligne(t, X + 11, Y, X + 6, Y + 4, '#c8b0a8'); t.rect(X + 5, Y + 4, 2, 2, ROUGE[1]); t.rect(X, Y + 8, 12, 1, '#8a90b8'); } for (const [X, Y, w, h, c, q] of [[392, 128, 28, 24, ROUGE, OR], [424, 136, 24, 18, VERT, ROUGE], [450, 130, 20, 22, BLEU, NACRE], [404, 112, 22, 16, OR, ROUGE], [428, 118, 20, 16, VIOLET, OR]]) paquet(t, X, Y, w, h, c, q); refletsSol(t, y0, [[257, 60, '#4af0a8', 70], [100, 30, '#ffc860', 40], [414, 30, '#ffc860', 40]], 0.4); lumiere(t, cx, 200, 190, 90, '#ffd8a0', 0.44, 6); return finit(t, y0, { ombre: '#081c50', force: 0.6, cadre: { boules: [ROUGE, NACRE, BLEU] } });
 }
-export const DEDANS_NOEL = { 'coin-sapin': coinSapin, avent, 'grande-salle': grandeSalle, atelier, tour, igloo };
+export const DEDANS_NOEL = { 'coin-sapin': coinSapin, 'grande-salle': grandeSalle, atelier, tour, igloo };

@@ -2,6 +2,7 @@
 import { porteNoel } from './portes-noel.mjs';
 import { FETE_NOEL } from './noel-fete.mjs';
 import { FINAL_NOEL } from './noel-final.mjs';
+import { rangement, MEUBLES_RANGEMENT, BAZAR } from './noel-rangement.mjs';
 import { OBSTACLES_FETE, MEUBLES_FETE, teteChapeau } from './accessoires-fete.mjs';
 import { ANCIENS } from './anciens.mjs';
 import { Toile } from './toile.mjs';
@@ -90,7 +91,7 @@ export function planches(part = [0, 1]) {
   for (const n of Object.keys(accTete)) met(`acc-${n}`, () => DIRS.flatMap((d) => EXPR.map(() => caseAcc('tete', n, d, 0))));
   for (const n of Object.keys(accCorps)) met(`acc-${n}`, () => DIRS.flatMap((d) => [0, 1, 2, 3, 4].map((i) => caseAcc('corps', n, d, i))));
   for (const n of ['minette', 'curry']) { met(n, () => chat(n)); met(`objet-${n}`, () => chat(n)); }
-  for (const [n, f] of tous(FONDS, FONDS2, { rue, 'saint-michel': saintMichel }, DEHORS, DEDANS, LIEUX_JOUR, LIEUX_JOUR2, LIEUX_JOUR3, { marche, magasin }, CHEZ_NOUS, G.FONDS_GARE, VILLES_HK, VILLES_SZ, VILLES_GL, VILLES_CQ, VOYAGE, HALTES, FONDS_TH, DEHORS_NOEL, DEDANS_NOEL, FETE_NOEL, FINAL_NOEL)) met(`fond-${n}`, () => f());
+  for (const [n, f] of tous(FONDS, FONDS2, { rue, 'saint-michel': saintMichel }, DEHORS, DEDANS, LIEUX_JOUR, LIEUX_JOUR2, LIEUX_JOUR3, { marche, magasin }, CHEZ_NOUS, G.FONDS_GARE, VILLES_HK, VILLES_SZ, VILLES_GL, VILLES_CQ, VOYAGE, HALTES, FONDS_TH, DEHORS_NOEL, DEDANS_NOEL, FETE_NOEL, FINAL_NOEL, { rangement })) met(`fond-${n}`, () => f());
   for (const [n, f] of tous(OBSTACLES, OBSTACLES2, OBSTACLES3, OBSTACLES4, OBSTACLES_TH, OBSTACLES_NOEL, OBSTACLES_FETE)) met(`obs-${n}`, () => f());
   met('socle', () => socle());
   for (const [n, e] of tous(ENNEMIS, ENNEMIS2, ENNEMIS3, ENNEMIS4, ENNEMIS_TH, ENNEMIS_NOEL)) met(`en-${n}`, () => imagesEnnemi(e));
@@ -99,7 +100,7 @@ export function planches(part = [0, 1]) {
   for (const [n, f] of tous(O.OBJETS, J.OBJETS3, V.OBJETS4, TH.OBJETS_TH, No.OBJETS_NOEL)) met(`objet-${n}`, () => icone(f));
   for (const [n, f] of tous(O.SOUVENIRS, J.SOUVENIRS3, V.SOUVENIRS4, TH.SOUVENIRS_TH, No.SOUVENIRS_NOEL)) met(n, () => icone(f));
   for (const [n, f] of Object.entries(O.PICKUPS)) met(`ramasse-${n}`, () => f()); met('ramasse-lait', () => V.lait());
-  for (const [n, f] of tous(MEUBLES, MEUBLES_PARIS, MEUBLES_AVION, PAYSAGE4, COUCHES_RADEAU, MEUBLES_TH, MEUBLES_NOEL, MEUBLES_FETE)) met(`meuble-${n}`, () => f());
+  for (const [n, f] of tous(MEUBLES, MEUBLES_PARIS, MEUBLES_AVION, PAYSAGE4, COUCHES_RADEAU, MEUBLES_TH, MEUBLES_NOEL, MEUBLES_FETE, MEUBLES_RANGEMENT)) met(`meuble-${n}`, () => f()); for (const [n, f] of Object.entries(BAZAR)) met(`bazar-${n}`, () => f()); // ce qui traîne, dans le grand rangement
   for (const n of NOMS_PNJ) met(`pnj-${n}`, () => [0, 1, 2].map((i) => gens(n, i))); met('tete-serveuse', () => tetePNJ('serveuse')); // les gens : repos, geste, yeux fermés
   for (const n of NOMS_INVADERS) met(`invader-${n}`, () => invader(n)); met('telephone', () => telephone()); met('telephone-main', () => telephoneMain()); met('tirs-invaders', () => tirsInvaders()); // les mosaïques à flasher
   met('lueur', () => V.lueur()); met('halo', () => V.lueur(300, 210));

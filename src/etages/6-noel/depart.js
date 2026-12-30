@@ -8,7 +8,7 @@ import { TEXTES } from '../../textes/textes.js';
 import { poseRegards, majRegards, resteARegarder } from '../regards.js';
 const T = TEXTES.noel, POUF = [110, 187];
 // nom : [x, y de l'étincelle, x, y où se placer, distance]
-const CHOSES = { calendrier: [74, 34, 108, 154, 24], sapin: [166, 92, 176, 196, 24], tele: [397, 226, 397, 246, 26], chocolats: [324, 176, 324, 236, 26], plaid: [438, 160, 392, 208, 24] };
+const CHOSES = { films: [74, 34, 108, 154, 24], sapin: [166, 92, 176, 196, 24], tele: [397, 226, 397, 246, 26], chocolats: [324, 176, 324, 236, 26], plaid: [438, 160, 392, 208, 24] };
 
 export const depart = {
   fond: 'salon-noel', sans: ['gauche', 'haut', 'bas'], sansSecret: true, porteY: 234, debut: [262, 246],

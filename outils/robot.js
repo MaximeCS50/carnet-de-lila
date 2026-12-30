@@ -14,10 +14,16 @@ function chemin(j, tx, ty) { // recherche en largeur sur une grille fine
 function versPorte(j, direct) { // la prochaine porte à prendre
   const dep = j.salle.data.id, de = { [dep]: null }, file = [dep]; let but = null; const S = j.salles; while (file.length) { const id = file.shift(), d = S[id]; if (id !== dep && !d.visitee && (d.type !== 'boss' || direct || !S.some((x) => !x.visitee && x.type !== 'boss' && x.type !== 'secret')) && !(direct && d.annexe)) { but = id; break; } for (const [s, p] of Object.entries(d.portes)) if (p.ouverte && !(p.vers in de)) { de[p.vers] = [id, s]; file.push(p.vers); } } if (but === null) return null; while (de[but][0] !== dep) but = de[but][0]; return de[but][1];
 }
+// Le grand rangement : le robot prend, glisse et lâche avec de vrais événements de doigt. etat.maladroit : il en rate une partie.
+let geste = null; const doigt = (type, p) => { const { jeu, vue } = window; jeu.canvas.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 77, pointerType: 'touch', clientX: (p.x / vue.l) * innerWidth, clientY: (p.y / vue.h) * innerHeight })); };
+function rangeUn(s) {
+  const t = s.triche; if (!t || !window.cmd.glisse) { geste = null; return; } if (!geste) { const o = t.restes()[0]; if (!o) return; const c = o.max && o.im.angle < -45 ? [o.x - 28, o.y - 4] : [o.x, o.y - o.h / 2], rate = Math.random() < (etat.maladroit ?? 0.15); geste = { o, i: 0, a: c, b: rate ? [s.ox + 60 + Math.random() * 390, s.oy + 180 + Math.random() * 90] : [o.px, o.py - o.h / 2] }; etat.gestes = (etat.gestes || 0) + 1; doigt('pointerdown', t.monde(...c)); return; }
+  const g = geste, k = Math.min(1, ++g.i / 10), p = t.monde(g.a[0] + (g.b[0] - g.a[0]) * k, g.a[1] + (g.b[1] - g.a[1]) * k); if (g.i < 13) doigt('pointermove', p); else { doigt('pointerup', p); geste = null; }
+}
 function pense(o) {
   const { jeu, cmd } = window, j = jeu.scene.getScene('Jeu'); if (!jeu.scene.isActive('Jeu') || !j.lila) { appuie([]); if (jeu.scene.isActive('Fin') && !etat.fin) { etat.fin = true; etat.journal.push(`FIN à ${Math.round((heure() - etat.debut) / 1000)} s`); } return; }
   if (j.lila.vie < etat.vie) etat.coups += etat.vie - j.lila.vie; etat.vie = j.lila.vie; const id = `${j.salle.data.id}:${j.salle.data.type}`; if (id !== etat.salle) { etat.salle = id; etat.journal.push(`${Math.round((heure() - etat.debut) / 1000)}s ${id} [${(j.salle.data.groupe || []).join(' ')}] vie ${j.lila.vie}/${j.lila.s.vieMax}`); }
-  if (j.mode === 'pause') { if (Math.random() < 0.05) cmd.surPause(); return; }
+  if (j.mode === 'pause') { if (Math.random() < 0.05) cmd.surPause(); return; } if (j.mode === 'rangement') { appuie([]); rangeUn(j.salle); return; }
   if (cmd.surTape && j.mode !== 'jeu') { if (Math.random() < (o.lent ? 0.012 : 0.25)) cmd.surTape(); return; } if (j.mode === 'perdu') { if (!etat.mort) { etat.mort = true; etat.journal.push(`PERDU dans ${id}`); } const b = cmd.boutons.at(-1); if (j.ui.menu) { b?.action(); etat.mort = false; } return; } if (j.mode !== 'jeu') { appuie([]); return; }
   const l = j.lila, s = j.salle, t = []; let vise = null; const ens = s.cibles(); for (const q of [l, s.boss, ...s.ennemis]) if (q && Number.isNaN(q.x + q.y) && !etat.nan) { etat.nan = true; etat.journal.push(`POSITION FAUSSE ${q.type || q.nom || 'Lila'} dans ${id}`); }
   if (ens.length || s.ferme) {

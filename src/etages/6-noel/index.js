@@ -1,8 +1,8 @@
-// Étage 6, le dernier : Noël. On tombe dans une boule à neige : village, pain d'épice, forêt, calendrier de décembre, gare, château des sorciers, lac, sapin, vitrines, atelier, le quai du 31, et le Grand Paquet.
+// Étage 6, le dernier : Noël. On tombe dans une boule à neige : village, pain d'épice, forêt, grand rangement, gare, château des sorciers, lac, sapin, vitrines, atelier, le quai du 31, et le Grand Paquet.
 import { PLANS } from '../plans.js';
 import { resistance } from '../../moteur/objets.js';
 import { depart } from './depart.js';
-import { avent } from './avent.js';
+import { rangement } from './rangement.js';
 import { sapin } from './sapin.js';
 import { quai31 } from './quai31.js';
 import { clairiere } from './clairiere.js';
@@ -16,14 +16,14 @@ const UN_SEUL = ['casse-noisette'], halte = (s) => (s.data.fond === 'tour' ? tou
 
 export const NOEL = {
   ado: false, maxDebut: 2, icone: 12, portes: 'noel', vigueur: resistance(28, 2), musique: 'tendre', plans: PLANS,
-  chemin: ['depart', 'combat', 'combat', 'combat', 'avent', 'combat', 'combat', 'combat', 'sapin', 'combat', 'combat', 'quai31', 'boss'],
-  jalons: ['avent', 'sapin', 'quai31'], annexes: ['bonus', 'bonus', 'combat'],
+  chemin: ['depart', 'combat', 'combat', 'combat', 'rangement', 'combat', 'combat', 'combat', 'sapin', 'combat', 'combat', 'quai31', 'boss'],
+  jalons: ['rangement', 'sapin', 'quai31'], annexes: ['bonus', 'bonus', 'combat'],
   // Les lieux, toujours dans le même ordre. « sansHaut » : une porte y cacherait le paysage. « fondAnnexe » : le lieu de la salle de combat en plus.
   parcours: ['village', 'pain-epice', 'lac-gele', 'gare-noel', 'grande-salle', 'foret', 'vitrines', 'atelier'], sansHaut: ['lac-gele', 'grande-salle', 'vitrines', 'manege'], fondAnnexe: 'manege', zigzag: true,
-  musiques: { 'salon-noel': 'tendre', village: 'noel', 'pain-epice': 'noel', 'lac-gele': 'feerie', avent: 'noel', 'gare-noel': 'feerie', 'grande-salle': 'feerie', foret: 'feerie', 'coin-sapin': 'tendre', vitrines: 'noel', atelier: 'noel', manege: 'noel', tour: 'feerie', 'jardin-neige': 'noel', igloo: 'noel', quai31: 'tendre' },
+  musiques: { 'salon-noel': 'tendre', village: 'noel', 'pain-epice': 'noel', 'lac-gele': 'feerie', rangement: 'noel', 'gare-noel': 'feerie', 'grande-salle': 'feerie', foret: 'feerie', 'coin-sapin': 'tendre', vitrines: 'noel', atelier: 'noel', manege: 'noel', tour: 'feerie', 'jardin-neige': 'noel', igloo: 'noel', quai31: 'tendre' },
   // Hauteur où s'arrête le mur du fond de chaque décor.
-  hauteurs: { village: 116, 'pain-epice': 112, 'lac-gele': 114, avent: 130, 'gare-noel': 118, 'grande-salle': 118, foret: 112, 'coin-sapin': 128, vitrines: 118, atelier: 110, manege: 116, tour: 112, 'jardin-neige': 108, igloo: 100, quai31: 112, clairiere: 104 },
-  lieux: { depart, avent, sapin, quai31, boss: clairiere, bonus: { fond: ['tour', 'jardin-neige'], sans: ['haut'], monte: (s, jeu) => halte(s).monte?.(s, jeu), entre: (s, jeu, p) => halte(s).entre?.(s, jeu, p), maj: (s, jeu, dt) => halte(s).maj?.(s, jeu, dt) }, secret: igloo },
+  hauteurs: { village: 116, 'pain-epice': 112, 'lac-gele': 114, rangement: 128, 'gare-noel': 118, 'grande-salle': 118, foret: 112, 'coin-sapin': 128, vitrines: 118, atelier: 110, manege: 116, tour: 112, 'jardin-neige': 108, igloo: 100, quai31: 112, clairiere: 104 },
+  lieux: { depart, rangement, sapin, quai31, boss: clairiere, bonus: { fond: ['tour', 'jardin-neige'], sans: ['haut'], monte: (s, jeu) => halte(s).monte?.(s, jeu), entre: (s, jeu, p) => halte(s).entre?.(s, jeu, p), maj: (s, jeu, dt) => halte(s).maj?.(s, jeu, dt) }, secret: igloo },
   fonds: () => ['manege'],
   mobilier: {
     village: { '#': 'caisse-marche', o: 'tonneau-bonbons', x: ['tas-neige', 'paquet-rouge'] }, 'pain-epice': { '#': 'gateau', o: 'sucette-geante', x: ['macarons', 'guimauves'] }, 'lac-gele': { '#': 'roches-glace', o: 'luge', x: ['bloc-glace', 'tas-neige'] },
