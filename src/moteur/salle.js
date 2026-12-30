@@ -31,7 +31,7 @@ export class Salle {
   poseporte(s, p) {
     const [x, y] = this.lieuPorte(s);
     if (p.genre === 'secrete' && !p.ouverte) { this.portes[s] = { p, s, coups: 0, im: this.garde(this.jeu.add.image(x, y - (s === 'haut' ? 20 : s === 'bas' ? -12 : 0), 'fente').setAlpha(0.65).setDepth(1)) }; return; }
-    const im = this.garde(this.jeu.add.image(x, y, `porte-${s === 'gauche' || s === 'droite' ? 'cote' : s}`).setDepth(4).setFlipX(s === 'droite').setOrigin(0.5, s === 'haut' ? 1 : s === 'bas' ? 0 : 0.5)); this.portes[s] = { p, s, im }; this.peintPorte(this.portes[s]);
+    const im = this.garde(this.jeu.add.image(x, y, `porte-${this.jeu.etage.portes ? `${this.jeu.etage.portes}-` : ''}${s === 'gauche' || s === 'droite' ? 'cote' : s}`).setDepth(4).setFlipX(s === 'droite').setOrigin(0.5, s === 'haut' ? 1 : s === 'bas' ? 0 : 0.5)); this.portes[s] = { p, s, im }; this.peintPorte(this.portes[s]);
   }
   peintPorte(o) { if (o.p.ouverte) o.im.setFrame(GENRES[o.p.genre] * 2 + (this.ferme ? 0 : 1)); }
   fermePortes(oui) { if (this.ferme === oui) return; this.ferme = oui; son(oui ? 'claque' : 'ouvre'); if (oui) this.jeu.effets.secousse(1.6, 110); for (const o of Object.values(this.portes)) if (o.p.ouverte) { this.peintPorte(o); this.jeu.tweens.add({ targets: o.im, scaleX: { from: 1.12, to: 1 }, scaleY: { from: 0.9, to: 1 }, duration: 200, ease: 'Back.out' }); this.jeu.effets.eclat(o.im.x, o.im.y + (o.s === 'haut' ? 0 : 6), { n: 6, image: P.fumee, teinte: 0xb8a8b8, taille: 0.6, z: 2, v: 50, haut: 20 }); } }

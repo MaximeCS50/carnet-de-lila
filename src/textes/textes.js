@@ -43,10 +43,10 @@ export const TEXTES = {
       'maison-the': [`On s'assoit cinq minutes ?`], 'marche-nuit': [`Choisis ! Enfin… choisis vite, j'ai faim.`], grotte: [`Une grotte arc-en-ciel ! Fais un vœu.`],
       boss: [`Vise quand il souffle !`], vulnerable: [`Il manque d'air, vas-y !`, `Maintenant, mon cœur !`], lait: [`Un verre de lait, là-bas !`, `Du lait ! Vite !`, `Du lait ! Ça éteint tout !`], victoire: [`Tu as calmé un poulet en feu. Avec du lait.`] },
     // Étage 6 : dans la boule à neige, une phrase par lieu, puis les phrases générales
-    6: { entree: [`Tout est mignon, ici. Et tout nous attaque.`, `Je n'ai plus d'orteils. Mais je te suis !`, `Derrière toi, mon cœur !`, `C'est la magie de Noël, il paraît.`], vide: [`T'es trop forte.`, `On rentre au chaud, après ? Tous les deux ?`, `Meilleur Noël du monde.`, `Tu as de la neige sur le nez. Bouge pas.`, `Un de moins sur la liste du père Noël.`],
-      village: [`On est DANS la boule à neige ?!`], foret: [`Une aurore ! Fais un vœu. Ou c'est pour les étoiles ?`], 'lac-gele': [`Je sais très bien patiner. Regarde pas.`], 'grande-salle': [`Alohom… Non, rien. Ça ne marche jamais.`], atelier: [`Alors c'est ici que tout se fabrique !`],
-      chocolat: [`Du feu, un tapis, du chocolat. Je ne bouge plus.`], avent: [`Un calendrier géant ! Longe le mur, pour voir.`], igloo: [`Attends… c'est LUI ?`],
-      boss: [`Vise quand son nœud se défait !`], vulnerable: [`Il est épuisé, vas-y !`, `Maintenant, mon cœur !`], victoire: [`Le plus beau cadeau, c'était un plaid. Et toi.`] },
+    6: { entree: [`Tout est mignon, ici. Et tout nous attaque.`, `Je n'ai plus d'orteils. Mais je te suis !`, `Derrière toi, mon cœur !`, `On m'avait dit « Noël au calme ».`, `Je porte les paquets. Tous les paquets.`], vide: [`T'es trop forte.`, `Et zéro décoration cassée. Bon, deux.`, `Tu as de la neige sur le nez. Bouge pas.`, `Un de moins sur la liste du père Noël.`, `On mange quoi, au réveillon ?`, `Je ne sens plus mes mains. Tiens-les, pour voir ?`],
+      village: [`On est DANS la boule à neige ?!`], 'pain-epice': [`J'ai léché un mur. Je recommande.`], 'lac-gele': [`Je sais très bien patiner. Regarde pas.`], 'gare-noel': [`Voie 24 et demie. Fonce dans le mur, il paraît.`], 'grande-salle': [`Alohom… Non, rien. Ça ne marche jamais.`], foret: [`Son nez clignote. Il tourne à droite, tu crois ?`],
+      vitrines: [`Une boutique à ton nom ! Mon compte en banque a peur.`], atelier: [`Jour J moins un. Ici, personne n'a dormi.`], manege: [`Je te gagne une peluche. Ou je me ruine. Les deux.`], tour: [`Ce chapeau vient de ronfler.`], 'jardin-neige': [`Cette maison doit se voir depuis l'espace.`], igloo: [`Attends… c'est LUI ?`],
+      boss: [`Vise quand son nœud se défait !`], vulnerable: [`Il est épuisé, vas-y !`, `Maintenant, mon cœur !`], victoire: [`Tout ça pour un plaid. Ça valait le coup.`] },
   },
 
   // Les quartiers de Bangkok et les villes de Chine : le numéro de l'image, le nom, la petite phrase (et « plaque » pour les plaques de rue)
@@ -121,7 +121,7 @@ export const TEXTES = {
     'souvenir-photomaton': [`Le photomaton`, `Trois photos, trois grimaces, aucune sérieuse.`], 'souvenir-marque': [`Le marque-page`, `Il est resté page 12 pendant tout un hiver.`], 'souvenir-plan': [`Le plan du métro`, `Tous les chemins mènent à Saint-Michel.`],
     'souvenir-cles': [`Les clés de chez nous`, `Deux trousseaux, une seule porte. Enfin.`], 'souvenir-vinyle': [`Notre premier vinyle`, `Acheté avant la table, avant les chaises, avant tout.`], 'souvenir-raclette': [`La première raclette`, `Par terre, sur un carton. La meilleure de toutes.`],
     'souvenir-serviette': [`L'éléphant en serviette`, `On n'a jamais osé le déplier.`], 'souvenir-elephant': [`Le petit éléphant en bois`, `Marchandé dix minutes. On a payé plein tarif.`], 'souvenir-ticket': [`Le ticket du taxi-bateau`, `Trois pièces, et tout le fleuve avec.`], 'souvenir-recette': [`La recette du kra pao`, `« Beaucoup de basilic. » C'est tout ce qui est écrit.`],
-    'souvenir-avent': [`Le calendrier de l'avent`, `Vingt-quatre cases. Ouvertes ensemble, une par une.`], 'souvenir-boule': [`Notre première boule`, `La toute première qu'on accroche, chaque année.`], 'souvenir-feu': [`Le feu d'artifice du 31`, `Le même quai, le même froid, la même main.`], 'souvenir-paquet': [`Le nœud du Grand Paquet`, `Il nous l'a donné lui-même. Il en était très fier.`],
+    'souvenir-avent': [`Le calendrier de l'avent`, `Vingt-quatre cases. Dont une avec tes empreintes. Enfin, les miennes.`], 'souvenir-boule': [`Notre première boule`, `Toujours accrochée en premier. Toujours de travers.`], 'souvenir-feu': [`Le feu d'artifice du 31`, `Le même quai, le même froid, la même main.`], 'souvenir-paquet': [`La photo de famille`, `Cinq boss, un paquet vide, et Max qui cligne des yeux.`],
     'souvenir-voyage': [`Notre carnet de voyage`, `Quatre villes, deux écritures, beaucoup de taches.`], 'souvenir-photo': [`La photo du radeau`, `Floue, décadrée, un cormoran au milieu. Parfaite.`], 'souvenir-lampion': [`Le petit lampion`, `On a mis un vœu dedans. Il s'est déjà réalisé.`], 'souvenir-telepherique': [`Le ticket du téléphérique`, `La ville tout en bas, et ta main dans la mienne.`], 'souvenir-cristal': [`L'éclat de la grotte`, `Il change de couleur quand tu souris. Je crois.`],
   },
 
@@ -214,32 +214,58 @@ export const TEXTES = {
     fin: [`Le jury s'est mis d'accord.`, `Et ce n'est pas tous les jours.`, `Mention très bien. Félicitations, Lila !`] },
   // ---------- Étage 6 : Noël ----------
   noel: {
-    debut: `Décembre. On avait sorti les guirlandes, et le grand plaid.`, bienvenue: `J'ai tout décoré ! Fais le tour, dis-moi.`,
-    tele: `Un épisode. Un seul. On a dit ça hier aussi.`, calendrier: `Tu as déjà ouvert la case de demain ? …Moi aussi.`, chocolats: `Ils sont pour toi. J'en ai goûté un. Ou deux.`, sapin: `Il penche un peu. C'est son charme.`, plaid: `Le plaid, on se le garde pour la fin.`,
-    boule1: `Tiens, je ne connais pas cette boule à neige.`, boule2: `Il y a un village, dedans. Tout petit.`, boule3: `Secoue-la, pour voir ?`, boule4: `Euh… Max ? Il neige. Dans le salon.`, boule5: `Donne-moi la main !`, dehors: `Et toute la neige du monde s'est mise à tourner.`,
+    debut: `Décembre. On avait dit « juste deux ou trois guirlandes ».`, bienvenue: `J'ai un peu décoré. Un peu beaucoup. Fais le tour !`,
+    tele: `La nouvelle série des sorciers. « Un épisode et au lit. » Menteurs.`, calendrier: `Tu as déjà ouvert la case de demain ? …Moi aussi.`, chocolats: `Ils sont pour toi. J'en ai goûté un. Ou six.`, sapin: `Il n'est pas de travers. C'est l'appartement qui penche.`, plaid: `Le plaid ! Un par couple. C'est là que ça se complique.`,
+    boule1: `Elle est à toi, cette boule à neige ?`, boule2: `Je croyais qu'elle était à toi.`, boule3: `…Bon. Secoue-la, pour voir ?`, boule4: `Euh… Lila ? Il neige. Dans le salon.`, boule5: `Donne-moi la main !`, dehors: `C'est comme ça qu'on a raté le dîner.`,
+  },
+  // Le mois de décembre : le calendrier, le voleur de chocolats, et la vraie boîte
+  avent: { indice: `Chez nous ? Au milieu de la neige ? Et ce calendrier…`, jour: (n) => (n === 1 ? `1er décembre` : `${n} décembre`), nuit: `Trois heures du matin`, effet: `Le plein de chocolat !`,
+    debut: `Tout le mois de décembre, on a eu notre rituel.`, max1: `Une case par jour. Chacun son tour. C'est la règle.`, lila1: `Une par jour. Toi. Tu vas tenir ?`, max2: `Je suis un adulte, Lila.`,
+    nuit1: `Max. Il est trois heures du matin.`, nuit2: `Je vérifiais la date.`, nuit3: `Avec la bouche ?`, nuit4: `…Elle a l'air bonne, la date.`,
+    vide1: `Elle est vide.`, vide2: `Ah bon ? Les usines, de nos jours…`, vide3: `Tu en as sur le menton.`, vide4: `C'est ma barbe.`,
+    boite1: `Bon. J'avais prévu le coup.`, boite2: `Une boîte entière. Rien que pour toi. Personne d'autre n'y touche.`, boite3: `Toute la boîte ? Pour moi toute seule ?`, boite4: `Toute seule. Je ne regarde même pas.`, boite5: `Allez. Un. Parce que c'est Noël.`, boite6: `J'ai dit UN.`, boite7: `Le deuxième, c'était pour vérifier le premier.`,
+    mot1: `« La suite est sous le sapin »… C'est toi, M ?`, mot2: `Aucune idée. Mais il a une belle écriture.`,
   },
   // Notre première boule de Noël, accrochée ensemble
   sapin: {
-    indice: `Au milieu de la neige, une porte. Et derrière… chez nous.`, debut: `Notre premier Noël dans notre appartement. Il ne manquait qu'une chose.`,
-    max1: `Ferme les yeux. Tends les mains.`, lila1: `C'est petit. C'est lourd. Ça ne fait aucun bruit.`, max2: `C'est fragile, surtout. Vas-y, ouvre.`,
-    boule: `Celle qu'on avait choisie tous les deux.`, lila2: `Un sapin… pour le sapin !`, max3: `Notre toute première boule. À nous deux.`, lila3: `On l'accroche ensemble ?`,
-    lila4: `Elle est un peu de travers.`, max4: `Le sapin aussi. Et moi aussi.`, lila5: `Alors c'est parfait.`, fin: `Et chaque année, c'est elle qu'on accrochera en premier.`,
+    indice: `Encore chez nous. Et là-bas, un sapin tout nu.`, debut: `Notre premier Noël ici. On avait un sapin, et rien à mettre dessus.`,
+    max1: `Ferme les yeux. Tends les mains. Et ne la secoue pas.`, lila1: `C'est lourd. C'est petit. …Tu m'as offert un caillou ?`, max2: `Presque. Ouvre.`,
+    boule: `La boule qu'on avait choisie ensemble, le jour de l'emménagement.`, lila2: `Un sapin… à accrocher sur le sapin.`, max3: `Je sais. On était très fatigués.`, lila3: `Je l'adore. Porte-moi, c'est trop haut.`,
+    lila4: `Elle est de travers.`, max4: `Le sapin aussi. C'est une équipe.`, lila5: `Comme nous.`, fin: `Depuis, c'est toujours elle qu'on accroche en premier.`,
   },
-  chocolat: { max1: `Deux chocolats. Avec beaucoup trop de chamallows.`, lila1: `Ça n'existe pas, « trop de chamallows ».`, max2: `J'ai un truc sur la moustache ?`, lila2: `Non, non. Rien du tout.`, effet: `Bien au chaud !` },
-  avent: { indice: `Longe le mur : les cases s'ouvrent sur ton passage.`, fini: `Les vingt-quatre ! Et tu n'as triché qu'une fois.` },
+  // La tour du vieux chapeau
+  chapeau: {
+    chapeau1: `ZZZ… Hein ? Quoi ? Encore des clients ?`, lila1: `Max. Le chapeau parle.`, chapeau2: `Le chapeau RÉPARTIT, mademoiselle. Approchez. Et pas de laque.`,
+    chapeau3: `Hmm… Du courage. De la patience… BEAUCOUP de patience.`, lila2: `C'est à cause de lui.`, chapeau4: `Je vois ça. Aucun doute, ce sera…`, maison: `LA MAISON DU PLAID !`,
+    chapeau5: `Voyons, voyons… C'est vide.`, max1: `Pardon ?!`, chapeau6: `Ah, non. Il y a une chanson, une idée de sandwich…`, chapeau7: `…Et elle. Partout, partout, elle. Bon.`, maison2: `MÊME MAISON ! AU SUIVANT !`, apres: `J'avais aussi une idée de dessert.`,
+  },
+  // La bataille de boules de neige
+  bataille: {
+    max1: `Je te préviens : j'étais champion de boules de neige.`, lila1: `Champion de quoi ? De ton immeuble ?`, max2: `Je n'étais pas prêt ! Ça ne compte pas !`, lila2: `Tu vises les voisins ?`, max3: `Lila. Lila, elle est plus grosse que toi.`, lila3: `Dis bonjour aux voisins.`,
+    lila4: `…Max ?`, max4: `J'ai de la neige à des endroits que je ne connaissais pas.`, lila5: `Bouge pas, je cherche une carotte.`, max5: `On dit match nul ?`, lila6: `On dit que tu fais le dîner.`,
+  },
+  // Les cinq vitrines du grand magasin : un chapitre du carnet dans chacune
+  vitrines: {
+    indice: `Ces vitrines… c'est nous, dedans ?`,
+    livry: `Nous, au collège. Ma casquette aurait dû rester secrète.`, paris: `Saint-Michel. J'avais préparé une phrase. Elle était nulle.`, appartement: `Les cartons. Il en reste un. On ne l'ouvrira jamais.`, thailande: `Trente-huit degrés. Là, tout de suite, ça me manque.`, chine: `Deux pandas et moi. Cherche l'erreur.`,
+  },
   igloo: { indice: `Chut. Ne le réveille pas trop.` },
   // Le 31 décembre, sur les quais de Grenelle
   quai31: {
-    debut: `Et puis il y a le trente et un. Notre rituel à nous.`, max1: `Quais de Grenelle. Même endroit, même froid, même nous.`, lila1: `Tu m'avais dit : « on ne marche pas longtemps ».`, max2: `J'ai menti. Mais regarde…`, compte: [`3`, `2`, `1`], annee: `Bonne année !`,
-    lila2: `Bonne année, mon amour.`, max3: `Fais un vœu.`, lila3: `Pas besoin. Il me tient la main.`, fin: `On reviendra. Tous les trente et un.`,
+    debut: `Et le trente et un, on a notre rituel : les quais de Grenelle.`, max1: `Vingt minutes à pied, j'avais dit.`, lila1: `Ça fait une heure et demie, Max.`, max2: `J'avais dit vingt minutes de TON point de vue. Mais regarde…`, compte: [`3`, `2`, `1`], annee: `Bonne année !`,
+    lila2: `Bonne année, mon amour.`, max3: `Fais un vœu. Vite, j'ai froid.`, lila3: `Que tu mettes un vrai manteau.`, fin: `Même quai, même froid. On reviendra tous les ans.`,
   },
-  paquet: { nom: `Le Grand Paquet`, titre: `refuse absolument d'être ouvert`, complet: `Le Grand Paquet`, avant: `Oh. Un dernier cadeau. Un TRÈS gros cadeau.`,
-    intro: [`N'approchez pas ! Je vois bien que vous regardez mon ruban.`, `Tout le monde veut tirer sur mon ruban !`, `Personne. N'ouvrira. CE PAQUET !`], max: `Mais… sur l'étiquette, il y a écrit « Lila ».`,
+  paquet: { nom: `Le Grand Paquet`, titre: `refuse absolument d'être ouvert`, complet: `Le Grand Paquet`, avant: `Je n'ai rien commandé de cette taille. Je crois.`,
+    intro: [`Pas un pas de plus ! Je vois bien que vous lorgnez mon ruban.`, `Vous savez ce qui arrive, aux paquets, le vingt-cinq ?`, `Personne. N'ouvrira. CE PAQUET !`], max: `On les ouvre ? C'est… c'est un peu le principe.`,
     rubans: [`Pas touche au ruban !`, `Bas les pattes !`, `Et un tour de nœud !`], bond: [`FRAGILE ! C'est écrit !`, `Haut ! Bas ! HOP !`], pluie: [`Prenez ceux-là, à la place !`, `J'en ai plein d'autres !`], plaintes: [`Mon papier !`, `Ça se froisse !`, `Pas le scotch !`],
     deborde: [`Non ! Pas le couvercle !`, `Oups. Ça déborde encore…`, `Mais qui pousse, là-dedans ?!`, `Ça sent bizarre, tout d'un coup…`, `C'est chaud ! C'EST CHAUD !`],
     surprises: { jc: `Surprise, minus ! Ho ! Ho ! Ho !`, jury: `Cette lettre au père Noël manque de sources.`, conducteur: `Terminus Pôle Nord ! Tout le monde descend !`, durian: `J'ai mis un bonnet. Je sens toujours aussi fort.`, poulet: `COT ?! Qui a parlé de DINDE ?` },
     fatigue: [`Ouf… mon nœud se défait…`, `Attendez… je me recolle…`, `Une seconde… un bout de scotch…`], dernier: `Bon. Il ne reste plus que moi.`,
-    fin: [`D'accord. Je suis fatigué d'être fermé.`, `Mais si on m'ouvre… c'est fini, non ? Il n'y a plus de surprise.`], lila: `Mais non. C'est là que ça commence.`, fin2: `…C'est vrai ? Alors vas-y. Tire. Doucement.`, fin3: `Oh ! Mais… ça ne fait pas mal du tout !`, max2: `Un plaid. Assez grand pour deux.`, lila2: `Alors on rentre à la maison.`, fin4: `Joyeux Noël, Lila. C'était toi, sur l'étiquette.` },
+    fin: [`Bon, d'accord. J'ai peur qu'on m'ouvre et qu'on soit déçu.`, `Une fois, un copain contenait des chaussettes. On ne l'a jamais revu.`], lila: `On adore les chaussettes.`, fin2: `…Vraiment ? Alors allez-y. Tirez. Doucement, je suis chatouilleux.`, fin3: `HI HI ! Oh ! Attention, ils sortent tous en même temps !`,
+    // Les anciens boss reviennent, un par un
+    retour: { jc: `JC ! Présent ! Et cette année, j'ai été SAGE.`, jury: `Entrée : 20. Atterrissage : 19 et demi.`, conducteur: `Pour une fois, je suis à l'heure. Notez-le.`, durian: `Sa Majesté offre le dessert. Ouvrez les fenêtres.`, poulet: `Cot. Je suis venu avec mon lait.` },
+    photo: `Tout le monde sur la photo ! On se serre ! Non, pas toi, le Durian.`, cheese: `Trois, deux, un… DURIAN !`, legende: `Noël en famille`, cligne: `J'ai cligné des yeux. On la refait ?`, non: `NON !`,
+    fond: `Attendez ! Il reste un truc, tout au fond.`, max2: `Un plaid. UN plaid. Pour deux.`, lila2: `Dernier arrivé au canapé n'a pas de couverture.`, fin4: `Joyeux Noël, vous deux ! …Quelqu'un veut un carton ?` },
   // Les mosaïques à flasher au téléphone, dans Paris (étages 2 et 3) : phrases, album et noms.
   mosaiques: {
     premiere: `Un petit envahisseur en mosaïque ! Il y en a d'autres, bien cachés dans Paris.`,
@@ -251,7 +277,7 @@ export const TEXTES = {
   // Les gens qu'on croise : un mot chacun, dit une seule fois quand la salle est calme. { décor: { personne: phrase } }
   gens: {
     // Dans la boule à neige
-    village: { marchande_noel: `Un vin chaud ? Sans vin, alors. Juste chaud.` }, chocolat: { chocolatiere: `Chez moi, la petite taille n'existe pas.` }, igloo: { pere_noel: `Chut ! Je suis en pause. Vous ne m'avez pas vu.` },
+    village: { marchande_noel: `Vin chaud ! À ce prix-là, il est surtout chaud.`, marchand_epices: `Goûtez tout. Enfin, pas les murs.` }, igloo: { pere_noel: `Vous ne m'avez pas vu. Et toi, Max, je sais pour la case 23.` },
     // Paris, la première fois
     rue: { garcon: `Un café ? Dans cinq minutes. Ou dix.`, parisienne: `À Paris, regarde bien les murs. Ils ont des secrets.`, monsieur_baguette: `La deuxième, c'est pour la route.` },
     quai: { bouquiniste: `Celui-ci finit bien. J'ai vérifié.` },

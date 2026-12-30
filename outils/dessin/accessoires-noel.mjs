@@ -3,7 +3,7 @@ import { Toile, hasard } from './toile.mjs';
 import { melange, lumiere, trame } from './decor.mjs';
 import { K, W, NEIGE, SAPIN, ROUGE, OR, BOIS, KRAFT, PAPIER, EPICE, LUMIERES, bourrelet, guirlande, sapinSauvage, bouleSapin, paquet, bonhommeEpice, sapinSalon, sapinSansBoule, grandNotreSapin, grandeBoule, cadeauxSapin } from './noel.mjs';
 import { bougie as bougieVolante, ecranTele, portesAvent, chocolatsAvent } from './noel-dedans.mjs';
-import { metroAerien } from './noel-dehors.mjs';
+import { metroAerien } from './noel-final.mjs';
 const T = (l, h) => new Toile(l, h), fin = (t) => t.contour(K), GLACE = ['#3a7cc0', '#8ccaf0', '#e8faff'], PIERRE = ['#4a4664', '#7c789a', '#b8b4d0'], ACIER = ['#5a6a8c', '#a8b8d4', '#f0f6ff'], VERT = ['#1c5a42', '#2f8a5a', '#8ad8a0'], BLEU = ['#1c3a8a', '#3a62c8', '#8ab0ff'], o1 = { bas: 1, droite: 1 }, o2 = { bas: 2, droite: 2 }, o3 = { bas: 3, droite: 3, haut: 1 };
 
 // ---------- Ils bloquent ----------

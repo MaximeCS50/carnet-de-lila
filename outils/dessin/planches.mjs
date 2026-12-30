@@ -1,4 +1,9 @@
 // Range tous les dessins en planches (images côte à côte) et fabrique la police du jeu.
+import { porteNoel } from './portes-noel.mjs';
+import { FETE_NOEL } from './noel-fete.mjs';
+import { FINAL_NOEL } from './noel-final.mjs';
+import { OBSTACLES_FETE, MEUBLES_FETE, teteChapeau } from './accessoires-fete.mjs';
+import { ANCIENS } from './anciens.mjs';
 import { Toile } from './toile.mjs';
 import { TOUS, lettre } from './police.mjs';
 import { DIRS, EXPR, QUI, tete, corps, caseAcc, accTete, accCorps } from './personnages.mjs';
@@ -85,8 +90,8 @@ export function planches(part = [0, 1]) {
   for (const n of Object.keys(accTete)) met(`acc-${n}`, () => DIRS.flatMap((d) => EXPR.map(() => caseAcc('tete', n, d, 0))));
   for (const n of Object.keys(accCorps)) met(`acc-${n}`, () => DIRS.flatMap((d) => [0, 1, 2, 3, 4].map((i) => caseAcc('corps', n, d, i))));
   for (const n of ['minette', 'curry']) { met(n, () => chat(n)); met(`objet-${n}`, () => chat(n)); }
-  for (const [n, f] of tous(FONDS, FONDS2, { rue, 'saint-michel': saintMichel }, DEHORS, DEDANS, LIEUX_JOUR, LIEUX_JOUR2, LIEUX_JOUR3, { marche, magasin }, CHEZ_NOUS, G.FONDS_GARE, VILLES_HK, VILLES_SZ, VILLES_GL, VILLES_CQ, VOYAGE, HALTES, FONDS_TH, DEHORS_NOEL, DEDANS_NOEL)) met(`fond-${n}`, () => f());
-  for (const [n, f] of tous(OBSTACLES, OBSTACLES2, OBSTACLES3, OBSTACLES4, OBSTACLES_TH, OBSTACLES_NOEL)) met(`obs-${n}`, () => f());
+  for (const [n, f] of tous(FONDS, FONDS2, { rue, 'saint-michel': saintMichel }, DEHORS, DEDANS, LIEUX_JOUR, LIEUX_JOUR2, LIEUX_JOUR3, { marche, magasin }, CHEZ_NOUS, G.FONDS_GARE, VILLES_HK, VILLES_SZ, VILLES_GL, VILLES_CQ, VOYAGE, HALTES, FONDS_TH, DEHORS_NOEL, DEDANS_NOEL, FETE_NOEL, FINAL_NOEL)) met(`fond-${n}`, () => f());
+  for (const [n, f] of tous(OBSTACLES, OBSTACLES2, OBSTACLES3, OBSTACLES4, OBSTACLES_TH, OBSTACLES_NOEL, OBSTACLES_FETE)) met(`obs-${n}`, () => f());
   met('socle', () => socle());
   for (const [n, e] of tous(ENNEMIS, ENNEMIS2, ENNEMIS3, ENNEMIS4, ENNEMIS_TH, ENNEMIS_NOEL)) met(`en-${n}`, () => imagesEnnemi(e));
   met('jc-corps', () => JC.corpsJC()); met('jc-tete', () => [0, 1, 2, 3, 4].map(JC.teteJC)); met('jc-poing', () => [JC.poingJC(0), JC.poingJC(1)]); met('jc-manche', () => JC.mancheJC());
@@ -94,7 +99,7 @@ export function planches(part = [0, 1]) {
   for (const [n, f] of tous(O.OBJETS, J.OBJETS3, V.OBJETS4, TH.OBJETS_TH, No.OBJETS_NOEL)) met(`objet-${n}`, () => icone(f));
   for (const [n, f] of tous(O.SOUVENIRS, J.SOUVENIRS3, V.SOUVENIRS4, TH.SOUVENIRS_TH, No.SOUVENIRS_NOEL)) met(n, () => icone(f));
   for (const [n, f] of Object.entries(O.PICKUPS)) met(`ramasse-${n}`, () => f()); met('ramasse-lait', () => V.lait());
-  for (const [n, f] of tous(MEUBLES, MEUBLES_PARIS, MEUBLES_AVION, PAYSAGE4, COUCHES_RADEAU, MEUBLES_TH, MEUBLES_NOEL)) met(`meuble-${n}`, () => f());
+  for (const [n, f] of tous(MEUBLES, MEUBLES_PARIS, MEUBLES_AVION, PAYSAGE4, COUCHES_RADEAU, MEUBLES_TH, MEUBLES_NOEL, MEUBLES_FETE)) met(`meuble-${n}`, () => f());
   for (const n of NOMS_PNJ) met(`pnj-${n}`, () => [0, 1, 2].map((i) => gens(n, i))); met('tete-serveuse', () => tetePNJ('serveuse')); // les gens : repos, geste, yeux fermés
   for (const n of NOMS_INVADERS) met(`invader-${n}`, () => invader(n)); met('telephone', () => telephone()); met('telephone-main', () => telephoneMain()); met('tirs-invaders', () => tirsInvaders()); // les mosaïques à flasher
   met('lueur', () => V.lueur()); met('halo', () => V.lueur(300, 210));
@@ -108,8 +113,10 @@ export function planches(part = [0, 1]) {
   for (const ph of n3) met(`durian-${ph + 1}`, () => Array.from({ length: Du.POSES }, (_, i) => Du.durian(ph, i))); met('durian-calme', () => [0, 1, 2, 9, 10, 11].map((i) => Du.durian(3, i))); met('durian-boule', () => n3.map(Du.boule)); met('durian-ouvert', () => Du.ouvert()); met('tete-durian', () => Du.teteDurian()); met('tete-durian-calme', () => Du.teteDurian(true)); met('epines', () => n4.map(Du.epinesSol)); met('riz', () => n4.map(Du.rizSol)); met('ventilateur', () => n4.map(Du.ventilateur)); met('vague', () => n4.map(Du.vague));
   // Étage de Noël : ce qu'on se lance, puis le Grand Paquet et ses surprises
   met('tirs-noel', () => tirsNoel(Toile, '#2a1a24')); for (const u of n3) met(`paquet-${u + 1}`, () => Array.from({ length: Pa.FACES }, (_, e) => Pa.corpsPaquet(u, e))); met('paquet-couvercle', () => n3.map(Pa.couvercle)); met('paquet-interieur', () => Pa.interieur()); met('ressort', () => Pa.ressort()); for (const [n, f] of Object.entries(Pa.SURPRISES)) met(`surprise-${n}`, () => f());
+  for (const [n, f] of Object.entries(ANCIENS)) met(`ancien-${n}`, () => f()); met('tete-chapeau', () => teteChapeau());
   met('ruban', () => Pa.ruban()); met('bout-ruban', () => Pa.boutRuban()); met('cadeau-ciel', () => Pa.cadeauCiel()); met('tete-paquet', () => Pa.tetePaquet()); met('tete-paquet-content', () => Pa.tetePaquet(true)); met('plaid', () => Pa.plaid());
   met('tirs', () => O.tirs()); met('tirs-ennemis', () => O.tirsEnnemis()); met('hud-coeurs', () => O.hud()); met('particules', () => O.particules()); met('taches', () => O.taches()); met('ombre', () => O.ombreSol()); met('fente', () => O.fente()); met('page', () => O.page());
+  for (const s of ['haut', 'bas', 'cote']) met(`porte-noel-${s}`, () => ['normale', 'boss', 'bonus', 'secrete'].flatMap((g) => [porteNoel(g, s, false), porteNoel(g, s, true)]));
   for (const s of ['haut', 'bas', 'cote']) met(`porte-${s}`, () => ['normale', 'boss', 'bonus', 'secrete'].flatMap((g) => [O.porte(g, s, false), O.porte(g, s, true)]));
   met('manche', () => O.manche()); met('pommeau', () => [O.pommeau(false), O.pommeau(true)]); met('pause', () => O.boutonPause()); met('carte', () => O.carte());
   met('fond-salon-noel', () => salon({ noel: true })); met('titre', () => titre()); met('motif', () => Sc.motif()); met('icone', () => Sc.icone()); met('couple', () => Sc.couple()); met('carton', () => Sc.carton()); met('table', () => Sc.tableBasse());
