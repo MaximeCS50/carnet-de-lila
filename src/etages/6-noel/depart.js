@@ -37,5 +37,5 @@ async function secoue(c, s, jeu, blanc) {
   // La boule grandit, grandit… et nous avale, minuscules
   neige = 60; const voile = s.garde(jeu.add.rectangle(s.ox - 400, s.oy - 300, 1400, 1000, 0x0a1030, 0).setOrigin(0).setDepth(2600)), grand = s.garde(jeu.add.image(g.x, g.y - 26, 'meuble-globe').setDepth(2700).setScale(0.24)); g.setVisible(false); son('minuit'); c.bouge(voile, { fillAlpha: 0.62 }, 1); await c.bouge(grand, { x: X, y: Y, scale: 1.12 }, 1.1, 'Back.out');
   for (const [p, dx] of [[L, -24], [M, 24]]) { if (!p) continue; const b = p.boite.setDepth(2800); p.expression('joie'); son('glisse'); c.bouge(b, { x: X + dx * 0.8, y: Y + 58, scale: 0.4, angle: dx < 0 ? 720 : -720 }, 1.5, 'Cubic.inOut'); await c.attendre(0.22); } await c.attendre(1.5); f.eclat(X, Y + 30, { n: 18, image: [P.etoile, P.rond], teinte: [0xffffff, 0xcff0ff], z: 10, v: 90, haut: 60, vie: 1, profondeur: 2900 }); son('coupDeFoudre'); await c.dire(T.dehors);
-  son('souffle'); c.camera(X, Y + 20, 3.4, 1.2); await c.bouge(blanc, { fillAlpha: 1 }, 1.1, 'Quad.in'); neige = 0; L.expression('normal'); M?.expression('normal'); void c;
+  son('souffle'); c.camera(X, Y + 20, 3.4, 1.1); await c.bouge(blanc, { fillAlpha: 1 }, 1.1, 'Quad.in'); neige = 0; L.expression('normal'); M?.expression('normal'); void c;
 }

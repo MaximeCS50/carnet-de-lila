@@ -51,7 +51,7 @@ export class Jeu extends Phaser.Scene {
   passe(sens, vers) {
     this.mode = 'transition'; const avant = this.salle, vieilles = this.effets.taches, l = this.lila; this.effets.taches = []; this.tirs.vide(); this.sol.vide(); son('page'); const s = this.salle = new Salle(this, this.salles[vers]), e = INVERSE[sens], [px, py] = s.lieuPorte(e);
     l.x = px + ({ gauche: 34, droite: -34 }[e] || 0); l.y = e === 'haut' ? s.bornes.y0 + 16 : e === 'bas' ? s.bornes.y1 - 10 : py + 4; l.vx *= 0.4; l.vy *= 0.4; l.inv = Math.max(l.inv, 0.5); l.place(); this.cortege.range(e); this.cortege.membres.forEach((m) => { m.dir = l.pantin.dirCorps; m.marche = false; m.maj(0); }); this.cortege.classe();
-    this.tweens.add({ targets: this.vise, x: s.ox + SALLE.L / 2, y: s.oy + SALLE.H / 2, duration: PORTES.glissement * 1000, ease: 'Sine.inOut', onComplete: () => { avant.detruit(); vieilles.forEach((t) => t.destroy()); this.mode = 'jeu'; s.entre(); } });
+    this.tweens.add({ targets: this.vise, x: s.ox + SALLE.L / 2, y: s.oy + SALLE.H / 2, z: 1, duration: PORTES.glissement * 1000, ease: 'Sine.inOut', onComplete: () => { avant.detruit(); vieilles.forEach((t) => t.destroy()); this.mode = 'jeu'; s.entre(); } });
   }
   tireObjet() { return this.reserve.pop() || null; }
   tireSouvenir() { return this.souvenirs.shift(); }

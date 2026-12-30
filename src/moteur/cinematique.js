@@ -5,7 +5,8 @@ export class Cine {
   constructor(jeu, id) { this.jeu = jeu; this.id = id; this.saute = false; this.anims = new Set(); this.attentes = new Set(); }
   async joue(histoire) {
     const { jeu } = this, { ui } = jeu; jeu.mode = 'cine'; jeu.max?.tait(); jeu.lila.fige = true; jeu.lila.vx = jeu.lila.vy = jeu.lila.inv = 0; jeu.lila.place(); jeu.animation = (dt) => this.anims.forEach((f) => f(dt)); ui.bandes(true); if (partie.vus.includes(this.id)) ui.passer(() => { this.saute = true; silence(0.4); [...this.attentes].forEach((f) => f()); });
-    await histoire(this); silence(0); ui.passer(null); ui.bandes(false); ui.tait(); jeu.animation = null; vu(this.id); jeu.lila.fige = false; jeu.recadre(); jeu.mode = 'jeu';
+    await histoire(this); silence(0); ui.passer(null); ui.bandes(false); ui.tait(); jeu.animation = null; vu(this.id); jeu.lila.fige = false; jeu.tweens.killTweensOf(jeu.vise); jeu.recadre(); // un mouvement de caméra encore en route laisserait l'écran zoomé
+    jeu.mode = 'jeu';
   }
   // saut : ce qu'il faut faire si la joueuse passe la scène.
   promesse(f, saut) { return new Promise((ok) => { if (this.saute) return ok(); const passe = () => { this.attentes.delete(finit); saut?.(); ok(); }, finit = () => { if (this.attentes.has(finit)) passe(); }; this.attentes.add(finit); f(() => { if (this.attentes.delete(finit)) ok(); }); }); }
