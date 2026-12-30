@@ -12,7 +12,7 @@ Un sous-dossier par étage : salles, décors, ordre des moments d'histoire.
 - `vivant.js` : la boîte à outils des décors qui bougent (lumières, vapeur, pétales, métro ou bateau qui passe), utilisée par les fichiers `ambiances.js`.
 - `plans.js` : la place des meubles dans les salles ordinaires (commun à tous les étages). Peu de meubles, sur les côtés, pour garder de la place et tirer librement.
 - `regards.js` : les petites étoiles à regarder de près (une phrase de Max par objet).
-- `suite.js` : la page qui mène au chapitre suivant. `fin.js` : la scène de fin.
+- `suite.js` : la page qui mène au chapitre suivant (étages 1 à 5). `fin.js` : la scène de fin, où l'on arrive directement depuis la clairière du dernier boss.
 
 **À modifier :** le sous-dossier de l'étage concerné.
 

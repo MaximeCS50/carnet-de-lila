@@ -16,7 +16,7 @@ export function initCommandes(canvas, premierGeste) {
     const m = { ox: p.x, oy: p.y, x: p.x, y: p.y, c }; cmd.manches[c] = m; doigts.set(e.pointerId, m);
   };
   const bouge = (e) => { if (e.pointerId === tireur) { e.preventDefault(); cmd.glisse?.bouge(versJeu(e)); return; } const m = doigts.get(e.pointerId); if (!m) return; e.preventDefault(); const p = versJeu(e); m.x = p.x; m.y = p.y; const d = Math.hypot(p.x - m.ox, p.y - m.oy), max = RAYON * 1.35; if (d > max) { m.ox += (p.x - m.ox) * (1 - max / d); m.oy += (p.y - m.oy) * (1 - max / d); } };
-  const haut = (e) => { if (e.pointerId === tireur) { tireur = null; cmd.glisse?.lache(); return; } const m = doigts.get(e.pointerId); if (m) { cmd.manches[m.c] = null; doigts.delete(e.pointerId); } };
+  const haut = (e) => { if (e.pointerId === tireur) { tireur = null; if (e.type === 'pointerup') cmd.glisse?.bouge(versJeu(e)); cmd.glisse?.lache(); return; } const m = doigts.get(e.pointerId); if (m) { cmd.manches[m.c] = null; doigts.delete(e.pointerId); } };
   const o = { passive: false }; canvas.addEventListener('pointerdown', bas, o); window.addEventListener('pointermove', bouge, o); window.addEventListener('pointerup', haut); window.addEventListener('pointercancel', haut);
   for (const t of ['touchstart', 'touchmove', 'gesturestart', 'dblclick', 'contextmenu']) document.addEventListener(t, (e) => e.preventDefault(), o);
   window.addEventListener('keydown', (e) => { premierGeste(); if (/^(Arrow|Space|Key|Enter|Escape)/.test(e.code) && !e.metaKey && !e.ctrlKey) e.preventDefault(); if (e.metaKey || e.ctrlKey) return; if (!e.repeat) { if (cmd.surTape && ['Space', 'Enter'].includes(e.code)) cmd.surTape(); if (['Escape', 'KeyP'].includes(e.code)) cmd.surPause?.(); } touches.add(e.code); });
