@@ -1,7 +1,7 @@
 // TOUS les textes du jeu. Tu peux tout changer ici : garde les guillemets ` ` et les virgules.
 // Une bulle de Max doit rester courte (moins de 45 lettres environ).
 export const TEXTES = {
-  titre: { nom: `The Binding of Lilo`, sous: `Une aventure rien que pour toi`, jouer: `Ouvrir le carnet`, continuer: `Reprendre`, nouveau: `Nouvelle partie`,
+  titre: { nom: `The Binding of Lilo`, sous: `Une aventure rien que pour toi`, jouer: `Ouvrir le carnet`, continuer: `Reprendre`, nouveau: `Nouvelle partie`, essai: `Essai`, essaiAide: `Mode essai : la vraie partie ne bouge pas`,
     installer: `Plein écran : bouton Partager, puis « Sur l'écran d'accueil »`, clavier: `ZQSD pour bouger, flèches pour les cœurs` },
   aide: { tactile: [`Pouce gauche : marcher`, `Pouce droit : lancer des cœurs`], clavier: [`ZQSD : marcher`, `Flèches : lancer des cœurs`] },
   pause: { titre: `Pause`, reprendre: `Reprendre`, sonOui: `Son : oui`, sonNon: `Son : non`, quitter: `Fermer le carnet`, objets: `Dans tes poches`, rien: `Rien pour l'instant` },

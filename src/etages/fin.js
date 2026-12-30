@@ -6,7 +6,7 @@ import { texte } from '../moteur/images.js';
 import { Pantin } from '../personnages/lila.js';
 import { boutonPapier } from '../interface/menus.js';
 import { TEXTES } from '../textes/textes.js';
-import { partie, nouvelle, sauve } from '../moteur/sauvegarde.js';
+import { partie, nouvelle } from '../moteur/sauvegarde.js';
 import { musique } from '../audio/musique.js';
 import { cmd } from '../interface/commandes.js';
 import { son } from '../audio/sons.js';
@@ -43,7 +43,7 @@ export class Fin extends Phaser.Scene {
     son('coupDeFoudre'); this.envol(); this.tweens.add({ targets: this.lila.boite, x: NOUS - 14, angle: 5, duration: 1200, ease: 'Sine.inOut' }); this.tweens.add({ targets: this.max.boite, x: NOUS + 14, angle: -4, duration: 1200, ease: 'Sine.inOut' }); // tête contre tête
     const l = T.message.split('\n'), y = 248, g = this.add.graphics().setDepth(899).setAlpha(0); g.fillStyle(0x140c2c, 0.82).fillRoundedRect(257 - 226, y - 29, 452, 58, 8).lineStyle(1.34, 0xffd98a, 0.8).strokeRoundedRect(257 - 222, y - 25.5, 444, 51, 6); this.tweens.add({ targets: g, alpha: 1, duration: 900 });
     l.forEach((s, i) => { const t = texte(this, 257, y - 11 + i * 23, '', { k: i ? 5 / 3 : 7 / 3, teinte: i ? 0xfff0e0 : 0xffd98a }).setDepth(900); let n = 0; this.time.delayedCall(900 + i * 1700, () => this.time.addEvent({ delay: 50, repeat: s.length - 1, callback: () => { t.setText(s.slice(0, ++n)); if (n % 3 === 0) son('texteLila'); } })); });
-    this.time.delayedCall(6200, () => { const b = [boutonPapier(this, 257 - 84, 297, T.rejouer, () => { nouvelle(); partie.etage = 1; sauve(); this.scene.start('Jeu'); }, { l: 140 }), boutonPapier(this, 257 + 84, 297, T.titre, () => this.scene.start('Titre'), { l: 160, fond: 0x6a5a94 })]; b.forEach((z) => { const place = () => { z.b.x = z.t.x - this.cameras.main.scrollX - (z.b.l / 2); z.b.y = z.t.y - this.cameras.main.scrollY - z.b.h / 2; }; place(); this.place = [...(this.place || []), place]; z.o.forEach((o) => o.setDepth(950 + (o === z.t ? 1 : 0))); }); });
+    this.time.delayedCall(6200, () => { const b = [boutonPapier(this, 257 - 84, 297, T.rejouer, () => { nouvelle(); this.scene.start('Jeu'); }, { l: 140 }), boutonPapier(this, 257 + 84, 297, T.titre, () => this.scene.start('Titre'), { l: 160, fond: 0x6a5a94 })]; b.forEach((z) => { const place = () => { z.b.x = z.t.x - this.cameras.main.scrollX - (z.b.l / 2); z.b.y = z.t.y - this.cameras.main.scrollY - z.b.h / 2; }; place(); this.place = [...(this.place || []), place]; z.o.forEach((o) => o.setDepth(950 + (o === z.t ? 1 : 0))); }); });
   }
   update(_, ms) {
     const dt = Math.min(0.05, ms / 1000); this.t += dt; this.lila.anime(dt, 0); this.max.anime(dt, 0); this.place?.forEach((f) => f()); this.lueurs.forEach((l, i) => l.setAlpha(0.1 + Math.sin(this.t * 2 + i) * 0.03)); for (const n of this.neige) { n.y += n.v * dt; if (n.y > 69) { n.y = 22; n.x = n.g[0] + Math.random() * n.g[1]; } n.im.setPosition(n.x + Math.sin(this.t + n.v) * 1.5, n.y); }
