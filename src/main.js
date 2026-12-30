@@ -6,6 +6,7 @@ import { charge, decoupe, manquants, suit } from './moteur/images.js';
 import * as sauvegarde from './moteur/sauvegarde.js';
 import { initCommandes, cmd } from './interface/commandes.js';
 import { reveille } from './audio/moteur-son.js';
+import { resteAllume, allume } from './moteur/veille.js';
 import { Titre } from './interface/titre.js';
 import { Interface } from './interface/interface.js';
 import { Jeu } from './moteur/jeu.js';
@@ -23,7 +24,7 @@ class Demarrage extends Phaser.Scene {
 }
 sauvegarde.charge(); mesure();
 const jeu = new Phaser.Game({ type: Phaser.AUTO, parent: 'jeu', width: vue.l * ECH, height: vue.h * ECH, backgroundColor: '#140c1c', pixelArt: true, antialias: false, banner: false, audio: { noAudio: true }, loader: { maxParallelDownloads: 32 }, input: { mouse: false, touch: false, keyboard: false }, scale: { mode: Phaser.Scale.NONE }, fps: { smoothStep: true }, render: { powerPreference: 'high-performance' }, scene: [Demarrage, Titre, Jeu, Interface, Fin] });
-suitEcran(jeu); jeu.events.once('ready', () => initCommandes(jeu.canvas, reveille));
+suitEcran(jeu); jeu.events.once('ready', () => initCommandes(jeu.canvas, () => { reveille(); resteAllume(); }));
 // Longue pause : le téléphone reprend parfois sa mémoire graphique. Phaser remet alors tout en place ; s'il n'y arrive pas en quatre secondes, on rouvre la page (la partie reprend au chapitre en cours).
 jeu.events.on('contextlost', () => { let n = 0; const t = setInterval(() => { if (!jeu.renderer.contextLost) clearInterval(t); else if (!document.hidden && ++n > 3) { clearInterval(t); location.reload(); } }, 1000); });
-if (import.meta.env.DEV) Object.assign(window, { jeu, vue, cmd, partie: sauvegarde.partie });
+if (import.meta.env.DEV) Object.assign(window, { jeu, vue, cmd, allume, partie: sauvegarde.partie });

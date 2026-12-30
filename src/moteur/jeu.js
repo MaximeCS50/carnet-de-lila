@@ -28,7 +28,8 @@ export class Jeu extends Phaser.Scene {
     // Au redémarrage, on attend toujours la nouvelle interface (monte = false) : l'ancienne va être détruite.
     this.scene.launch('Interface', { jeu: this }); this.ui = this.scene.get('Interface'); this.events.once('shutdown', () => { this.fini = true; this.ui.monte = false; this.scene.stop('Interface'); });
     this.ui.pret(() => {
-      const d = this.salles[0]; d.vue = d.visitee = true; this.salle = new Salle(this, d); const [dx, dy] = this.salle.lieu.debut || [SALLE.cx, this.salle.cy - this.salle.oy + 30]; this.lila = new Lila(this, this.salle.ox + dx, this.salle.oy + dy, this.etage.ado); if (partie.max && !this.etage.seule) this.max = new Max(this, this.lila.x - 30, this.lila.y, partie.max); this.recadre(); this.appliqueCamera(); this.ui.coeurs(); this.salle.entre();
+      const d = (partie.victoire && this.salles.find((s) => s.type === 'boss')) || this.salles[0]; d.vue = d.visitee = true; // dernier boss déjà battu : on reprend à sa fête, rien n'est à refaire
+      this.lila = new Lila(this, 0, 0, this.etage.ado); this.salle = new Salle(this, d); const [dx, dy] = this.salle.lieu.debut || [SALLE.cx, this.salle.cy - this.salle.oy + 30]; this.lila.x = this.salle.ox + dx; this.lila.y = this.salle.oy + dy; this.lila.place(); if (partie.max && !this.etage.seule) this.max = new Max(this, this.lila.x - 30, this.lila.y, partie.max); this.recadre(); this.appliqueCamera(); this.ui.coeurs(); if (partie.victoire) { this.mode = 'jeu'; this.salle.entre(); return; } this.salle.entre();
       musique(this.etage.musique); apaise(true); this.ui.chapitre(TEXTES.etages[partie.etage], () => { this.mode = 'jeu'; });
     });
   }
@@ -66,7 +67,8 @@ export class Jeu extends Phaser.Scene {
   gagneMaxAvecPanneau(version = 1) { const [t, ...s] = TEXTES.objets[version > 1 ? 'max2' : 'max'], p = new Pantin(this, version > 1 ? 'max-adulte' : 'max-ado', this.lila.x, this.lila.y - 58, 0).expression('joie'); this.brandit(p.boite, t, s, () => { this.gagneMax(version); musique(this.etage.musique); this.salle.data.nettoyee = true; }, 2 / 3); }
   surBlessure() { const l = this.lila; if (l.vie > 0) this.max?.dit(l.vie <= 3 ? 'danger' : 'aie', l.vie <= 2); }
   perdu() { this.mode = 'perdu'; relache(); this.lila.pantin.expression('mal'); son('perdu'); musique(null); this.time.delayedCall(700, () => this.ui.perdu(() => this.scene.restart())); }
-  finEtage() { Object.assign(partie, { objets: this.lila.objets.filter((o) => !OBJETS[o]?.compagnon) }); this.mode = 'cine'; const n = partie.etage + 1; this.ui.fondu(() => { if (ETAGES[n]) { partie.etage = n; sauve(); this.scene.restart(); } else { partie.fini = true; sauve(); this.scene.start('Fin'); } }); }
+  // direct : sans fondu, quand la scène s'est déjà terminée dans le blanc (la toute fin)
+  finEtage(direct) { Object.assign(partie, { objets: this.lila.objets.filter((o) => !OBJETS[o]?.compagnon) }); this.mode = 'cine'; const n = partie.etage + 1, suite = () => { if (ETAGES[n]) { partie.etage = n; sauve(); this.scene.restart(); } else { partie.victoire = 2; sauve(); this.scene.start('Fin', { retour: true }); } }; if (direct) suite(); else this.ui.fondu(suite); }
   pause(oui) { if (oui) { this.avantPause = this.mode; this.mode = 'pause'; this.tweens.pauseAll(); this.time.paused = true; } else { this.mode = this.avantPause; this.tweens.resumeAll(); this.time.paused = false; } relache(); }
 }
 export { cmd };

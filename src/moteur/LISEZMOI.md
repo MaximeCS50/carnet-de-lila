@@ -8,4 +8,6 @@ Déplacements, tirs, collisions, salles, portes, caméra, génération des étag
 
 `sauvegarde.js` : la partie enregistrée, et le raccourci d'essai. Ajouter `?etage=6` à la fin de l'adresse ouvre ce chapitre (de 1 à 6), avec une sauvegarde à part.
 
+`veille.js` : garde l'écran allumé pendant les longues scènes.
+
 **Exemple de demande :** « Rends la glisse de Lila un peu plus courte. »

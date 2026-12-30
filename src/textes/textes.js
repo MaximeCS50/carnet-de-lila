@@ -236,8 +236,8 @@ export const TEXTES = {
   chapeau: {
     chapeau1: `ZZZ… pas Serpentard… Hein ? Encore des Moldus ?`, lila1: `Max. MAX. C'est le Choixpeau.`,
     chapeau2: `Hmm… Loyale. Gourmande. Et patiente… TRÈS patiente.`, lila2: `Ça, c'est à cause de lui.`, maison: `POUFSOUFFLE !`, lila3: `La maison à côté des cuisines ? PARFAIT.`,
-    max1: `Pas Serpentard, pas Serpentard, pas Serpentard…`, chapeau3: `Courageux ? Non. Rusé ? Non plus. Studieux ? HA HA HA !`, chapeau4: `Bon. Il faut bien le mettre quelque part…`, maison2: `POUDLARD !`,
-    lila4: `Mais… Poudlard, c'est toute l'école.`, chapeau5: `Voilà. Qu'ils se débrouillent avec.`, apres: `J'ai eu TOUTE l'école. Jalouse ?`,
+    max1: `Pas Serpentard, pas Serpentard, pas Serpentard…`, chapeau3: `Rusé ? Non. Studieux ? HA HA HA ! Et courageux…`, chapeau4: `Attendez. Il ose lui piquer ses CHOCOLATS ? Quel courage !`, maison2: `GRYFFONDOR !`,
+    lila4: `Il fait QUOI, avec mes chocolats ?`, chapeau5: `Oups. Bonne chance, mon garçon.`, apres: `Gryffondor. Et en danger.`,
   },
   // La bataille de boules de neige
   bataille: {
@@ -265,7 +265,7 @@ export const TEXTES = {
     // Les anciens boss reviennent, un par un
     retour: { jc: `JC ! Présent ! Et cette année, j'ai été SAGE.`, jury: `Entrée : 20. Atterrissage : 19 et demi.`, conducteur: `Pour une fois, je suis à l'heure. Notez-le.`, durian: `Sa Majesté offre le dessert. Ouvrez les fenêtres.`, poulet: `Cot. Je suis venu avec mon lait.` },
     photo: `Tout le monde sur la photo ! On se serre ! Non, pas toi, le Durian.`, cheese: `Trois, deux, un… DURIAN !`, legende: `Noël en famille`, cligne: `J'ai cligné des yeux. On la refait ?`, non: `NON !`,
-    fond: `Attendez ! Il reste un truc, tout au fond.`, max2: `Un plaid. UN plaid. Pour deux.`, lila2: `Dernier arrivé au canapé n'a pas de couverture.`, fin4: `Joyeux Noël, vous deux ! …Quelqu'un veut un carton ?` },
+    fond: `Attendez ! Il reste un truc, tout au fond.`, max2: `Un plaid. UN plaid. Pour deux.`, lila2: `Dernier arrivé au canapé n'a pas de couverture.`, rentre1: `J'ai les pieds dans la neige, moi.`, rentre2: `Allez, viens. On rentre.`, fin4: `Joyeux Noël, vous deux ! …Quelqu'un veut un carton ?` },
   // Les mosaïques à flasher au téléphone, dans Paris (étages 2 et 3) : phrases, album et noms.
   mosaiques: {
     premiere: `Un petit envahisseur en mosaïque ! Il y en a d'autres, bien cachés dans Paris.`,
